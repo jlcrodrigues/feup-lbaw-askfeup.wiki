@@ -55,12 +55,12 @@ Diagram identifying actors and their relationships.\
 
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
-| US105      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
-| US106      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
-| US107      | Browse Questions         | high     |  |
-| US108      | Browse Questions by Tags | medium   ||
-| US109      | View Question Details    | medium   ||
-| US110      |  View User Profiles      | medium   ||
+| US101      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
+| US102      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
+| US103      | Browse Questions         | high     |  |
+| US104      | Browse Questions by Tags | medium   ||
+| US105      | View Question Details    | medium   ||
+| US106      |  View User Profiles      | medium   ||
 
 #### 2.2. Visitor
 
