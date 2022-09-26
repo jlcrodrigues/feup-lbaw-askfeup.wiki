@@ -17,14 +17,16 @@ Brief presentation of the artefact goals.
 
 Diagram identifying actors and their relationships.\
 
-|Identifier| Description|
-|---|---|
-|User|Generic user that has access to public information|
-|Visitor| Unauthenticated user that can register itself (sign-up) or sign-in in the system.|
-|Reader| Authenticated user that can consult previous discussion topics, ask their own questions, answer previous questions, comment answers from other users and vote for the better answer.|
-|Owner| Authenticated user that created the question.|
-|Administrator|Authenticated user that is responsible for the management of users and for some specific supervisory and moderation functions.|
-|OAuth API|External OAuth API that can be used to register or authenticate into the system.|
+|Identifier          | Description |
+|--------------------|-------------|
+| User               | Generic user that has access to public information register itself (sign-up) or sign-in in the system. |
+| Authenticated User | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
+| Author             | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
+| Question Author    | Authenticated user who created the question and can edit their question tags along with mark an answer as correct.|
+| Moderator          | Authenticated user that is responsible for some specific supervisory and moderation functions. |
+| Notifications      |  |
+| Administrator      | Authenticated user that is responsible for manage tags. |
+| OAuth API          | External OAuth API that can be used to register or authenticate into the system. |
 
 
 # 2. User Stories
@@ -33,15 +35,15 @@ Diagram identifying actors and their relationships.\
 
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
-| US101       | Sign-in                  | high     | As a User, I want to authenticate into the system, so that I can interact with the posts|
-| US102       |Sign-up                   | high     | As a User, I want to register myself into the system, so that I can authenticate myself into the system|
-| US103       | OAuth API Sign-up        | low      | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
-| US104       | OAuth API Sign-in        | low      | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system|
-| US105       | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
-| US106       | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
-| US107       | Browse Questions         | high     |  |
-| US108       | Browse Questions by Tags | medium   ||
-| US109       | View Question Details    | medium   ||
+| US101      | Sign-in                  | high     | As a User, I want to authenticate into the system, so that I can interact with the posts|
+| US102      |Sign-up                   | high     | As a User, I want to register myself into the system, so that I can authenticate myself into the system|
+| US103      | OAuth API Sign-up        | low      | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
+| US104      | OAuth API Sign-in        | low      | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system|
+| US105      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
+| US106      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
+| US107      | Browse Questions         | high     |  |
+| US108      | Browse Questions by Tags | medium   ||
+| US109      | View Question Details    | medium   ||
 | US110      |  View User Profiles      | medium   ||
 
 
