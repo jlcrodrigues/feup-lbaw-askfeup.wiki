@@ -56,11 +56,11 @@ Diagram identifying actors and their relationships.\
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
 | US101      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
-| US102      | Browse Questions         | high     |  |
+| US102      | Browse Questions         | high     | As a User, I want to browse questions, so that I can develop more ideas to answer my doubts and to increase my knowledge |
 | US103      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
-| US104      | Browse Questions by Tags | medium   ||
-| US105      | View Question Details    | medium   ||
-| US106      |  View User Profiles      | medium   ||
+| US104      | Browse Questions by Tags | medium   | As a User, I want to browse questions by tags, so that I can find answers for my doubts more quickly|
+| US105      | View Question Details    | medium   | As a User, I want to see question details like author, date and answers, so that I can have choose the best approach for my doubt|
+| US106      |  View User Profiles      | medium   |As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me in my questions|
 
 #### 2.2. Visitor
 
