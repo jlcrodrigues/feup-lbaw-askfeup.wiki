@@ -151,3 +151,4 @@ GROUP2221, 26/09/2022
 * Igor Diniz, up202000162@edu.fe.up.pt
 * Isabella Colombarolli, up201900162@edu.fe.up.pt
 * José Luís Rodrigues, up202008462@edu.fe.up.pt
+* Pedro Nunes, up201905396@edu.fe.up.pt
