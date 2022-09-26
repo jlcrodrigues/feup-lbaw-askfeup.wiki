@@ -1,4 +1,3 @@
-# Home
 # Product name (e.g. MediaLibrary)
 Project vision.
 
@@ -12,11 +11,9 @@ Project vision.
 * The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
 
 ## Team
-* Group member 1 name, email
-* Group member 2 name, email
-* Group member 3 name, email
-* Group member 4 name, email
+* Igor Diniz, up202000162@edu.fe.up.pt
+* Isabella Colombarolli, up201900162@edu.fe.up.pt
 
 # 
 
-GROUP21gg, DD/MM/2022
+GROUP2221, 26/09/2022
