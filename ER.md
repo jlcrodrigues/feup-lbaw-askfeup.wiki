@@ -4,23 +4,32 @@ Project vision.
 
 # A1: Project Name
 
-Goals, business context and environment.  
-Motivation.  
-Main features.  
+Goals, business context and environment.\
+Motivation.\
+Main features.\
 User profiles.
 
 # A2: Actors and User stories
 
 Brief presentation of the artefact goals.
 
-# 1\. Actors
+# 1. Actors
 
-Diagram identifying actors and their relationships.  
-Table identifying actors, including a brief description
+Diagram identifying actors and their relationships.\
 
-# 2\. User Stories
+|Identifier| Description|
+|---|---|
+|User|Generic user that has access to public information|
+|Visitor| Unauthenticated user that can register itself (sign-up) or sign-in in the system.|
+|Reader| Authenticated user that can consult previous discussion topics, ask their own questions, answer previous questions, comment answers from other users and vote for the better answer.|
+|Owner| Authenticated user that created the question.|
+|Administrator|Authenticated user that is responsible for the management of users and for some specific supervisory and moderation functions.|
+|OAuth API|External OAuth API that can be used to register or authenticate into the system.|
 
-User stories organized by actor.  
+
+# 2. User Stories
+
+User stories organized by actor.\
 For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
 #### 2.1. Actor 1
@@ -29,9 +38,9 @@ For each actor, a table containing a line for each user story, and for each user
 
 #### 2.N. Actor n
 
-# 3\. Supplementary Requirements
+# 3. Supplementary Requirements
 
-Section including business rules, technical requirements, and restrictions.  
+Section including business rules, technical requirements, and restrictions.\
 For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
 #### 3.1. Business rules
@@ -44,13 +53,13 @@ For each subsection, a table containing identifiers, names, and descriptions for
 
 Brief presentation of the artefact goals.
 
-# 1\. Sitemap
+# 1. Sitemap
 
-Sitemap presenting the overall structure of the web application.  
-Each page must be identified in the sitemap.  
+Sitemap presenting the overall structure of the web application.\
+Each page must be identified in the sitemap.\
 Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
-# 2\. Wireframes
+# 2. Wireframes
 
 Wireframes for, at least, two main pages of the web application. Do not include trivial use cases.
 
@@ -63,11 +72,11 @@ Wireframes for, at least, two main pages of the web application. Do not include 
 Changes made to the first submission:
 
 1. Item 1
-1. ...
+2. ...
 
 # 
 
 GROUP2221, 26/09/2022
 
-* Igor Diniz, [up202000162@edu.fe.up.pt](mailto:up202000162@edu.fe.up.pt)
-* Isabella Colombarolli, [up201900162@edu.fe.up.pt](mailto:up201900162@edu.fe.up.pt)
+* Igor Diniz, up202000162@edu.fe.up.pt
+* Isabella Colombarolli, up201900162@edu.fe.up.pt
