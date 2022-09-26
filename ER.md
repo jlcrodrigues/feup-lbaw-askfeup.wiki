@@ -2,12 +2,31 @@
 
 Project vision.
 
-# A1: Project Name
+# A1: Project Presentation
 
-Goals, business context and environment.\
-Motivation.\
-Main features.\
-User profiles.
+The main goal of the project is to develop a web-based system where people can ask, answer and look for different questions regarding a variety of subjects.
+
+The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask.
+By presenting a space where users can ask and answer questions, we are looking to spread information and increase it's ease of access.
+We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
+
+The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator).
+Any registered user is able to post and answer to questions.
+Questions are fully interactive, as users are allowed to comment both the question or the answers.
+Furthermore, the latter two can be voted by the community and sorted accordingly.
+This voting system is used to calculate a score for which user, which works as an indicator to the reliability of that person.
+Authors can also manage different tags so the questions are easier to find.
+Questions will be presented in an organized matter, in order to give users ease of use. 
+There is a search system in place that allows users to find specific questions they may have.
+To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags). 
+
+The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator and Administrator.
+Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those.
+Authors are given the option to edit or delete their content. 
+On top of that, question authors can also manage tags and choose a correct answer. 
+Moderators are given the permission to delete content as well as to edit the tags on a question.
+Finally, administrators have the ability to manage tags.
+
 
 # A2: Actors and User stories
 
