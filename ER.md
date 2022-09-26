@@ -81,8 +81,8 @@ Diagram identifying actors and their relationships.\\
 #### 2.5. Question Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US501 | Edit Question Tags | medium |  |
-| US502 | Mark Answer as Correct | medium |  |
+| US501 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can fix errors |
+| US502 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I've found the right answer to my question |
 
 #### 2.6. Moderator
 | Identifier | Name | Priority | Description |
