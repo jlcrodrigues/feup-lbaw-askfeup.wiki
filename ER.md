@@ -29,14 +29,71 @@ Diagram identifying actors and their relationships.\
 
 # 2. User Stories
 
-User stories organized by actor.\
-For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
+#### 2.1. User
 
-#### 2.1. Actor 1
+| Identifier | Name                     | Priority | Description |
+|------------|--------------------------|----------|-------------|
+| US101       | Sign-in                  | high     | As a User, I want to authenticate into the system, so that I can interact with the posts|
+| US102       |Sign-up                   | high     | As a User, I want to register myself into the system, so that I can authenticate myself into the system|
+| US103       | OAuth API Sign-up        | low      | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
+| US104       | OAuth API Sign-in        | low      | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system|
+| US105       | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
+| US106       | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
+| US107       | Browse Questions         | high     |  |
+| US108       | Browse Questions by Tags | medium   ||
+| US109       | View Question Details    | medium   ||
+| US110      |  View User Profiles      | medium   ||
 
-#### 2.2. Actor 2
 
-#### 2.N. Actor n
+
+
+#### 2.2. Authenticated User
+
+| Identifier | Name                | Priority | Description |
+|------------|---------------------|----------|-------------|
+| US201      | View Personal Feed  | high     ||
+| US202      | Post Question       | high     ||
+| US203      | Post Answer         | high     ||
+| US204      | Vote on Questions   | medium   ||
+| US205      | Vote on Answers     | medium   ||
+| US206      | Comment on Questions| medium   ||
+| US207      | Comment on Answers  | medium   ||
+| US208      | View My Questions   | high     ||
+| US209      | View My Answers     | high     ||
+| US210      | Follow Question     | medium   ||
+| US211      | Follow Tags         | medium   ||
+| US212      | Report Content      | medium   ||
+| US213      | Support User Badges | medium   ||
+
+#### 2.3. Author - Question, Answer, Comment
+
+| Identifier | Name               | Priority | Description |
+|------------|--------------------|----------|-------------|
+| US301      | Edit Question      | high     ||
+| US302      | Delete Question    | high     ||
+| US303      | Edit Answer        | high     ||
+| US304      | Delete Answer      | high     ||
+| US305      | Edit Comment       | medium   ||
+| US306      | Delete Comment     | medium   ||
+
+#### 2.4. Question Author
+
+| Identifier | Name               | Priority | Description |
+|------------|--------------------|----------|-------------|
+| US401      |Edit Question Tags| medium ||
+| US401      |Mark Answer as Correct| medium||
+| US401      ||||
+
+#### 2.5. Administrator
+
+| Identifier | Name               | Priority | Description |
+|------------|--------------------|----------|-------------|
+| US401      ||||
+
+#### 2.6. Auth API
+
+| Identifier | Name               | Priority | Description |
+|------------|--------------------|----------|-------------|
 
 # 3. Supplementary Requirements
 
