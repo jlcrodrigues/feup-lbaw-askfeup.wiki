@@ -67,7 +67,7 @@ Changes made to the first submission:
 
 # 
 
-**GROUP2221, 26/09/2022
+GROUP2221, 26/09/2022
 
 * Igor Diniz, [up202000162@edu.fe.up.pt](mailto:up202000162@edu.fe.up.pt)
 * Isabella Colombarolli, [up201900162@edu.fe.up.pt](mailto:up201900162@edu.fe.up.pt)
