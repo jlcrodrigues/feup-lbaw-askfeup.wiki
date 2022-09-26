@@ -56,8 +56,8 @@ Diagram identifying actors and their relationships.\
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
 | US101      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
-| US102      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
-| US103      | Browse Questions         | high     |  |
+| US102      | Browse Questions         | high     |  |
+| US103      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
 | US104      | Browse Questions by Tags | medium   ||
 | US105      | View Question Details    | medium   ||
 | US106      |  View User Profiles      | medium   ||
@@ -78,12 +78,12 @@ Diagram identifying actors and their relationships.\
 | US301      | View Personal Feed  | high     ||
 | US302      | Post Question       | high     ||
 | US303      | Post Answer         | high     ||
-| US304      | Vote on Questions   | medium   ||
-| US305      | Vote on Answers     | medium   ||
-| US306      | Comment on Questions| medium   ||
-| US307      | Comment on Answers  | medium   ||
-| US308      | View My Questions   | high     ||
-| US309      | View My Answers     | high     ||
+| US304      | View My Questions   | high     ||
+| US305      | View My Answers     | high     ||
+| US306      | Vote on Questions   | medium   ||
+| US307      | Vote on Answers     | medium   ||
+| US308      | Comment on Questions| medium   ||
+| US309      | Comment on Answers  | medium   ||
 | US310      | Follow Question     | medium   ||
 | US311      | Follow Tags         | medium   ||
 | US312      | Report Content      | low      ||
