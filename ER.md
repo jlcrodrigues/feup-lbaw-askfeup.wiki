@@ -71,7 +71,7 @@ Diagram identifying actors and their relationships.\
 | US203      | OAuth API Sign-up        | low      | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
 | US204      | OAuth API Sign-in        | low      | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
 
-#### 2.3. Client
+#### 2.3. Authenticated User
 
 | Identifier | Name                | Priority | Description |
 |------------|---------------------|----------|-------------|
