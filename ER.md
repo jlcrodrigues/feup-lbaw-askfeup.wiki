@@ -62,8 +62,8 @@ Diagram identifying actors and their relationships.\
 | US209      | View My Answers     | high     ||
 | US210      | Follow Question     | medium   ||
 | US211      | Follow Tags         | medium   ||
-| US212      | Report Content      | medium   ||
-| US213      | Support User Badges | medium   ||
+| US212      | Report Content      | low      ||
+| US213      | Support User Badges | low      ||
 
 #### 2.3. Author - Question, Answer, Comment
 
@@ -78,22 +78,35 @@ Diagram identifying actors and their relationships.\
 
 #### 2.4. Question Author
 
+| Identifier | Name                   | Priority | Description |
+|------------|------------------------|----------|-------------|
+| US401      | Edit Question Tags     | medium   ||
+| US402      | Mark Answer as Correct | medium   ||
+
+
+#### 2.5.  Moderator
+
+| Identifier | Name                   | Priority | Description |
+|------------|------------------------|----------|-------------|
+| US501      | Delete Content         | medium   ||
+| US502      | Edit Question Tags     | medium   ||
+| US503      | Manage Content Reports | low      ||
+
+
+#### 2.6. Notifications
+
 | Identifier | Name               | Priority | Description |
 |------------|--------------------|----------|-------------|
-| US401      |Edit Question Tags| medium ||
-| US401      |Mark Answer as Correct| medium||
-| US401      ||||
+| US601      | Answer to Question | medium   ||
+| US602      | Vote on Content    | medium   ||
+| US603      | Badge Award        | low      ||
 
-#### 2.5. Administrator
-
-| Identifier | Name               | Priority | Description |
-|------------|--------------------|----------|-------------|
-| US401      ||||
-
-#### 2.6. Auth API
+#### 2.7. Administrator
 
 | Identifier | Name               | Priority | Description |
 |------------|--------------------|----------|-------------|
+| US701      | Manage Tags        | medium   ||
+
 
 # 3. Supplementary Requirements
 
