@@ -109,6 +109,11 @@ Diagram identifying actors and their relationships.\
 |------------|--------------------|----------|-------------|
 | US701      | Manage Tags        | medium   ||
 
+#### 2.8. OAuth API
+
+| Identifier | Name               | Priority | Description |
+|------------|--------------------|----------|-------------|
+| US801      |                    | low      ||
 
 # 3. Supplementary Requirements
 
