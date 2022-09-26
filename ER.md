@@ -87,7 +87,7 @@ Diagram identifying actors and their relationships.\\
 #### 2.6. Moderator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US601 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate information |
+| US601 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers|
 | US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can fix errors or make tags match accurately the question |
 | US603 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
 
