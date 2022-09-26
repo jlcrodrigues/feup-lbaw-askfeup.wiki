@@ -30,7 +30,7 @@ Finally, administrators have the ability to manage tags.
 
 # A2: Actors and User stories
 
-Brief presentation of the artefact goals.
+Brief presentation of the artifact goals.
 
 # 1. Actors
 
@@ -38,15 +38,15 @@ Diagram identifying actors and their relationships.\
 
 |Identifier          | Description |
 |--------------------|-------------|
-| User               | Generic user that has access to public information register itself (sign-up) or sign-in in the system. |
-| Visitor            | Unauthenticated user that can register itself (sign-up) or sign-in in the system. |
+| User               | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
+| Visitor            | Unauthenticated user that can register themselves (sign-up) or sign-in in the system. |
 | Client             | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
 | Author             | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
-| Question Author    | Authenticated user who created the question and can edit their question tags along with mark an answer as correct.|
+| Question Author    | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct.|
 | Moderator          | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Notifications      |  |
-| Administrator      | Authenticated user that is responsible for manage tags. |
-| Google API         | External OAuth API that can be used to register or authenticate into the system. |
+| Administrator      | Moderator that is able to manage tags. |
+| Google API          | External OAuth API that can be used to register or authenticate into the system. |
 
 
 # 2. User Stories
@@ -55,19 +55,19 @@ Diagram identifying actors and their relationships.\
 
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
-| US101      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day. |
-| US102      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically.|
-| US103      | Browse Questions         | high     |  |
-| US104      | Browse Questions by Tags | medium   ||
-| US105      | View Question Details    | medium   ||
-| US106      |  View User Profiles      | medium   ||
+| US105      | View Top Questions       | high     | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
+| US106      | View Recent Questions    | medium   | As a User I want to see the recent questions, to have access to the queries chronologically|
+| US107      | Browse Questions         | high     |  |
+| US108      | Browse Questions by Tags | medium   ||
+| US109      | View Question Details    | medium   ||
+| US110      |  View User Profiles      | medium   ||
 
 #### 2.2. Visitor
 
 | Identifier | Name                     | Priority | Description |
 |------------|--------------------------|----------|-------------|
 | US201      | Sign-in                  | high     | As a User, I want to authenticate into the system, so that I can interact with the posts. |
-| US102      |Sign-up                   | high     | As a User, I want to register myself into the system, so that I can authenticate myself into the system. |
+| US202      |Sign-up                   | high     | As a User, I want to register myself into the system, so that I can authenticate myself into the system. |
 | US203      | OAuth API Sign-up        | low      | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
 | US204      | OAuth API Sign-in        | low      | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
 
@@ -77,7 +77,7 @@ Diagram identifying actors and their relationships.\
 |------------|---------------------|----------|-------------|
 | US301      | View Personal Feed  | high     ||
 | US302      | Post Question       | high     ||
-| US203      | Post Answer         | high     ||
+| US303      | Post Answer         | high     ||
 | US304      | Vote on Questions   | medium   ||
 | US305      | Vote on Answers     | medium   ||
 | US306      | Comment on Questions| medium   ||
@@ -87,7 +87,7 @@ Diagram identifying actors and their relationships.\
 | US310      | Follow Question     | medium   ||
 | US311      | Follow Tags         | medium   ||
 | US312      | Report Content      | low      ||
-| US213      | Support User Badges | low      ||
+| US313      | Support User Badges | low      ||
 
 #### 2.4. Author - Question, Answer, Comment
 
@@ -115,6 +115,7 @@ Diagram identifying actors and their relationships.\
 | US601      | Delete Content         | medium   ||
 | US602      | Edit Question Tags     | medium   ||
 | US603      | Manage Content Reports | low      ||
+
 
 #### 2.7. Notifications
 
@@ -178,3 +179,4 @@ GROUP2221, 26/09/2022
 
 * Igor Diniz, up202000162@edu.fe.up.pt
 * Isabella Colombarolli, up201900162@edu.fe.up.pt
+* José Luís Rodrigues, up202008462@edu.fe.up.pt
