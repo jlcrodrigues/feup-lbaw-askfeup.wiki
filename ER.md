@@ -1,4 +1,3 @@
-
 Project vision.
 
 # A1: Project Presentation
@@ -17,7 +16,7 @@ Brief presentation of the artifact goals.
 
 # 1. Actors
 
-![Screenshot_2022-09-27_at_09.10.17](uploads/e6c070b181a7831e8798fd3f28da6f3f/Screenshot_2022-09-27_at_09.10.17.png)# ER: Requirements Specification Component
+![Screenshot_2022-09-27_at_10.07.59](uploads/6159e16a500e6d01c6f824b762e11534/Screenshot_2022-09-27_at_10.07.59.png)
 
 | Identifier | Description |
 |------------|-------------|
