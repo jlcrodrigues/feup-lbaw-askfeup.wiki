@@ -101,7 +101,7 @@ Brief presentation of the artifact goals.
 #### 2.7. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
+| US701 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
 
 
 # 3. Supplementary Requirements
