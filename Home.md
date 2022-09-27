@@ -4,7 +4,7 @@ Project's goal is to provide a free and easy to use space online, where people c
 
 ## Project Components
 
-* ER: Requirements Specification
+* [ER](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/ER): Requirements Specification
 * EBD: Database Specification
 * EAP: Architecture Specification and Prototype
 * PA: Product and Presentation
