@@ -1,18 +1,24 @@
 # Product name (e.g. MediaLibrary)
+
 Project vision.
 
 ## Project Components
+
 * ER: Requirements Specification
 * EBD: Database Specification
 * EAP: Architecture Specification and Prototype
 * PA: Product and Presentation
- 
+
 ## Artefacts Checklist
+
 * The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
 
 ## Team
+
 * Igor Diniz, up202000162@edu.fe.up.pt
 * Isabella Colombarolli, up201900162@edu.fe.up.pt
+* José Luís Rodrigues, up202008462@edu.fe.up.pt
+* Pedro Nunes, up201905396@edu.fe.up.pt
 
 # 
 
