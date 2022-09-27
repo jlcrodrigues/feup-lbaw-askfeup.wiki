@@ -16,7 +16,7 @@ Brief presentation of the artifact goals.
 
 # 1. Actors
 
-![Screenshot_2022-09-27_at_10.07.59](uploads/6159e16a500e6d01c6f824b762e11534/Screenshot_2022-09-27_at_10.07.59.png)
+![Screenshot_2022-09-27_at_12.37.20](uploads/2681d04aad7adb2b13861a61d14c064d/Screenshot_2022-09-27_at_12.37.20.png)
 
 | Identifier | Description |
 |------------|-------------|
