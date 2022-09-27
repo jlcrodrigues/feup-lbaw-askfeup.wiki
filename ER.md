@@ -1,4 +1,3 @@
-# ER: Requirements Specification Component
 
 Project vision.
 
@@ -18,7 +17,8 @@ Brief presentation of the artifact goals.
 
 # 1. Actors
 
-Diagram identifying actors and their relationships.\\
+![Screenshot_2022-09-27_at_09.10.17](uploads/e6c070b181a7831e8798fd3f28da6f3f/Screenshot_2022-09-27_at_09.10.17.png)# ER: Requirements Specification Component
+
 | Identifier | Description |
 |------------|-------------|
 | User | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
