@@ -42,14 +42,15 @@ Brief presentation of the artifact goals.
 | US104 | Browse Questions by Tags | medium | As a User, I want to browse questions by tags, so that I can find answers for my doubts more quickly |
 | US105 | View Question Details | medium | As a User, I want to see question details like author, date and answers, so that I can have choose the best approach for my doubt |
 | US106 | View User Profiles | medium | As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me in my questions |
+| US107 | Search | medium | As a User, I want to search the questions|  
 
 #### 2.2. Visitor
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US201 | Sign-in | high | As a User, I want to authenticate into the system, so that I can interact with the posts. |
 | US202 | Sign-up | high | As a User, I want to register myself into the system, so that I can authenticate myself into the system. |
-| US203 | OAuth API Sign-up | low | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
-| US204 | OAuth API Sign-in | low | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
+| US203 | OAuth Google Identity Platform Sign-up | low | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
+| US204 | OAuth Google Identity Platform Sign-in | low | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
 
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
@@ -65,8 +66,10 @@ Brief presentation of the artifact goals.
 | US309 | Comment on Answers | medium | As a Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong |
 | US310 | Follow Question | medium | As a Authenticated User, I want to follow questions, so that I can receive notifications regarding specific question answers |
 | US311 | Follow Tags | medium | As a Authenticated User, I want to follow tags, so that I can see news about specific topics |
-| US312 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
-| US313 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
+| US312 | Logout | medium | As a Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user | 
+| US313 | View/Edit own Profile | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
+| US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
+| US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
 
 #### 2.4. Author - Question, Answer, Comment
 | Identifier | Name | Priority | Description |
@@ -77,12 +80,16 @@ Brief presentation of the artifact goals.
 | US404 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant |
 | US405 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors |
 | US406 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant |
+| US407 | Vote on Content | medium | As a Author, I want to receive a notification, so that I can know someone voted ony my content|
+| US408 | Badge Award | low | As a Author, I want to receive a notification, so that I can know I was awarded a badge |
+
 
 #### 2.5. Question Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US501 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question|
 | US502 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I've found the right answer to my question |
+| US503 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question |
 
 #### 2.6. Moderator
 | Identifier | Name | Priority | Description |
@@ -91,23 +98,12 @@ Brief presentation of the artifact goals.
 | US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
 | US603 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
 
-#### 2.7. Notifications
-| Identifier | Name | Priority | Description |
-|------------|------|----------|-------------|
-| US701 | Answer to Question | medium | As a Notification, I want to notify authenticated users following a question, so that I can make them know a question was answered|
-| US702 | Vote on Content | medium | As a Notification, I want to notify authors, so that I can make them know someone upvoted their content |
-| US703 | Badge Award | low | As a Notification, I want to notify authors, so that I can make them know they were awarded a badge |
 
-#### 2.8. Administrator
+#### 2.7. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
 
-#### 2.9. Google Identity Platform
-| Identifier | Name | Priority | Description |
-|------------|------|----------|-------------|
-| US901 | Sign-in | low | As a Google Identity Platform, I want to receive the authentication data from a registered user, so that I can validate the login data to the user acessing the website|
-| US902 | Sign-up | low | As a Google Identity Platform, I want to receive the authentication data from a unregistered user, so that I can registate the user account to the website|
 
 # 3. Supplementary Requirements
 
@@ -120,6 +116,7 @@ For each subsection, a table containing identifiers, names, and descriptions for
 | BR101 | Administrators | Administrators are participating members of the community, i.e. can post or vote on questions or answers.|
 | BR102 | Edited Content | Questions and answers edited after being posted should have a clear indication of the editions.|
 | BR103 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc).|
+| BR104 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
 #### 3.2. Technical requirements
 
 #### 3.3. Restrictions
@@ -130,7 +127,9 @@ Brief presentation of the artefact goals.
 
 # 1. Sitemap
 
-![sitemap_lbaw](uploads/4764eb82a7b6508768088034d6e501a3/sitemap_lbaw.png)
+Sitemap presenting the overall structure of the web application.\
+Each page must be identified in the sitemap.\
+Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
 # 2. Wireframes
 
