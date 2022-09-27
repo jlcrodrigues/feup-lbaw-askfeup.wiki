@@ -94,9 +94,9 @@ Brief presentation of the artifact goals.
 #### 2.7. Notifications
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US701 | Answer to Question | medium | |
-| US702 | Vote on Content | medium | |
-| US703 | Badge Award | low |  |
+| US701 | Answer to Question | medium | As a Notification, I want to notify authenticated users following a question, so that I can make them know a question was answered|
+| US702 | Vote on Content | medium | As a Notification, I want to notify authors, so that I can make them know someone upvoted their content |
+| US703 | Badge Award | low | As a Notification, I want to notify authors, so that I can make them know they were awarded a badge |
 
 #### 2.8. Administrator
 | Identifier | Name | Priority | Description |
