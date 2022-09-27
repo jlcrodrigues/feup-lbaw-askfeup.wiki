@@ -115,7 +115,11 @@ Section including business rules, technical requirements, and restrictions.\
 For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
 #### 3.1. Business rules
-
+| Identifier | Name | Description |
+|------------|------|-------------|
+| BR101 | | Administrators are participating members of the community, i.e. can post or vote on questions or answers.|
+| BR102 | | Questions and answers edited after being posted should have a clear indication of the editions.|
+| BR103 | | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc).|
 #### 3.2. Technical requirements
 
 #### 3.3. Restrictions
