@@ -23,7 +23,7 @@ Diagram identifying actors and their relationships.\\
 |------------|-------------|
 | User | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
 | Visitor | Unauthenticated user that can register themselves (sign-up) or sign-in in the system. |
-| Client | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
+| Authenticated User | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
 | Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
 | Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
