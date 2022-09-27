@@ -88,20 +88,20 @@ Diagram identifying actors and their relationships.\\
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US601 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers|
-| US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can fix errors or make tags match accurately the question |
+| US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
 | US603 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
 
 #### 2.7. Notifications
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US701 | Answer to Question | medium |  |
-| US702 | Vote on Content | medium |  |
+| US701 | Answer to Question | medium | |
+| US702 | Vote on Content | medium | |
 | US703 | Badge Award | low |  |
 
 #### 2.8. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US801 | Manage Tags | medium |  |
+| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
 
 #### 2.9. Google API
 | Identifier | Name | Priority | Description |
