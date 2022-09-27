@@ -127,9 +127,7 @@ Brief presentation of the artefact goals.
 
 # 1. Sitemap
 
-Sitemap presenting the overall structure of the web application.\
-Each page must be identified in the sitemap.\
-Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png)
 
 # 2. Wireframes
 
