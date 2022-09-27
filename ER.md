@@ -103,10 +103,11 @@ Diagram identifying actors and their relationships.\\
 |------------|------|----------|-------------|
 | US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
 
-#### 2.9. Google API
+#### 2.9. Google Identity Platform
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US901 |  | low |  |
+| US901 | Sign-in | low | As a Google Identity Platform, I want to receive the authentication data from a registered user, so that I can validate the login data to the user acessing the website|
+| US902 | Sign-up | low | As a Google Identity Platform, I want to receive the authentication data from a unregistered user, so that I can registate the user account to the website|
 
 # 3. Supplementary Requirements
 
