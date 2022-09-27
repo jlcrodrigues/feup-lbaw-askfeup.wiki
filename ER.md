@@ -67,7 +67,7 @@ Brief presentation of the artifact goals.
 | US310 | Follow Question | medium | As a Authenticated User, I want to follow questions, so that I can receive notifications regarding specific question answers |
 | US311 | Follow Tags | medium | As a Authenticated User, I want to follow tags, so that I can see news about specific topics |
 | US312 | Logout | medium | As a Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user | 
-| US313 | View/Edit own Profile | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
+| US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
 | US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
 | US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
 
