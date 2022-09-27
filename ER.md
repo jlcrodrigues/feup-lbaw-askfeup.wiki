@@ -59,7 +59,7 @@ Brief presentation of the artifact goals.
 | US303 | Post Answer | high | As a Authenticated User, i want to post answers, so that I can help the community and increase my score |
 | US304 | View My Questions | high | As a Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers |
 | US305 | View My Answers | high | As a Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary |
-| US306 | Vote on Questions | medium | As a Authenticated User, I want to vote on quesrions, so that I can help the community to show the most relevant |
+| US306 | Vote on Questions | medium | As a Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant |
 | US307 | Vote on Answers | medium | As a Authenticated User, I want to vote on answers, so that I can help the community to show the best approach |
 | US308 | Comment on Questions | medium | As a Authenticated User, I want to comment on questions, so that I can ask for a reformulating if it is not understandable  |
 | US309 | Comment on Answers | medium | As a Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong |
