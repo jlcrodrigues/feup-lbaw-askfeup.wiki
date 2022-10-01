@@ -117,7 +117,7 @@ For each subsection, a table containing identifiers, names, and descriptions for
 
 # A3: Information Architecture
 
-Brief presentation of the artefact goals.
+The main goal of this artifact is to bring a visual overview of the archictecture of the system pages and how they are linked to each other. Other than that, it allows an easy undertanding regarding how the core pages are scrtuctured in terms of layout, content, design and features.
 
 # 1. Sitemap
 
@@ -125,20 +125,26 @@ Brief presentation of the artefact goals.
 
 # 2. Wireframes
 
-#### US101: View Top Questions
+#### FR.101: View Top Questions
 
 ![Screenshot_2022-09-30_at_22.47.44](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot_2022-09-30_at_22.47.44.png)
 
+The page above is available for any type of user (visitor, authenticated, etc).
+
+#### Content
 1. Menu on the header where are included users notifications, achievements, logout, user profile, etc, in a button format.
 2. Menu bar on the left side which directs the user for pages where cover the respective topics in a generically way: all questions, all tags, all users are shown.
 3. Buttons for helping the user to see the most relevant questions for him.
 4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
 5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
 
-#### US301: View Personal Profile
+#### FR.201: View Personal Feed
 
-![Screenshot_2022-09-30_at_22.47.14](./uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png)
+![Screenshot_2022-09-30_at_22.47.14](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png)
 
+The above page is available only for for aauthenticated users.
+
+#### Content
 1. Bar search for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the above case, it would bring questions and answers which are correlated with the user profile, like user's responses.
 2. Menu bar on the left side with buttons that sends the users to their history for each topic.
 3. Summary of all topics of the menu on left side.
