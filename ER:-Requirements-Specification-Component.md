@@ -122,14 +122,18 @@ The main goal of this artifact is to bring a visual overview of the archictectur
 # 1. Sitemap
 
 ![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png)
+Figure 2. Architecture pages
+
+<br>
 
 # 2. Wireframes
 
 #### FR.101: View Top Questions
 
 ![Screenshot_2022-09-30_at_22.47.44](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot_2022-09-30_at_22.47.44.png)
+Figure 3. Top questions page for any kind of user
 
-The page above is available for any type of user (visitor, authenticated, etc).
+<br>
 
 #### Content
 1. Menu on the header where are included users notifications, achievements, logout, user profile, etc, in a button format.
@@ -138,11 +142,14 @@ The page above is available for any type of user (visitor, authenticated, etc).
 4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
 5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
 
+<br>
+
 #### FR.201: View Personal Feed
 
 ![Screenshot_2022-09-30_at_22.47.14](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png)
+Figure 4. Personal profile for authenticated users
 
-The above page is available only for for aauthenticated users.
+<br>
 
 #### Content
 1. Bar search for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the above case, it would bring questions and answers which are correlated with the user profile, like user's responses.
