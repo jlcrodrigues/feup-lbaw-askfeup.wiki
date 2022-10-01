@@ -45,10 +45,10 @@ Brief presentation of the artifact goals.
 #### 2.2. Visitor
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US201 | Sign-in | high | As a User, I want to authenticate into the system, so that I can interact with the posts. |
-| US202 | Sign-up | high | As a User, I want to register myself into the system, so that I can authenticate myself into the system. |
-| US203 | OAuth Google Identity Platform Sign-up | low | As a User, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
-| US204 | OAuth Google Identity Platform Sign-in | low | As a User, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
+| US201 | Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can interact with the posts. |
+| US202 | Sign-up | high | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
+| US203 | OAuth Google Identity Platform Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
+| US204 | OAuth Google Identity Platform Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
 
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
