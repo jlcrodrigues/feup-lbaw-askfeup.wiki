@@ -25,9 +25,7 @@ Brief presentation of the artifact goals.
 | Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
 | Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
-| Notifications |  |
 | Administrator | Moderator that is able to manage tags. |
-| Google API | External OAuth API that can be used to register or authenticate into the system. |
 
 # 2. User Stories
 
