@@ -1,10 +1,10 @@
 Project's goal is to provide a free and easy to use space online, where people can not only ask questions but answer and interact with other people.
 
-# A1: Project Presentation
+# A1: Ask FEUP
 
 The main goal of the project is to develop a web-based system where people can ask, answer and look for different questions regarding a variety of subjects.
 
-The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase it's ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
+The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase it is ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
 
 The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user is able to post and answer to questions. Questions are fully interactive, as users are allowed to comment both the question or the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for which user, which works as an indicator to the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, in order to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
 
@@ -135,9 +135,6 @@ Brief presentation of the artefact goals.
 4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
 5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
 
-<br>
-<br>
-
 #### US301: View Personal Profile
 
 ![Screenshot_2022-09-30_at_22.47.14](./uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png)
@@ -146,9 +143,6 @@ Brief presentation of the artefact goals.
 2. Menu bar on the left side with buttons that sends the users to their history for each topic.
 3. Summary of all topics of the menu on left side.
 4. Button to edit personal informations, such as name, address, username, etc.
-
-<br>
-<br>
 
 # Revision history
 
@@ -160,5 +154,5 @@ GROUP2221, 26/09/2022
 
 * Igor Diniz, up202000162@edu.fe.up.pt
 * Isabella Colombarolli, up201900162@edu.fe.up.pt
-* José Luís Rodrigues, up202008462@edu.fe.up.pt
+* José Luís Rodrigues, up202008462@edu.fe.up.pt (Editor)
 * Pedro Nunes, up201905396@edu.fe.up.pt
