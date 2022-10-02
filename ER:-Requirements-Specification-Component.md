@@ -18,10 +18,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 For the Ask FEUP system, the actors are represented in Figure 1 and described in Table 1.
 
-![Screenshot_2022-09-27_at_12.37.20](uploads/2681d04aad7adb2b13861a61d14c064d/Screenshot_2022-09-27_at_12.37.20.png)
-
 Figure 1. Ask Feup Actors.
-
 | Identifier | Description |
 |------------|-------------|
 | User | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
@@ -37,6 +34,12 @@ Table 1. Ask Feup Actors description.
 # 2. User Stories
 
 For the Ask FEUP system, consider the user stories that are presented in the following sections.
+
+
+<div align="center" width="100%">
+    <img width=60% src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png">
+</div>
+
 
 #### 2.1. User
 | Identifier | Name | Priority | Description |
@@ -141,13 +144,13 @@ Table 9. Ask Feup business rules.
 |------------|------|-------------|
 | TR01 | Availability | Apart from possible errors, the system must be available 99 percent of the time in each 24-hour period. |
 | TR02 | Accessibility | The system must ensure that everyone can access the pages regardless of the web browser being used. |
-| **TR03**| **Usability**| **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.**|
-| **TR04**| **Performance**| **The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible.**|
+| **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.** |
+| **TR04** | **Performance** | **The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible.** |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
 | TR06 | Database | The PostgreSQL database management system must be used, with a version of 11 or higher. |
 | TR07 | Security | The system shall protect information from unauthorized access through the use of an authentication and verification system. |
 | **TR08** | **Robustness** | **The system must be prepared to handle and continue operating when runtime errors occur. It's of extreme importance that Ask FEUP can keep running despite having some sporadic runtime errors, so that users can keep a enjoyable experience without confusion or stress.** |
-| TR09 | Scalability | 	The system must be prepared to deal with the growth in the number of users and their actions. |
+| TR09 | Scalability | The system must be prepared to deal with the growth in the number of users and their actions. |
 | TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
 
@@ -167,33 +170,28 @@ The main goal of this artifact is to bring a visual overview of the archictectur
 
 # 1. Sitemap
 
-![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png)
-Figure 2. Architecture pages
-
-<br>
+![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png) Figure 2. Architecture pages
 
 # 2. Wireframes
 
 #### FR.101: View Top Questions
 
-![Screenshot_2022-09-30_at_22.47.44](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot_2022-09-30_at_22.47.44.png)
-Figure 3. Top questions page for any kind of user
+![Screenshot_2022-09-30_at_22.47.44](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot_2022-09-30_at_22.47.44.png) Figure 3. Top questions page for any kind of user
 
 #### Content
+
 1. Menu on the header where are included users notifications, achievements, logout, user profile, etc, in a button format.
 2. Menu bar on the left side which directs the user for pages where cover the respective topics in a generically way: all questions, all tags, all users are shown.
 3. Buttons for helping the user to see the most relevant questions for him.
 4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
 5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
 
-<br>
-
 #### FR.201: View Personal Feed
 
-![Screenshot_2022-09-30_at_22.47.14](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png)
-Figure 4. Personal profile for authenticated users
+![Screenshot_2022-09-30_at_22.47.14](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png) Figure 4. Personal profile for authenticated users
 
 #### Content
+
 1. Bar search for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the above case, it would bring questions and answers which are correlated with the user profile, like user's responses.
 2. Menu bar on the left side with buttons that sends the users to their history for each topic.
 3. Summary of all topics of the menu on left side.
