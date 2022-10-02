@@ -84,7 +84,7 @@ Table 3. Visitor user stories.
 | US312 | Logout | Medium | As an Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
 | US313 | View/Edit own Profile | Medium | As an Authenticated User, I want to view or edit my profile, so that I can view or change my user details. |
 | US314 | Report Content | Low | As an Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
-| US315 | Support User Badges | Low | As an Authenticated User, I want to support user badges, so that I can support other users to grow on the community. |
+| US315 | Support User Badges | Low | As an Authenticated User, I want to support user badges, so that I can support other users to grow in the community. |
 | US316 | Badge Award | Low | As an Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
 
 Table 4. Authenticated User user stories.
@@ -96,15 +96,15 @@ Table 4. Authenticated User user stories.
 | US402 | Delete Question | High | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant. |
 | US403 | Edit Question Tags | Medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question. |
 | US404 | Mark Answer as Correct | Medium | As a Question Author, I want to mark an answer as correct, so that I can express I have found the right answer to my question. |
-| US405 | Answer to Question | Medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question. |
+| US405 | Answer to Question | Medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer to my question. |
 
 Table 5. Question Author user stories.
 
 #### 2.5. Answer Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US501 | Edit Answer | High | As an Answer Author, I want to edit answer, so that I can edit the content and correct errors. |
-| US502 | Delete Answer | High | As an Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant. |
+| US501 | Edit Answer | High | As an Answer Author, I want to edit answers, so that I can edit the content and correct errors. |
+| US502 | Delete Answer | High | As an Answer Author, I want to delete answers, so that I can remove answers that are no longer relevant. |
 | US503 | Vote on Answer | Medium | As an Answer Author, I want to receive a notification, so that I can know someone voted on my answer. |
 
 Table 6. Answer Author user stories.
@@ -112,8 +112,8 @@ Table 6. Answer Author user stories.
 #### 2.6. Comment Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US601 | Edit Comment | Medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors. |
-| US602 | Delete Comment | Medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant. |
+| US601 | Edit Comment | Medium | As a Comment Author, I want to edit comments, so that I can edit the content and correct errors. |
+| US602 | Delete Comment | Medium | As a Comment Author, I want to delete comments, so that I can remove comments that are no longer relevant. |
 | US603 | Vote on Content | Medium | As a Comment Author, I want to receive a notification, so that I can know someone voted on my comment. |
 
 Table 7. Comment Author user stories.
@@ -141,10 +141,10 @@ Table 9. Administrator user stories.
 |------------|------|-------------|
 | BR01 | Administrators | Administrators are participating members of the community (i.e. they can post or vote on questions or answers). |
 | BR02 | Edited Content | Questions and answers edited after being posted should have a clear indication of the editions. |
-| BR03 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
+| BR03 | User Badges | User badges are dependent on the likes and dislikes received on the user's questions and answers, and also on actions made by them (the first question, first answer, etc). |
 | BR04 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
 | BR05 | Manage Own Post | The authenticated users <span dir="">are able to vote, comment, and review their own stories and answers</span>. |
-| BR06 | Dates | Final dates must be later than the other ones. For example, the last edition of a answer, must be later than the previous one. |
+| BR06 | Dates | Final dates must be later than the other ones. For example, the last edition of an answer must be later than the previous one. |
 
 Table 10. Ask FEUP business rules.
 
@@ -153,16 +153,16 @@ Table 10. Ask FEUP business rules.
 |------------|------|-------------|
 | TR01 | Availability | The system must be available 99% of the time. |
 | TR02 | Accessibility | The system must ensure that it is suitable for any browser. |
-| **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.** |
+| **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of age or technical experience, thus no prior knowledge will be required.** |
 | TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible. |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc). |
 | TR06 | Database | PostgreSQL with a version of 11 or higher must be used. |
-| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations. This is extremely important, to distinguish each user hierarchy and increase the user's trust in the system.** |
-| **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress. This is extremely important, because increase the reliability of the system.** |
-| TR09 | Scalability | The system must guarantee that continues working regardless the growth of the numbers of users, questions or answers. |
-| TR10 | Ethics | The system must respect and protect personal informations of the users and their usage data. The system must be forbidden to share these informations <span dir="">without full acknowledgement and permission from its owner</span>. |
+| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific information. This is extremely important, to distinguish each user hierarchy and increase the user's trust in the system.** |
+| **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors so that users can keep an enjoyable experience without confusion or stress. This is extremely important because it increases the reliability of the system.** |
+| TR09 | Scalability | The system must guarantee that continues working regardless of the growth of the number of users, questions or answers. |
+| TR10 | Ethics | The system must respect and protect the personal information of the users and their usage data. The system must be forbidden to share this information <span dir="">without full acknowledgment and permission from its owner</span>. |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
-| TR12 | Accessibility | The system must ensure that is accessible in any place of the world. |
+| TR12 | Accessibility | The system must ensure that is accessible in any place in the world. |
 
 Table 11. Ask FEUP technical requirements.
 
@@ -206,9 +206,9 @@ The following images are the most relevant pages of the system. These images pro
 
 #### Content
 
-1. <span dir="">Search bar for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For example, in the case above, it would bring questions and answers correlated with the user profile, like user's responses.</span>
+1. <span dir="">Search bar for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For example, in the case above, it would bring questions and answers correlated with the user profile, like the user's responses.</span>
 2. <span dir="">Menu bar on the left side with buttons that sends the users to their history for each topic.</span>
-3. <span dir="">Summary of all topics of the menu on left side.</span>
+3. <span dir="">Summary of all topics of the menu on the left side.</span>
 4. <span dir="">Button to edit personal informations, such as name, address, username, etc.</span>
 
 # Revision history
