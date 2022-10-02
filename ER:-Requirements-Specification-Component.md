@@ -17,6 +17,8 @@ Brief presentation of the artifact goals.
 # 1. Actors
 
 ![Screenshot_2022-09-27_at_12.37.20](uploads/2681d04aad7adb2b13861a61d14c064d/Screenshot_2022-09-27_at_12.37.20.png)
+Figure 1. Ask Feup Actors.
+
 | Identifier | Description |
 |------------|-------------|
 | User | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
@@ -26,6 +28,7 @@ Brief presentation of the artifact goals.
 | Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Administrator | Moderator that is able to manage tags. |
+Table 1. Ask Feup Actors description.
 
 # 2. User Stories
 
@@ -39,6 +42,7 @@ Brief presentation of the artifact goals.
 | US105 | View Question Details | medium | As a User, I want to see question details like author, date and answers, so that I can have choose the best approach for my doubt |
 | US106 | View User Profiles | medium | As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me in my questions |
 | US107 | Search | medium | As a User, I want to search the questions |
+Table 2. User user stories.
 
 #### 2.2. Visitor
 | Identifier | Name | Priority | Description |
@@ -47,6 +51,7 @@ Brief presentation of the artifact goals.
 | US202 | Sign-up | high | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
 | US203 | OAuth Google Identity Platform Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. |
 | US204 | OAuth Google Identity Platform Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
+Table 3. Visitor user stories.
 
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
@@ -66,6 +71,7 @@ Brief presentation of the artifact goals.
 | US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
 | US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
 | US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
+Table 4. Authenticated User user stories.
 
 #### 2.4. Author - Question, Answer, Comment
 | Identifier | Name | Priority | Description |
@@ -78,6 +84,7 @@ Brief presentation of the artifact goals.
 | US406 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant |
 | US407 | Vote on Content | medium | As a Author, I want to receive a notification, so that I can know someone voted ony my content |
 | US408 | Badge Award | low | As a Author, I want to receive a notification, so that I can know I was awarded a badge |
+Table 5. Author user stories.
 
 #### 2.5. Question Author
 | Identifier | Name | Priority | Description |
@@ -85,6 +92,7 @@ Brief presentation of the artifact goals.
 | US501 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question |
 | US502 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I've found the right answer to my question |
 | US503 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question |
+Table 6. Question Author user stories.
 
 #### 2.6. Moderator
 | Identifier | Name | Priority | Description |
@@ -92,11 +100,13 @@ Brief presentation of the artifact goals.
 | US601 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers |
 | US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
 | US603 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
+Table 7. Moderator user stories.
 
 #### 2.7. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US701 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
+Table 8. Administrator user stories.
 
 # 3. Supplementary Requirements
 
@@ -110,6 +120,7 @@ For each subsection, a table containing identifiers, names, and descriptions for
 | BR102 | Edited Content | Questions and answers edited after being posted should have a clear indication of the editions. |
 | BR103 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
 | BR104 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
+Table 9. Ask Feup business rules.
 
 #### 3.2. Technical requirements
 | Identifier | Name | Description |
@@ -125,7 +136,13 @@ For each subsection, a table containing identifiers, names, and descriptions for
 | TR09 | Scalability | 	The system must be prepared to deal with the growth in the number of users and their actions. |
 | TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
+Table 10. Ask Feup technical requirements.
+
 #### 3.3. Restrictions
+| Identifier | Name | Description |
+|------------|------|-------------|
+| C01 | Deadline | The system should be ready at the end of the semester. |
+Table 11. Ask Feup project restrictions.
 
 # A3: Information Architecture
 
