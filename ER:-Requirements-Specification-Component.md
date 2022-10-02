@@ -1,4 +1,4 @@
-Project's goal is to provide a free and easy to use space online, where people can not only ask questions but answer and interact with other people.
+The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
 
 # A1: Ask FEUP
 
@@ -12,20 +12,20 @@ The users of the application can be categorized into the following groups: User,
 
 # A2: Actors and User stories
 
-This artifact contains the specification of the actors and the user stories, in order to show which features should be implemented accordingly to their priorities. It also specifies what are the technical requirements, the business rules and the constraints of the project, bringing an idea regarding to the functioning of the system.
+This artifact contains the specification of the actors and the user stories to show which features should be implemented accordingly to their priorities. It also specifies the technical requirements, business rules, and constraints of the project, providing an idea of ​​how the system works.
 
 # 1. Actors
 
-For the Ask FEUP system, the actors are represented in Figure 1 and described in Table 1.
+For the Ask FEUP system, actors are represented in Figure 1 and described in Table 1.
 
 ![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
 
 Figure 1. Ask FEUP Actors.
 | Identifier | Description |
 |------------|-------------|
-| User | Generic user that have access to public information and search for specific questions on the web site |
-| Visitor | Unauthenticated user that can register themselves (sign-up or sign-in) in the system. |
-| Authenticated User | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
+| User | A generic user that has access to public information and searches for specific questions on the website. |
+| Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. |
+| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. |
 | Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
 | Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
@@ -140,8 +140,8 @@ Table 9. Ask FEUP business rules.
 | **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.** |
 | TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible. |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc). |
-| TR06 | Database |  PostgreSQL with a version of 11 or higher must be used. |
-| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations.**   |
+| TR06 | Database | PostgreSQL with a version of 11 or higher must be used. |
+| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations.** |
 | **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress.** |
 | TR09 | Scalability | The system must guarantee that continues working regardless the growth of the numbers of users, questions or answers. |
 | TR10 | Ethics | The system must respect and protect personal informations of the users and their usage data. The system must be forbidden to share these informations <span dir="">without full acknowledgement and permission from its owner</span>. |
@@ -160,17 +160,17 @@ Table 11. Ask FEUP project restrictions.
 
 # A3: Information Architecture
 
-The main goal of this artifact is to bring a visual overview of the architecture of the system pages and how they are linked to each other. Other than that, it allows an easy understanding regarding how the core pages are structured in terms of layout, content, design and features.
+The main goal of this artifact is to provide a visual overview of the architecture of the system pages and how they are interconnected. Other than that, it allows an easy understanding of how the layout of core pages is structured, content, design, and features.
 
 # 1. Sitemap
 
-The following image is an overview of the architecture of the system pages. It helps to understand how pages are synchronized with each other.
+The following image is an overview of the architecture of the system pages. It helps to understand how pages are synchronized.
 
 ![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png) Figure 2. Architecture pages
 
 # 2. Wireframes
 
-The following images are the most relevant pages of the system. These images bring a visual idea of the "Top Questions" page and the "Personal Profile" page.
+The following images are the most relevant pages of the system. These images provide a visual idea of the "Top Questions" page and the "Personal Profile" page.
 
 #### US.101: View Top Questions
 
@@ -178,11 +178,11 @@ The following images are the most relevant pages of the system. These images bri
 
 #### Content
 
-1. Menu on the header where are included users notifications, achievements, logout, user profile, etc, in a button format.
-2. Menu bar on the left side which directs the user for pages where cover the respective topics in a generically way: all questions, all tags, all users are shown.
-3. Buttons for helping the user to see the most relevant questions for him.
-4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
-5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
+1. <span dir="">Menu on the header where are included users' notifications, achievements, logout, user profile, etc, in a button format.</span>
+2. <span dir="">Menu bar on the left side that directs the user to pages that cover the respective topics in a general way: all questions, all tags, and all users are shown.</span>
+3. <span dir="">Buttons for helping the user to see the most relevant questions for him.</span>
+4. <span dir="">Trending topics on the right side are composed of the most interactive tags accordingly to the number of views, votes, and answers until the present moment.</span>
+5. <span dir="">The most relevant questions are filtered and sorted by the user, also composed by their number of votes, views, and answers, and by their associated tags and author.</span>
 
 #### US.201: View Personal Feed
 
@@ -190,10 +190,10 @@ The following images are the most relevant pages of the system. These images bri
 
 #### Content
 
-1. Bar search for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the above case, it would bring questions and answers which are correlated with the user profile, like user's responses.
-2. Menu bar on the left side with buttons that sends the users to their history for each topic.
-3. Summary of all topics of the menu on left side.
-4. Button to edit personal informations, such as name, address, username, etc.
+1. <span dir="">Search bar for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the case above, it would bring questions and answers correlated with the user profile, like user's responses.</span>
+2. <span dir="">Menu bar on the left side with buttons that sends the users to their history for each topic.</span>
+3. <span dir="">Summary of all topics of the menu on left side.</span>
+4. <span dir="">Button to edit personal informations, such as name, address, username, etc.</span>
 
 # Revision history
 
