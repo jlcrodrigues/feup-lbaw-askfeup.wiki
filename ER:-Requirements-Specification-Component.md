@@ -12,9 +12,11 @@ The users of the application can be categorized into the following groups: User,
 
 # A2: Actors and User stories
 
-Brief presentation of the artifact goals.
+This artifact contains the specification of the actors and their user stories, serving as agile documentation of the project requirements
 
 # 1. Actors
+
+For the Ask FEUP system, the actors are represented in Figure 1 and described in Table 1.
 
 ![Screenshot_2022-09-27_at_12.37.20](uploads/2681d04aad7adb2b13861a61d14c064d/Screenshot_2022-09-27_at_12.37.20.png)
 
@@ -33,6 +35,8 @@ Figure 1. Ask Feup Actors.
 Table 1. Ask Feup Actors description.
 
 # 2. User Stories
+
+For the Ask FEUP system, consider the user stories that are presented in the following sections.
 
 #### 2.1. User
 | Identifier | Name | Priority | Description |
