@@ -157,6 +157,7 @@ Table 10. Ask Feup technical requirements.
 | Identifier | Name | Description |
 |------------|------|-------------|
 | C01 | Deadline | The system should be ready at the end of the semester. |
+| C02 | Development | The system must be developed according to the structure and templates the professors provide. |
 
 Table 11. Ask Feup project restrictions.
 
