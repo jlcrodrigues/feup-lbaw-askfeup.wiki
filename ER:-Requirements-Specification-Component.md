@@ -20,19 +20,18 @@ This artifact contains the specification of the actors and the user stories to s
 
 For the Ask FEUP system, actors are represented in Figure 1 and described in Table 1.
 
-![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
+![Screenshot_2022-10-02_at_23.17.43](uploads/fbfec8182d7f38e3cf95c31dde4b8e24/Screenshot_2022-10-02_at_23.17.43.png)
 
-Figure 1. Ask FEUP Actors. 
-
-| Identifier | Description | 
-|------------|-------------| 
-| User | A generic user that has access to public information and searches for specific questions on the website. | 
-| Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. | 
-| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed and follow tags. | 
-| Question Author | Authenticated user who created the question. They are able to edit their question's tags and mark an answer as correct. | 
-| Answer Author | Authenticated user who posts an answer to a question. | 
-| Comment Author | Authenticated user who posts a comment for a question. | 
-| Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. | 
+Figure 1. Ask FEUP Actors.
+| Identifier | Description |
+|------------|-------------|
+| User | A generic user that has access to public information and searches for specific questions on the website. |
+| Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. |
+| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed and follow tags. |
+| Question Author | Authenticated user who created the question. They are able to edit their question's tags and mark an answer as correct. |
+| Answer Author | Authenticated user who posts an answer to a question. |
+| Comment Author | Authenticated user who posts a comment for a question. |
+| Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Administrator | Moderator that is able to manage tags. |
 
 Table 1. Ask FEUP Actors description.
@@ -179,7 +178,7 @@ The main goal of this artifact is to provide a visual overview of the architectu
 
 The following image is an overview of the architecture of the system pages. It helps to understand how pages are synchronized.
 
-![sitemap_lbaw_1_](uploads/32c740df6225022a2ceca85dc53538e0/sitemap_lbaw_1_.png) Figure 2. Architecture pages
+![sitemap_lbaw_1\_](uploads/32c740df6225022a2ceca85dc53538e0/sitemap_lbaw_1\_.png) Figure 2. Architecture pages
 
 # 2. Wireframes
 
