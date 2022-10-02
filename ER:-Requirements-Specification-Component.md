@@ -12,7 +12,7 @@ The users of the application can be categorized into the following groups: User,
 
 # A2: Actors and User stories
 
-This artifact contains the specification of the actors and the user stories, serving as agile documentation of the project requirements, in order to show which features should be implemented accordingly to their priorities. It also specifies what are the technical requirements, the business rules and the constraints of the project, bringing an idea regarding to the functioning of the system.
+This artifact contains the specification of the actors and the user stories, in order to show which features should be implemented accordingly to their priorities. It also specifies what are the technical requirements, the business rules and the constraints of the project, bringing an idea regarding to the functioning of the system.
 
 # 1. Actors
 
@@ -138,13 +138,13 @@ Table 9. Ask FEUP business rules.
 | TR01 | Availability | The system must be available 99% of the time. |
 | TR02 | Accessibility | The system must ensure that it is suitable for any browser. |
 | **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.** |
-| **TR04** | **Performance** | **The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible.** |
-| TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
-| TR06 | Database | The PostgreSQL database management system must be used, with a version of 11 or higher. |
-| TR07 | Security | The system shall protect information from unauthorized access through the use of an authentication and verification system. |
-| **TR08** | **Robustness** | **The system must be prepared to handle and continue operating when runtime errors occur. It's of extreme importance that Ask FEUP can keep running despite having some sporadic runtime errors, so that users can keep a enjoyable experience without confusion or stress.** |
-| TR09 | Scalability | The system must be prepared to deal with the growth in the number of users and their actions. |
-| TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
+| TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible. |
+| TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc). |
+| TR06 | Database |  PostgreSQL with a version of 11 or higher must be used. |
+| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations.**   |
+| **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress.** |
+| TR09 | Scalability | The system must guarantee that continues working regardless the growth of the numbers of users, questions or answers. |
+| TR10 | Ethics | The system must respect and protect personal informations of the users and their usage data. The system must be forbidden to share these informations <span dir="">without full acknowledgement and permission from its owner</span>. |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
 | TR12 | Accessibility | The system must ensure that is accessible in any place of the world. |
 
@@ -170,7 +170,7 @@ The following image is an overview of the architecture of the system pages. It h
 
 # 2. Wireframes
 
-The following images are the most relevant pages of the system, and bring a visual idea of the "Top Questions" page and the "Personal Profile" page.
+The following images are the most relevant pages of the system. These images bring a visual idea of the "Top Questions" page and the "Personal Profile" page.
 
 #### US.101: View Top Questions
 
