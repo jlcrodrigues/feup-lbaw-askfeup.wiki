@@ -21,8 +21,8 @@ For the Ask FEUP system, the actors are represented in Figure 1 and described in
 Figure 1. Ask Feup Actors.
 | Identifier | Description |
 |------------|-------------|
-| User | Generic user that has access to public information and can register themselves (sign-up) or sign-in in the system. |
-| Visitor | Unauthenticated user that can register themselves (sign-up) or sign-in in the system. |
+| User | Generic user that have access to public information and search for specific questions on the web site  |
+| Visitor | Unauthenticated user that can register themselves (sign-up or sign-in) in the system. |
 | Authenticated User | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
 | Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
 | Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
@@ -35,13 +35,11 @@ Table 1. Ask Feup Actors description.
 
 For the Ask FEUP system, consider the user stories that are presented in the following sections.
 
+<div>
 
-<div align="center" width="100%">
-    <img width=60% src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png">
-</div>
+![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
 
-
-#### 2.1. User
+</div>#### 2.1. User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US101 | View Top Questions | high | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
