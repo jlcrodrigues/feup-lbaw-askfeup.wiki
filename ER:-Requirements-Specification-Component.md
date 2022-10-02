@@ -122,9 +122,6 @@ Table 8. Administrator user stories.
 
 # 3. Supplementary Requirements
 
-Section including business rules, technical requirements, and restrictions.\
-For each subsection, a table containing identifiers, names, and descriptions for each requirement.
-
 #### 3.1. Business rules
 | Identifier | Name | Description |
 |------------|------|-------------|
@@ -138,8 +135,8 @@ Table 9. Ask FEUP business rules.
 #### 3.2. Technical requirements
 | Identifier | Name | Description |
 |------------|------|-------------|
-| TR01 | Availability | Apart from possible errors, the system must be available 99 percent of the time in each 24-hour period. |
-| TR02 | Accessibility | The system must ensure that everyone can access the pages regardless of the web browser being used. |
+| TR01 | Availability | The system must be available 99% of the time. |
+| TR02 | Accessibility | The system must ensure that it is suitable for any browser. |
 | **TR03** | **Usability** | **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required.** |
 | **TR04** | **Performance** | **The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible.** |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
@@ -149,6 +146,7 @@ Table 9. Ask FEUP business rules.
 | TR09 | Scalability | The system must be prepared to deal with the growth in the number of users and their actions. |
 | TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
+| TR12 | Accessibility | The system must ensure that is accessible in any place of the world. |
 
 Table 10. Ask FEUP technical requirements.
 
@@ -162,13 +160,17 @@ Table 11. Ask FEUP project restrictions.
 
 # A3: Information Architecture
 
-The main goal of this artifact is to bring a visual overview of the archictecture of the system pages and how they are linked to each other. Other than that, it allows an easy undertanding regarding how the core pages are scrtuctured in terms of layout, content, design and features.
+The main goal of this artifact is to bring a visual overview of the architecture of the system pages and how they are linked to each other. Other than that, it allows an easy understanding regarding how the core pages are structured in terms of layout, content, design and features.
 
 # 1. Sitemap
+
+The following image is an overview of the architecture of the system pages. It helps to understand how pages are synchronized with each other.
 
 ![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png) Figure 2. Architecture pages
 
 # 2. Wireframes
+
+The following images are the most relevant pages of the system, and bring a visual idea of the "Top Questions" page and the "Personal Profile" page.
 
 #### US.101: View Top Questions
 
