@@ -35,11 +35,13 @@ Table 1. Ask Feup Actors description.
 
 For the Ask FEUP system, consider the user stories that are presented in the following sections.
 
-<div>
+<div align = "center" >
 
-![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
+<img src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png"  width=70%>
 
-</div>#### 2.1. User
+</div>
+
+#### 2.1. User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US101 | View Top Questions | high | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day |
