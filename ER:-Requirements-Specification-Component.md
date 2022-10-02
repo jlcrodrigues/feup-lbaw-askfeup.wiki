@@ -18,10 +18,13 @@ This artifact contains the specification of the actors and their user stories, s
 
 For the Ask FEUP system, the actors are represented in Figure 1 and described in Table 1.
 
-Figure 1. Ask Feup Actors.
+![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
+
+Figure 1. Ask FEUP Actors.
+
 | Identifier | Description |
 |------------|-------------|
-| User | Generic user that have access to public information and search for specific questions on the web site  |
+| User | Generic user that have access to public information and search for specific questions on the web site |
 | Visitor | Unauthenticated user that can register themselves (sign-up or sign-in) in the system. |
 | Authenticated User | Authenticated user that can ask their own questions, interact with previous questions, view a personal feed and follow tags and questions. |
 | Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
@@ -29,17 +32,11 @@ Figure 1. Ask Feup Actors.
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Administrator | Moderator that is able to manage tags. |
 
-Table 1. Ask Feup Actors description.
+Table 1. Ask FEUP Actors description.
 
 # 2. User Stories
 
 For the Ask FEUP system, consider the user stories that are presented in the following sections.
-
-<div align = "center" >
-
-<img src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png"  width=70%>
-
-</div>
 
 #### 2.1. User
 | Identifier | Name | Priority | Description |
@@ -137,7 +134,7 @@ For each subsection, a table containing identifiers, names, and descriptions for
 | BR103 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
 | BR104 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
 
-Table 9. Ask Feup business rules.
+Table 9. Ask FEUP business rules.
 
 #### 3.2. Technical requirements
 | Identifier | Name | Description |
@@ -154,7 +151,7 @@ Table 9. Ask Feup business rules.
 | TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
 
-Table 10. Ask Feup technical requirements.
+Table 10. Ask FEUP technical requirements.
 
 #### 3.3. Restrictions
 | Identifier | Name | Description |
@@ -162,7 +159,7 @@ Table 10. Ask Feup technical requirements.
 | C01 | Deadline | The system should be ready at the end of the semester. |
 | C02 | Development | The system must be developed according to the structure and templates the professors provide. |
 
-Table 11. Ask Feup project restrictions.
+Table 11. Ask FEUP project restrictions.
 
 # A3: Information Architecture
 
@@ -174,7 +171,7 @@ The main goal of this artifact is to bring a visual overview of the archictectur
 
 # 2. Wireframes
 
-#### FR.101: View Top Questions
+#### US.101: View Top Questions
 
 ![Screenshot_2022-09-30_at_22.47.44](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot_2022-09-30_at_22.47.44.png) Figure 3. Top questions page for any kind of user
 
@@ -186,7 +183,7 @@ The main goal of this artifact is to bring a visual overview of the archictectur
 4. Trending topics on the right side composed by the most interactive tags accordingly to number of views, votes and answers until the present moment.
 5. The most relevant questions filtered and sorted by the user, also composed by their number of votes, views, answers, and by their associated tags and author.
 
-#### FR.201: View Personal Feed
+#### US.201: View Personal Feed
 
 ![Screenshot_2022-09-30_at_22.47.14](uploads/1bc582335bfbf630af7e75ae955194c8/Screenshot%202022-09-30%20at%2022.47.14.png) Figure 4. Personal profile for authenticated users
 
