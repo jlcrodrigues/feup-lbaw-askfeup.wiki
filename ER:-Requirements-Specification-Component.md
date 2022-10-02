@@ -44,10 +44,10 @@ For the Ask FEUP system, consider the user stories that are presented in the fol
 #### 2.1. User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US101 | View Top Questions | High | As a User, I want to see the Top Questions, so that I can inform myself about the the most important topics in discussion on the platform at that day. |
-| US102 | Browse Questions | High | As a User, I want to browse questions, so that I can develop more ideas to answer my doubts and to increase my knowledge. |
+| US101 | View Top Questions | High | As a User, I want to see the Top Questions, so that I can inform myself about the most important topics in discussion on the platform on that day. |
+| US102 | Browse Questions | High | As a User, I want to browse questions, so that I can develop more ideas to answer my doubts and increase my knowledge. |
 | US103 | View Recent Questions | Medium | As a User I want to see the recent questions, to have access to the queries chronologically. |
-| US104 | Browse Questions by Tags | Medium | As a User, I want to browse questions by tags, so that I can find answers for my doubts more quickly. |
+| US104 | Browse Questions by Tags | Medium | As a User, I want to browse questions by tags, so that I can find answers to my doubts more quickly. |
 | US105 | View Question Details | Medium | As a User, I want to see question details like author, date and answers, so that I can choose the best approach for my doubt. |
 | US106 | View User Profiles | Medium | As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me with my questions. |
 | US107 | Search | Medium | As a User, I want to search the questions. |
@@ -60,7 +60,7 @@ Table 2. User user stories.
 | US201 | Sign-in | High | As a Visitor, I want to authenticate into the system, so that I can interact with the posts. |
 | US202 | Sign-up | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
 | US203 | OAuth Google Identity Platform Sign-up | Low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a new account to use the platform. |
-| US204 | OAuth Google Identity Platform Sign-in | Low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system. |
+| US204 | OAuth Google Identity Platform Sign-in | Low | As a Visitor, I want to sign in through my Google account, so that I can authenticate myself into the system. |
 
 Table 3. Visitor user stories.
 
@@ -68,18 +68,18 @@ Table 3. Visitor user stories.
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US301 | View Personal Feed | High | As an Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community. |
-| US302 | Post Question | High | As an Authenticated User, I want to post questions, so that I can receive help for my questions. |
+| US302 | Post Question | High | As an Authenticated User, I want to post questions, so that I can receive help with my questions. |
 | US303 | Post Answer | High | As an Authenticated User, I want to be able to post answers, so that I can help the community and increase my score. |
-| US304 | View My Questions | High | As an Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers. |
+| US304 | View My Questions | High | As an Authenticated User, I want to see my questions, so that I can access them more quickly to see the answers. |
 | US305 | View My Answers | High | As an Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary. |
-| US306 | Vote on Questions | Medium | As an Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant. |
+| US306 | Vote on Questions | Medium | As an Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant ones. |
 | US307 | Vote on Answers | Medium | As an Authenticated User, I want to vote on answers, so that I can help the community to show the best approach. |
 | US308 | Comment on Questions | Medium | As an Authenticated User, I want to comment on questions, so that I can ask for reformulation if it is not understandable. |
 | US309 | Comment on Answers | Medium | As an Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong. |
-| US310 | Follow Question | Medium | As an Authenticated User, I want to follow questions, so that I can receive notifications regarding a specific question answers. |
-| US311 | Follow Tags | Medium | As an Authenticated User, I want to follow tags, so that I can see news about specifics topics. |
+| US310 | Follow Question | Medium | As an Authenticated User, I want to follow questions, so that I can receive notifications regarding specific question answers. |
+| US311 | Follow Tags | Medium | As an Authenticated User, I want to follow tags, so that I can see news about specific topics. |
 | US312 | Logout | Medium | As an Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
-| US313 | View/Edit own Profile | Medium | As an Authenticated User, I want to view or edit my own profile, so that I can view or change my user details. |
+| US313 | View/Edit own Profile | Medium | As an Authenticated User, I want to view or edit my profile, so that I can view or change my user details. |
 | US314 | Report Content | Low | As an Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
 | US315 | Support User Badges | Low | As an Authenticated User, I want to support user badges, so that I can support other users to grow on the community. |
 | US316 | Badge Award | Low | As an Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
