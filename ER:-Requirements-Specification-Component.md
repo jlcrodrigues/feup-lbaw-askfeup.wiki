@@ -30,8 +30,9 @@ For the Ask FEUP system, actors are represented in Figure 1 and described in Tab
 | User | A generic user that has access to public information and searches for specific questions on the website. |
 | Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. |
 | Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. |
-| Author | Authenticated user that posted a question, answer or comment and can edit and delete their own post. |
-| Question Author | Authenticated user who created the question. These are able to edit their question's tags and mark an answer as correct. |
+| Question Author | Authenticated user who created the question. This are able to edit their question's tags and mark an answer as correct. |
+| Answer Author | Authenticated user who post an answer for a question. |
+| Comment Author | Authenticated user who post a comment for a question. |
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Administrator | Moderator that is able to manage tags. |
 
