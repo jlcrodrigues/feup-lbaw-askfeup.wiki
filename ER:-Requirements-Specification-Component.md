@@ -6,11 +6,11 @@ The main goal of the project is to develop a web-based system where people can a
 
 The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase its ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
 
-The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for which user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
+The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for each user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
 
 The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator, and Administrator. Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those. Authors are given the option to edit or delete their content. On top of that, question authors can also manage tags and choose the correct answer. Moderators can delete the content and edit the tags on a question. Finally, administrators can manage tags.
 
-Moreover, the stakeholder of Ask Feup will be anyone looking for answers and with an interest to learn.
+Moreover, the stakeholder of Ask FEUP will be anyone looking for answers and with an interest to learn, such as students, researchers, professors, and workers.
 
 # A2: Actors and User stories
 
@@ -20,14 +20,11 @@ This artifact contains the specification of the actors and the user stories to s
 
 For the Ask FEUP system, actors are represented in Figure 1 and described in Table 1.
 
-<div align = "center" >
+<div>
 
-<img src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png"  width=70%>
+![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
 
-</div>
-
-
-Figure 1. Ask FEUP Actors.
+</div>Figure 1. Ask FEUP Actors.
 | Identifier | Description |
 |------------|-------------|
 | User | A generic user that has access to public information and searches for specific questions on the website. |
@@ -100,7 +97,7 @@ Table 4. Authenticated User user stories.
 
 Table 5. Question Author user stories.
 
-#### 2.5.  Answer Author
+#### 2.5. Answer Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US501 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors |
@@ -109,7 +106,7 @@ Table 5. Question Author user stories.
 
 Table 6. Answer Author user stories.
 
-#### 2.6.   Comment Author
+#### 2.6. Comment Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US601 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors |
@@ -139,10 +136,12 @@ Table 9. Administrator user stories.
 #### 3.1. Business rules
 | Identifier | Name | Description |
 |------------|------|-------------|
-| BR101 | Administrators | Administrators are participating members of the community, i.e. can post or vote on questions or answers. |
-| BR102 | Edited Content | Questions and answers edited after being posted should have a clear indication of the editions. |
-| BR103 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
-| BR104 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
+| BR01 | Administrators | Administrators are participating members of the community, i.e. can post or vote on questions or answers. |
+| BR02 | Edited Content | Questions and answers edited after being posted should have a clear indication of the editions. |
+| BR03 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
+| BR04 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
+| BR05 | Manage Own Post | The authenticated users <span dir="">are able to vote, comment, and review their own stories and answers</span>. |
+| BR06 | Dates | Final dates must be later than the other ones. For example, the last edition of a answer, must be later than the previous one. |
 
 Table 10. Ask FEUP business rules.
 
@@ -155,8 +154,8 @@ Table 10. Ask FEUP business rules.
 | TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible. |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc). |
 | TR06 | Database | PostgreSQL with a version of 11 or higher must be used. |
-| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations.** |
-| **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress.** |
+| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations. This is extremely important, to distinguish each user hierarchy and increase the user's trust in the system** |
+| **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress. This is extremely important, because increase the reliability of the system.** |
 | TR09 | Scalability | The system must guarantee that continues working regardless the growth of the numbers of users, questions or answers. |
 | TR10 | Ethics | The system must respect and protect personal informations of the users and their usage data. The system must be forbidden to share these informations <span dir="">without full acknowledgement and permission from its owner</span>. |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
@@ -204,7 +203,7 @@ The following images are the most relevant pages of the system. These images pro
 
 #### Content
 
-1. <span dir="">Search bar for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For exemple, in the case above, it would bring questions and answers correlated with the user profile, like user's responses.</span>
+1. <span dir="">Search bar for keywords/labels which bring the most relevant questions and answers. It is different for each page where the search is done. For example, in the case above, it would bring questions and answers correlated with the user profile, like user's responses.</span>
 2. <span dir="">Menu bar on the left side with buttons that sends the users to their history for each topic.</span>
 3. <span dir="">Summary of all topics of the menu on left side.</span>
 4. <span dir="">Button to edit personal informations, such as name, address, username, etc.</span>
