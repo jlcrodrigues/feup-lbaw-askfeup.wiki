@@ -70,7 +70,7 @@ Table 3. Visitor user stories.
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US301 | View Personal Feed | High | As an Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community. |
+| US301 | View Personal Feed | High | As an Authenticated User, I want to see my personal feed, so that I can expand my knowledge and engage more with the community. |
 | US302 | Post Question | High | As an Authenticated User, I want to post questions, so that I can receive help with my questions. |
 | US303 | Post Answer | High | As an Authenticated User, I want to be able to post answers, so that I can help the community and increase my score. |
 | US304 | View My Questions | High | As an Authenticated User, I want to see my questions, so that I can access them more quickly to see the answers. |
