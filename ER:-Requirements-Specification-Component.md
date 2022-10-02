@@ -140,13 +140,13 @@ Table 9. Ask Feup business rules.
 | Identifier | Name | Description |
 |------------|------|-------------|
 | TR01 | Availability | Apart from possible errors, the system must be available 99 percent of the time in each 24-hour period. |
-**| TR02 | Accessibility | The system must ensure that everyone can access the pages regardless of the web browser being used. |**
-| TR03 | Usability | The system should be simple and easy to use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience. |
-| TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible|
+| TR02 | Accessibility | The system must ensure that everyone can access the pages regardless of the web browser being used. |
+| **TR03 **| **Usability **| **The system should be simple and easy to understand and use. The Ask FEUP system is designed to be used by any user in a context that makes it intuitive, regardless of the age or technical experience, thus no prior knowledge will be required. **|
+| **TR04 **| **Performance **| **The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible.**|
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
 | TR06 | Database | The PostgreSQL database management system must be used, with a version of 11 or higher. |
 | TR07 | Security | The system shall protect information from unauthorized access through the use of an authentication and verification system. |
-**| TR08 | Robustness | The system must be prepared to handle and continue operating when runtime errors occur. |**
+| **TR08** | **Robustness** | **The system must be prepared to handle and continue operating when runtime errors occur. It's of extreme importance that Ask FEUP can keep running despite having some sporadic runtime errors, so that users can keep a enjoyable experience without confusion or stress.** |
 | TR09 | Scalability | 	The system must be prepared to deal with the growth in the number of users and their actions. |
 | TR10 | Ethics | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner). |
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
