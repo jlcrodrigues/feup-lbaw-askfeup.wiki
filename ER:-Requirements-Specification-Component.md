@@ -4,13 +4,12 @@ The project's goal is to provide a free and easy-to-use space online where peopl
 
 The main goal of the project is to develop a web-based system where people can ask, answer and look for different questions regarding a variety of subjects.
 
-The main goal of the project is to develop a web-based system where people can ask, answer and look for different questions regarding a variety of subjects. 
+The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase it is the ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
+The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for which user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
 
-The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase it is the ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way. 
+The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator, and Administrator. Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those. Authors are given the option to edit or delete their content. On top of that, question authors can also manage tags and choose the correct answer. 
 
-The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for which user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags). 
-
-The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator, and Administrator. Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those. Authors are given the option to edit or delete their content. On top of that, question authors can also manage tags and choose the correct answer. Moderators can delete the content and edit the tags on a question. Finally, administrators can manage tags.
+Moderators can delete the content and edit the tags on a question. Finally, administrators can manage tags.
 
 # A2: Actors and User stories
 
@@ -80,47 +79,54 @@ Table 3. Visitor user stories.
 | US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
 | US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
 | US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
+| US316 | Badge Award | low | As a Authenticated User, I want to receive a notification, so that I can know I was awarded a badge |
 
 Table 4. Authenticated User user stories.
 
-#### 2.4. Author - Question, Answer, Comment
+#### 2.4. Question Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US401 | Edit Question | high | As a Question Author, I want to edit questions, so that I can edit the content and correct errors |
 | US402 | Delete Question | high | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant |
-| US403 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors |
-| US404 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant |
-| US405 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors |
-| US406 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant |
-| US407 | Vote on Content | medium | As a Author, I want to receive a notification, so that I can know someone voted ony my content |
-| US408 | Badge Award | low | As a Author, I want to receive a notification, so that I can know I was awarded a badge |
+| US403 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question |
+| US404 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I've found the right answer to my question |
+| US405 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question |
 
-Table 5. Author user stories.
+Table 5. Question Author user stories.
 
-#### 2.5. Question Author
+#### 2.5.  Answer Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US501 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question |
-| US502 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I've found the right answer to my question |
-| US503 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question |
+| US501 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors |
+| US502 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant |
+| US503 | Vote on Answer | medium | As a Answer Author, I want to receive a notification, so that I can know someone voted on my answer |
 
-Table 6. Question Author user stories.
+Table 6. Answer Author user stories.
 
-#### 2.6. Moderator
+#### 2.6.   Comment Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US601 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers |
-| US602 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
-| US603 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
+| US601 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors |
+| US602 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant |
+| US603 | Vote on Content | medium | As a Comment Author, I want to receive a notification, so that I can know someone voted on my comment |
 
-Table 7. Moderator user stories.
+Table 7. Comment Author user stories.
 
-#### 2.7. Administrator
+#### 2.7. Moderator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US701 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
+| US701 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers |
+| US702 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
+| US703 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
 
-Table 8. Administrator user stories.
+Table 8. Moderator user stories.
+
+#### 2.8. Administrator
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
+
+Table 9. Administrator user stories.
 
 # 3. Supplementary Requirements
 
@@ -132,7 +138,7 @@ Table 8. Administrator user stories.
 | BR103 | User Badges | User badges are dependent on the likes and dislikes received on his questions and answers, and also on actions made by the user (first question, first answer, etc). |
 | BR104 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
 
-Table 9. Ask FEUP business rules.
+Table 10. Ask FEUP business rules.
 
 #### 3.2. Technical requirements
 | Identifier | Name | Description |
@@ -150,7 +156,7 @@ Table 9. Ask FEUP business rules.
 | TR11 | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
 | TR12 | Accessibility | The system must ensure that is accessible in any place of the world. |
 
-Table 10. Ask FEUP technical requirements.
+Table 11. Ask FEUP technical requirements.
 
 #### 3.3. Restrictions
 | Identifier | Name | Description |
@@ -158,7 +164,7 @@ Table 10. Ask FEUP technical requirements.
 | C01 | Deadline | The system should be ready at the end of the semester. |
 | C02 | Development | The system must be developed according to the structure and templates the professors provide. |
 
-Table 11. Ask FEUP project restrictions.
+Table 12. Ask FEUP project restrictions.
 
 # A3: Information Architecture
 
