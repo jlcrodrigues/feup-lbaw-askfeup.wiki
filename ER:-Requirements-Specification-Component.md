@@ -19,7 +19,12 @@ This artifact contains the specification of the actors and the user stories to s
 
 For the Ask FEUP system, actors are represented in Figure 1 and described in Table 1.
 
-![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
+<div align = "center" >
+
+<img src="uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png"  width=70%>
+
+</div>
+
 
 Figure 1. Ask FEUP Actors.
 | Identifier | Description |
