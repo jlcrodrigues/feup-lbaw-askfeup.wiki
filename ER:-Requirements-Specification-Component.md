@@ -4,9 +4,9 @@ The project's goal is to provide a free and easy-to-use space online where peopl
 
 The main goal of the project is to develop a web-based system where people can ask, answer and look for different questions regarding a variety of subjects.
 
-The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase its ease of access. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
+The web contains a lot of information, but sometimes it's hard to find an answer to the question you want to ask. By presenting a space where users can ask and answer questions, we are looking to spread information and increase its accessibility. We can achieve this by providing a space for discussion among the users, allowing the delivery of information in a free and collaborative way.
 
-The program has a registration system that keeps track of users and allows for the distinction of privileges between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, the latter two can be voted by the community and sorted accordingly. This voting system is used to calculate a score for each user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
+The program has a registration system that keeps track of users and allows for the distinction of permissions between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, both can be voted by the community and sorted accordingly. This voting system is used to calculate a score for each user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
 
 The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator, and Administrator. Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those. Authors are given the option to edit or delete their content. On top of that, question authors can also manage tags and choose the correct answer. Moderators can delete the content and edit the tags on a question. Finally, administrators can manage tags.
 
@@ -28,10 +28,10 @@ Figure 1. Ask FEUP Actors.
 |------------|-------------| 
 | User | A generic user that has access to public information and searches for specific questions on the website. | 
 | Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. | 
-| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. | 
-| Question Author | Authenticated user who created the question. This are able to edit their question's tags and mark an answer as correct. | 
-| Answer Author | Authenticated user who post an answer for a question. | 
-| Comment Author | Authenticated user who post a comment for a question. | 
+| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed and follow tags. | 
+| Question Author | Authenticated user who created the question. They are able to edit their question's tags and mark an answer as correct. | 
+| Answer Author | Authenticated user who posts an answer to a question. | 
+| Comment Author | Authenticated user who posts a comment for a question. | 
 | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. | 
 | Administrator | Moderator that is able to manage tags. |
 
@@ -179,7 +179,7 @@ The main goal of this artifact is to provide a visual overview of the architectu
 
 The following image is an overview of the architecture of the system pages. It helps to understand how pages are synchronized.
 
-![sitemap_lbaw](uploads/5429cab212b6c49bbffedb1093b769e9/sitemap_lbaw.png) Figure 2. Architecture pages
+![sitemap_lbaw_1_](uploads/32c740df6225022a2ceca85dc53538e0/sitemap_lbaw_1_.png) Figure 2. Architecture pages
 
 # 2. Wireframes
 
