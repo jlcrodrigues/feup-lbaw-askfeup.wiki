@@ -25,16 +25,15 @@ For the Ask FEUP system, actors are represented in Figure 1 and described in Tab
 ![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
 
 </div>Figure 1. Ask FEUP Actors.
-
-| Identifier | Description | 
-|------------|-------------| 
-| User | A generic user that has access to public information and searches for specific questions on the website. | 
-| Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. | 
-| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. | 
-| Question Author | Authenticated user who created the question. This are able to edit their question's tags and mark an answer as correct. | 
-| Answer Author | Authenticated user who post an answer for a question. | 
-|Comment Author | Authenticated user who post a comment for a question. | 
-| Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. | 
+| Identifier | Description |
+|------------|-------------|
+| User | A generic user that has access to public information and searches for specific questions on the website. |
+| Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. |
+| Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. |
+| Question Author | Authenticated user who created the question. This are able to edit their question's tags and mark an answer as correct. |
+| Answer Author | Authenticated user who post an answer for a question. |
+| Comment Author | Authenticated user who post a comment for a question. |
+| Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. |
 | Administrator | Moderator that is able to manage tags. |
 
 Table 1. Ask FEUP Actors description.
@@ -69,22 +68,22 @@ Table 3. Visitor user stories.
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US301 | View Personal Feed | high | As a Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community. |
-| US302 | Post Question | high | As a Authenticated User, I want to post questions, so that I can receive help for my questions. |
+| US301 | View Personal Feed | high | As an Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community. |
+| US302 | Post Question | high | As an Authenticated User, I want to post questions, so that I can receive help for my questions. |
 | US303 | Post Answer | high | As an Authenticated User, I want to be able to post answers, so that I can help the community and increase my score. |
-| US304 | View My Questions | high | As a Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers. |
-| US305 | View My Answers | high | As a Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary. |
-| US306 | Vote on Questions | medium | As a Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant. |
-| US307 | Vote on Answers | medium | As a Authenticated User, I want to vote on answers, so that I can help the community to show the best approach. |
-| US308 | Comment on Questions | medium | As a Authenticated User, I want to comment on questions, so that I can ask for reformulation if it is not understandable. |
-| US309 | Comment on Answers | medium | As a Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong. |
-| US310 | Follow Question | medium | As a Authenticated User, I want to follow questions, so that I can receive notifications regarding a specific question answers. |
-| US311 | Follow Tags | medium | As a Authenticated User, I want to follow tags, so that I can see news about specifics topics. |
-| US312 | Logout | medium | As a Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
-| US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details. |
-| US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
-| US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community. |
-| US316 | Badge Award | low | As a Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
+| US304 | View My Questions | high | As an Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers. |
+| US305 | View My Answers | high | As an Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary. |
+| US306 | Vote on Questions | medium | As an Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant. |
+| US307 | Vote on Answers | medium | As an Authenticated User, I want to vote on answers, so that I can help the community to show the best approach. |
+| US308 | Comment on Questions | medium | As an Authenticated User, I want to comment on questions, so that I can ask for reformulation if it is not understandable. |
+| US309 | Comment on Answers | medium | As an Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong. |
+| US310 | Follow Question | medium | As an Authenticated User, I want to follow questions, so that I can receive notifications regarding a specific question answers. |
+| US311 | Follow Tags | medium | As an Authenticated User, I want to follow tags, so that I can see news about specifics topics. |
+| US312 | Logout | medium | As an Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
+| US313 | View/Edit own Profile | medium | As an Authenticated User, I want to view or edit my own profile, so that I can view or change my user details. |
+| US314 | Report Content | low | As an Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
+| US315 | Support User Badges | low | As an Authenticated User, I want to support user badges, so that I can support other users to grow on the community. |
+| US316 | Badge Award | low | As an Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
 
 Table 4. Authenticated User user stories.
 
@@ -102,9 +101,9 @@ Table 5. Question Author user stories.
 #### 2.5. Answer Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US501 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors. |
-| US502 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant. |
-| US503 | Vote on Answer | medium | As a Answer Author, I want to receive a notification, so that I can know someone voted on my answer. |
+| US501 | Edit Answer | high | As an Answer Author, I want to edit answer, so that I can edit the content and correct errors. |
+| US502 | Delete Answer | high | As an Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant. |
+| US503 | Vote on Answer | medium | As an Answer Author, I want to receive a notification, so that I can know someone voted on my answer. |
 
 Table 6. Answer Author user stories.
 
@@ -129,7 +128,7 @@ Table 8. Moderator user stories.
 #### 2.8. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions. |
+| US801 | Manage Tags | medium | As an Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions. |
 
 Table 9. Administrator user stories.
 
