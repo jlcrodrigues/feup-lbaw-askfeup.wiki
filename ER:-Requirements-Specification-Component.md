@@ -24,9 +24,7 @@ For the Ask FEUP system, actors are represented in Figure 1 and described in Tab
 
 ![](uploads/3cb138c256a2e433353cb57fced592bd/Screenshot_2022-10-02_at_10.53.05.png)
 
-</div>
-
-Figure 1. Ask FEUP Actors. 
+</div>Figure 1. Ask FEUP Actors.
 
 | Identifier | Description | |------------|-------------| | User | A generic user that has access to public information and searches for specific questions on the website. | | Visitor | An unauthenticated user can register himself (sign up or sign in) in the system other than to see all kinds of questions or answers, although can not with them. | | Authenticated User | Authenticated users that can ask, interact and follow questions, view their own feed, and follow tags. | | Question Author | Authenticated user who created the question. This are able to edit their question's tags and mark an answer as correct. | | Answer Author | Authenticated user who post an answer for a question. | | Comment Author | Authenticated user who post a comment for a question. | | Moderator | Authenticated user that is responsible for some specific supervisory and moderation functions. | | Administrator | Moderator that is able to manage tags. |
 
@@ -62,67 +60,67 @@ Table 3. Visitor user stories.
 #### 2.3. Authenticated User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US301 | View Personal Feed | high | As a Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community |
-| US302 | Post Question | high | As a Authenticated User, I want to post questions, so that I can receive help for my questions |
+| US301 | View Personal Feed | high | As a Authenticated User, I want to see my personal feed, so that I can improve my personal information and also engage more with the community. |
+| US302 | Post Question | high | As a Authenticated User, I want to post questions, so that I can receive help for my questions. |
 | US303 | Post Answer | high | As an Authenticated User, I want to be able to post answers, so that I can help the community and increase my score. |
-| US304 | View My Questions | high | As a Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers |
-| US305 | View My Answers | high | As a Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary |
-| US306 | Vote on Questions | medium | As a Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant |
-| US307 | Vote on Answers | medium | As a Authenticated User, I want to vote on answers, so that I can help the community to show the best approach |
+| US304 | View My Questions | high | As a Authenticated User, I want to see my questions, so that I can access it more quickly to see the answers. |
+| US305 | View My Answers | high | As a Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary. |
+| US306 | Vote on Questions | medium | As a Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant. |
+| US307 | Vote on Answers | medium | As a Authenticated User, I want to vote on answers, so that I can help the community to show the best approach. |
 | US308 | Comment on Questions | medium | As a Authenticated User, I want to comment on questions, so that I can ask for reformulation if it is not understandable. |
-| US309 | Comment on Answers | medium | As a Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong |
+| US309 | Comment on Answers | medium | As a Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong. |
 | US310 | Follow Question | medium | As a Authenticated User, I want to follow questions, so that I can receive notifications regarding a specific question answers. |
 | US311 | Follow Tags | medium | As a Authenticated User, I want to follow tags, so that I can see news about specifics topics. |
-| US312 | Logout | medium | As a Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user |
-| US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details |
-| US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments |
-| US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community |
-| US316 | Badge Award | low | As a Authenticated User, I want to receive a notification, so that I can know I was awarded a badge |
+| US312 | Logout | medium | As a Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
+| US313 | View/Edit own Profile | medium | As a Authenticated User, I want to view or edit my own profile, so that I can view or change my user details. |
+| US314 | Report Content | low | As a Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
+| US315 | Support User Badges | low | As a Authenticated User, I want to support user badges, so that I can support other users to grow on the community. |
+| US316 | Badge Award | low | As a Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
 
 Table 4. Authenticated User user stories.
 
 #### 2.4. Question Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US401 | Edit Question | high | As a Question Author, I want to edit questions, so that I can edit the content and correct errors |
-| US402 | Delete Question | high | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant |
-| US403 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question |
-| US404 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I have found the right answer to my question |
-| US405 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question |
+| US401 | Edit Question | high | As a Question Author, I want to edit questions, so that I can edit the content and correct errors. |
+| US402 | Delete Question | high | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant. |
+| US403 | Edit Question Tags | medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question. |
+| US404 | Mark Answer as Correct | medium | As a Question Author, I want to mark an answer as correct, so that I can express I have found the right answer to my question. |
+| US405 | Answer to Question | medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer on my question. |
 
 Table 5. Question Author user stories.
 
 #### 2.5. Answer Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US501 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors |
-| US502 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant |
-| US503 | Vote on Answer | medium | As a Answer Author, I want to receive a notification, so that I can know someone voted on my answer |
+| US501 | Edit Answer | high | As a Answer Author, I want to edit answer, so that I can edit the content and correct errors. |
+| US502 | Delete Answer | high | As a Answer Author, I want to delete answer, so that I can remove answers that are no longer relevant. |
+| US503 | Vote on Answer | medium | As a Answer Author, I want to receive a notification, so that I can know someone voted on my answer. |
 
 Table 6. Answer Author user stories.
 
 #### 2.6. Comment Author
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US601 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors |
-| US602 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant |
-| US603 | Vote on Content | medium | As a Comment Author, I want to receive a notification, so that I can know someone voted on my comment |
+| US601 | Edit Comment | medium | As a Comment Author, I want to edit comment, so that I can edit the content and correct errors. |
+| US602 | Delete Comment | medium | As a Comment Author, I want to delete comment, so that I can remove comments that are no longer relevant. |
+| US603 | Vote on Content | medium | As a Comment Author, I want to receive a notification, so that I can know someone voted on my comment. |
 
 Table 7. Comment Author user stories.
 
 #### 2.7. Moderator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US701 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers |
-| US702 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question |
-| US703 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them |
+| US701 | Delete Content | medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers. |
+| US702 | Edit Question Tags | medium | As a Moderator, I want to edit question tags, so that I can make tags match accurately the question. |
+| US703 | Manage Content Reports | low | As a Moderator, I want to manage content reports, so that I can decide what to do with them. |
 
 Table 8. Moderator user stories.
 
 #### 2.8. Administrator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions |
+| US801 | Manage Tags | medium | As a Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions. |
 
 Table 9. Administrator user stories.
 
@@ -149,7 +147,7 @@ Table 10. Ask FEUP business rules.
 | TR04 | Performance | The system should have the fastest achievable response time, so the time spent in-between pages is minimal ultimately making the experience the most dynamic possible. |
 | TR05 | Portability | The server-side system should work across multiple platforms (Linux, Mac OS, etc). |
 | TR06 | Database | PostgreSQL with a version of 11 or higher must be used. |
-| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations. This is extremely important, to distinguish each user hierarchy and increase the user's trust in the system** |
+| **TR07** | **Security** | **The system should ensure the protection of information in relation to unauthenticated and low permission users. Specific users must be able to access specific informations. This is extremely important, to distinguish each user hierarchy and increase the user's trust in the system.** |
 | **TR08** | **Robustness** | **The system must keep running despite having some sporadic runtime errors, so that users can keep an enjoyable experience without confusion or stress. This is extremely important, because increase the reliability of the system.** |
 | TR09 | Scalability | The system must guarantee that continues working regardless the growth of the numbers of users, questions or answers. |
 | TR10 | Ethics | The system must respect and protect personal informations of the users and their usage data. The system must be forbidden to share these informations <span dir="">without full acknowledgement and permission from its owner</span>. |
