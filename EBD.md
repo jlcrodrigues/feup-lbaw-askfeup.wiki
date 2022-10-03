@@ -152,6 +152,7 @@ Changes made to the first submission:
 
 GROUP2221, 03/10/2022
 
-* Group member 1 name, email (Editor)
-* Isabella Colombarolli, up201902617@edu.fe.up.pt
-* ...
+* Igor Diniz, [up202000162@edu.fe.up.pt](mailto:up202000162@edu.fe.up.pt)
+* Isabella Colombarolli, [up201900162@edu.fe.up.pt](mailto:up201900162@edu.fe.up.pt)
+* José Luís Rodrigues, [up202008462@edu.fe.up.pt](mailto:up202008462@edu.fe.up.pt) (Editor)
+* Pedro Nunes, [up201905396@edu.fe.up.pt](mailto:up201905396@edu.fe.up.pt)
