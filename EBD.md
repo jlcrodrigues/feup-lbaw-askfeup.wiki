@@ -14,6 +14,7 @@
 ### 2. Additional Business Rules
 
 > Business rules can be included in the UML diagram as UML notes or in a table in this section.
+* BR02. Questions and answers edited after being posted should have a clear indication of the editions.
 
 ---
 
