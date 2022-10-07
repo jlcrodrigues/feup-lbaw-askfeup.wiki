@@ -8,12 +8,13 @@
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
+> UML class diagram containing the classes, associations, multiplicity and roles.\
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
 ### 2. Additional Business Rules
 
 > Business rules can be included in the UML diagram as UML notes or in a table in this section.
+
 * BR02. Questions and answers edited after being posted should have a clear indication of the editions.
 
 ---
@@ -24,10 +25,9 @@
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
+> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
 
 > Relation schemas are specified in the compact notation:
-
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
 | R01 | Table1(**id**, attribute NN) |
@@ -38,7 +38,6 @@
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:
-
 | Domain Name | Domain Specification |
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
@@ -47,7 +46,6 @@
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
-
 | **TABLE R01** | User |
 |---------------|------|
 | **Keys** | { id }, { email } |
@@ -57,7 +55,7 @@
 | ... | ... |
 | **NORMAL FORM** | BCNF |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
+> If necessary, description of the changes necessary to convert the schema to BCNF.\
 > Justification of the BCNF.
 
 ---
@@ -69,7 +67,6 @@
 ### 1. Database Workload
 
 > A study of the predicted system load (database load). Estimate of tuples at each relation.
-
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
 |------------------------|-------------------|------------------------|----------------------|
 | R01 | Table1 | units | dozens |
@@ -81,21 +78,11 @@
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Cardinality** | Attribute cardinality: low/medium/high | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
 
 #### 2.2. Full-text Search Indices
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
-
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Relation where the index is applied |
@@ -108,7 +95,6 @@
 ### 3. Triggers
 
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
-
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
 | **Description** | Trigger description, including reference to the business rules involved |
@@ -117,7 +103,6 @@
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
-
 | SQL Reference | Transaction Name |
 |---------------|------------------|
 | Justification | Justification for the transaction. |
@@ -144,16 +129,13 @@
 
 ## Revision history
 
-Changes made to the first submission:
-
-1. Item 1
-1. ..
+No changes were made yet.
 
 ---
 
 GROUP2221, 03/10/2022
 
-* Igor Diniz, [up202000162@edu.fe.up.pt](mailto:up202000162@edu.fe.up.pt)
-* Isabella Colombarolli, [up201900162@edu.fe.up.pt](mailto:up201900162@edu.fe.up.pt)
-* José Luís Rodrigues, [up202008462@edu.fe.up.pt](mailto:up202008462@edu.fe.up.pt) (Editor)
-* Pedro Nunes, [up201905396@edu.fe.up.pt](mailto:up201905396@edu.fe.up.pt)
+* Igor Diniz, up202000162@edu.fe.up.pt
+* Isabella Colombarolli, up201900162@edu.fe.up.pt
+* José Luís Rodrigues, up202008462@edu.fe.up.pt (Editor)
+* Pedro Nunes, up201905396@edu.fe.up.pt
