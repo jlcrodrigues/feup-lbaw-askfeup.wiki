@@ -52,6 +52,13 @@
 >
 > Table 1. Relational Schema
 
+<span dir="">Legend:</span>
+
+* <span dir="">UK = UNIQUE KEY</span>
+* <span dir="">NN = NOT NULL</span>
+* <span dir="">DF = DEFAULT</span>
+* <span dir="">CK = CHECK.</span>
+
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation: | Domain Name | Domain Specification | |-------------|----------------------| | Today | DATE DEFAULT CURRENT_DATE | | Priority | ENUM ('High', 'Medium', 'Low') |
