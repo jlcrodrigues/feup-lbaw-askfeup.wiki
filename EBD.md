@@ -45,10 +45,10 @@
 > | R09 | <span dir="">Report(**reportID**, reason NN, </span>date NN CK date <= Today<span dir="">, questionID </span>→<span dir=""> Question NN, answerID </span>→<span dir=""> Answer NN, commentID </span>→<span dir=""> Comment NN)</span> |
 > | R10 | <span dir="">TopicTag(**topicID** </span>→<span dir=""> Topic, **tagID** </span>→<span dir=""> Tag)</span> |
 > | R11 | <span dir="">UserTag(**username** </span>→<span dir=""> User, **tagName** </span>→<span dir=""> Tag)</span> |
-> | R12 | <span dir="">UserBadgeAchievements(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
-> | R13 | <span dir="">UserBadgeSupports(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
+> | R12 | <span dir="">UserBadgeAchievement(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
+> | R13 | <span dir="">UserBadgeSupport(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
 > | R14 | <span dir="">QuestionTag(**questionID** </span>→<span dir=""> Question, **tagName** </span>→<span dir=""> Tag)</span> |
-> | R15 | <span dir="">QuestionUserFollowers(**questionID** </span>→<span dir=""> Question, **username** </span>→<span dir=""> User)</span> |
+> | R15 | <span dir="">QuestionUserFollower(**questionID** </span>→<span dir=""> Question, **username** </span>→<span dir=""> User)</span> |
 >
 > Table 1. Relational Schema
 
