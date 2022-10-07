@@ -20,16 +20,11 @@ This artifact contains the specification of the actors and the user stories to s
 
 For the Ask FEUP system, actors are represented in Figure 1 and described in Table 1.
 
-<div align = "center" >
+<div>
 
-<img src="uploads/fbfec8182d7f38e3cf95c31dde4b8e24/Screenshot_2022-10-02_at_23.17.43.png"  width=60%>
+![](uploads/fbfec8182d7f38e3cf95c31dde4b8e24/Screenshot_2022-10-02_at_23.17.43.png)
 
-</div>
-
-Figure 1. Ask FEUP Actors.
-
-<br>
-
+</div>Figure 1. Ask FEUP Actors.
 | Identifier | Description |
 |------------|-------------|
 | User | A generic user that has access to public information and searches for specific questions on the website. |
@@ -148,6 +143,7 @@ Table 9. Administrator user stories.
 | BR04 | Deleted User | When a user is deleted, his content remains untouched, but the user is replaced as a "ghost". |
 | BR05 | Manage Own Post | The authenticated users <span dir="">are able to vote, comment, and review their own stories and answers</span>. |
 | BR06 | Dates | Final dates must be later than the other ones. For example, the last edition of an answer must be later than the previous one. |
+| BR07 | Calculated attributes | The number of views, votes, answers, and supports of a badge should be calculated. |
 
 Table 10. Ask FEUP business rules.
 
@@ -216,7 +212,9 @@ The following images are the most relevant pages of the system. These images pro
 
 # Revision history
 
-No changes were made yet.
+Changes made to the first submission:
+
+1. BR07 added in the business rules section.
 
 # 
 
