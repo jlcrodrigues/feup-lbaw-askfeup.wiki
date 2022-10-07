@@ -51,13 +51,13 @@
 > | R15 | <span dir="">QuestionUserFollower(**questionID** </span>→<span dir=""> Question, **username** </span>→<span dir=""> User)</span> |
 >
 > Table 1. Relational Schema
-
-<span dir="">Legend:</span>
-
-* <span dir="">UK = UNIQUE KEY</span>
-* <span dir="">NN = NOT NULL</span>
-* <span dir="">DF = DEFAULT</span>
-* <span dir="">CK = CHECK.</span>
+>
+> <span dir="">Legend:</span>
+>
+> * <span dir="">UK = UNIQUE KEY</span>
+> * <span dir="">NN = NOT NULL</span>
+> * <span dir="">DF = DEFAULT</span>
+> * <span dir="">CK = CHECK.</span>
 
 ### 2. Domains
 
