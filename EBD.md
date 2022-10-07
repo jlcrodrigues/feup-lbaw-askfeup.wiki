@@ -45,7 +45,7 @@
 > | R09 | <span dir="">report(**report_id**, reason NN, </span>date NN CK date <= Today<span dir="">, question_id </span>→<span dir=""> question NN, answer_id </span>→<span dir=""> answer NN, comment_id </span>→<span dir=""> comment NN)</span> |
 > | R10 | <span dir="">topic_tag(**topic_id** </span>→<span dir=""> topic, **tag_id** </span>→<span dir=""> tag)</span> |
 > | R11 | <span dir="">user_tag(**user_id** </span>→<span dir=""> user, **tag_name** </span>→<span dir=""> tag)</span> |
-> | R12 | <span dir="">user_badge_support (</span>**user_who_supports** -> user, **<span dir="">user_who_achieves</span>**<span dir=""> -> user, **badge_name** -> badge)</span> |
+> | R12 | <span dir="">user_badge_support (</span>**user_who_supports** → user, **<span dir="">user_who_achieves</span>**<span dir=""> </span>→<span dir=""> user, **badge_name** </span>→<span dir=""> badge)</span> |
 > | R13 | <span dir="">question_tag(**question_id** </span>→<span dir=""> question, **tag_name** </span>→<span dir=""> tag)</span> |
 > | R14 | <span dir="">question_user_follower(**question_id** </span>→<span dir=""> question, </span>**user_id**<span dir=""> </span>→<span dir=""> user)</span> |
 >
