@@ -10,7 +10,7 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-![AskFEUP-UML](uploads/581ffa46cefe5cf07b0822217593a817/AskFEUP-UML.jpeg)
+![AskFEUP-UML](uploads/3a4e9163a434aea99052bb5d2bb687df/AskFEUP-UML.jpeg)
 
 ### 2. Additional Business Rules
 
