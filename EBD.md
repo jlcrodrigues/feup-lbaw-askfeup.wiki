@@ -10,7 +10,7 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-![AskFEUP-UML](uploads/7ecf98cb0a4a7d1375f0313ba3bde660/AskFEUP-UML.jpeg)
+![AskFEUP-UML](uploads/7ecf98cb0a4a7d1375f0313ba3bde660/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
 
 ### 2. Additional Business Rules
 
@@ -25,40 +25,40 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+> The main goals of this artifact are to deploy the Relational Model from the UML, to identify the domains and also functional dependencies in relations, so that the schema may be validated.
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
+> The following table represents the conversion from an UML Class Diagram to a Relation Model of the Ask FEUP project.
 
 > Relation schemas are specified in the compact notation:
 > | Relation reference | Relation Compact Notation |
 > |--------------------|---------------------------|
-> | R01 | Table1(**id**, attribute NN) |
-> | R02 | Table2(**id**, attribute → Table1 NN) |
-> | R03 | Table3(**id1**, id2 → Table2, attribute UK NN) |
-> | R04 | Table4((**id1**, **id2**) → Table3, id3, attribute CK attribute > 0) |
+> | R01 | Topic(**topicName**, numViews NN CK numViews >= 0) → |
+> | R02 | Tag(**tagName**) |
+> | R03 | Question(**questionID**, title NN, fulltext NN, numVotes NN CK numVotes >= 0, <span dir="">numViews NN CK numViews >= 0, numAnswers NN CK numAnswers >= 0, date NN CK date <= Today, wasEdited NN DF 0, author </span>→<span dir=""> User</span> NN) |
+> | R04 | <span dir="">Badge(**badgeName**, numSupports NN CK numSupports >= 0, date NN CK date <= Today)</span> |
+> | R05 | <span dir="">User(**username**, name NN, email </span>UK <span dir="">NN, password NN, score NN, isRegistered NN, isModerator NN, isAdmin NN)</span> |
+> | R06 | <span dir="">Answer(**answerID**, fulltext NN, numVotes NN CK numVotes >= 0, isCorrect NN, date NN CK date <= Today, questionID </span>→<span dir=""> Question </span>NN<span dir="">, username </span>→<span dir=""> User </span>NN<span dir="">)</span> |
+> | R07 | <span dir="">Notification(**notificationID**, notificationText NN, date NN CK date <= Today, viewed NN DF 0, username </span>→<span dir=""> User </span>NN<span dir="">)</span> |
+> | R08 | <span dir="">Comment(**commentID**, name NN, fulltext NN, numVotes NN CK numVotes >= 0, date NN CK date <= Today, answerID </span>→<span dir=""> Answer NN, username </span>→<span dir=""> User NN)</span> |
+> | R09 | <span dir="">Report(**reportID**, reason NN, </span>date NN CK date <= Today<span dir="">, questionID </span>→<span dir=""> Question NN, answerID </span>→<span dir=""> Answer NN, commentID </span>→<span dir=""> Comment NN)</span> |
+> | R10 | <span dir="">TopicTag(**topicID** </span>→<span dir=""> Topic, **tagID** </span>→<span dir=""> Tag)</span> |
+> | R11 | <span dir="">UserTag(**username** </span>→<span dir=""> User, **tagName** </span>→<span dir=""> Tag)</span> |
+> | R12 | <span dir="">UserBadgeAchievements(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
+> | R13 | <span dir="">UserBadgeSupports(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
+> | R14 | <span dir="">QuestionTag(**questionID** </span>→<span dir=""> Question, **tagName** </span>→<span dir=""> Tag)</span> |
+> | R15 | <span dir="">QuestionUserFollowers(**questionID** </span>→<span dir=""> Question, **username** </span>→<span dir=""> User)</span> |
 >
+> Table 1. Relational Schema
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:
-| Domain Name | Domain Specification |
-|-------------|----------------------|
-| Today | DATE DEFAULT CURRENT_DATE |
-| Priority | ENUM ('High', 'Medium', 'Low') |
+> The specification of additional domains can also be made in a compact form, using the notation: | Domain Name | Domain Specification | |-------------|----------------------| | Today | DATE DEFAULT CURRENT_DATE | | Priority | ENUM ('High', 'Medium', 'Low') |
 
 ### 3. Schema validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
-| **TABLE R01** | User |
-|---------------|------|
-| **Keys** | { id }, { email } |
-| **Functional Dependencies:** |  |
-| FD0101 | id → {email, name} |
-| FD0102 | email → {id, name} |
-| ... | ... |
-| **NORMAL FORM** | BCNF |
+> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization. | **TABLE R01** | User | |---------------|------| | **Keys** | { id }, { email } | | **Functional Dependencies:** | | | FD0101 | id → {email, name} | | FD0102 | email → {id, name} | | ... | ... | | **NORMAL FORM** | BCNF |
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.\
 > Justification of the BCNF.
@@ -71,55 +71,25 @@
 
 ### 1. Database Workload
 
-> A study of the predicted system load (database load). Estimate of tuples at each relation.
-| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
-|------------------------|-------------------|------------------------|----------------------|
-| R01 | Table1 | units | dozens |
-| R03 | Table3 | units | dozens |
+> A study of the predicted system load (database load). Estimate of tuples at each relation. | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** | |------------------------|-------------------|------------------------|----------------------| | R01 | Table1 | units | dozens | | R03 | Table3 | units | dozens |
 
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Cardinality** | Attribute cardinality: low/medium/high | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
-| **Trigger** | TRIGGER01 |
-|-------------|-----------|
-| **Description** | Trigger description, including reference to the business rules involved |
-| `SQL code` |  |
+> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values. | **Trigger** | TRIGGER01 | |-------------|-----------| | **Description** | Trigger description, including reference to the business rules involved | | `SQL code` | |
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+> Transactions needed to assure the integrity of the data. | SQL Reference | Transaction Name | |---------------|------------------| | Justification | Justification for the transaction. | | Isolation level | Isolation level of the transaction. | | `Complete SQL Code` | |
 
 ## Annex A. SQL Code
 
