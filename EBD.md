@@ -10,7 +10,7 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-![AskFEUP-UML](uploads/7ecf98cb0a4a7d1375f0313ba3bde660/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
+![AskFEUP-UML](uploads/b92afe63311f8e23c726dcb8e002d17a/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
 
 ### 2. Additional Business Rules
 
@@ -34,21 +34,20 @@
 > Relation schemas are specified in the compact notation:
 > | Relation reference | Relation Compact Notation |
 > |--------------------|---------------------------|
-> | R01 | Topic(**topicName**, numViews NN CK numViews >= 0) → |
-> | R02 | Tag(**tagName**) |
-> | R03 | Question(**questionID**, title NN, fulltext NN, numVotes NN CK numVotes >= 0, <span dir="">numViews NN CK numViews >= 0, numAnswers NN CK numAnswers >= 0, date NN CK date <= Today, wasEdited NN DF 0, author </span>→<span dir=""> User</span> NN) |
-> | R04 | <span dir="">Badge(**badgeName**, numSupports NN CK numSupports >= 0, date NN CK date <= Today)</span> |
-> | R05 | <span dir="">User(**username**, name NN, email </span>UK <span dir="">NN, password NN, score NN, isRegistered NN, isModerator NN, isAdmin NN)</span> |
-> | R06 | <span dir="">Answer(**answerID**, fulltext NN, numVotes NN CK numVotes >= 0, isCorrect NN, date NN CK date <= Today, questionID </span>→<span dir=""> Question </span>NN<span dir="">, username </span>→<span dir=""> User </span>NN<span dir="">)</span> |
-> | R07 | <span dir="">Notification(**notificationID**, notificationText NN, date NN CK date <= Today, viewed NN DF 0, username </span>→<span dir=""> User </span>NN<span dir="">)</span> |
-> | R08 | <span dir="">Comment(**commentID**, name NN, fulltext NN, numVotes NN CK numVotes >= 0, date NN CK date <= Today, answerID </span>→<span dir=""> Answer NN, username </span>→<span dir=""> User NN)</span> |
-> | R09 | <span dir="">Report(**reportID**, reason NN, </span>date NN CK date <= Today<span dir="">, questionID </span>→<span dir=""> Question NN, answerID </span>→<span dir=""> Answer NN, commentID </span>→<span dir=""> Comment NN)</span> |
-> | R10 | <span dir="">TopicTag(**topicID** </span>→<span dir=""> Topic, **tagID** </span>→<span dir=""> Tag)</span> |
-> | R11 | <span dir="">UserTag(**username** </span>→<span dir=""> User, **tagName** </span>→<span dir=""> Tag)</span> |
-> | R12 | <span dir="">UserBadgeAchievement(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
-> | R13 | <span dir="">UserBadgeSupport(**username** </span>→<span dir=""> User, **badgeName** </span>→<span dir=""> Badge)</span> |
-> | R14 | <span dir="">QuestionTag(**questionID** </span>→<span dir=""> Question, **tagName** </span>→<span dir=""> Tag)</span> |
-> | R15 | <span dir="">QuestionUserFollower(**questionID** </span>→<span dir=""> Question, **username** </span>→<span dir=""> User)</span> |
+> | R01 | topic(**topic_name**, num_views NN CK num_views >= 0) |
+> | R02 | tag(**tag_name**) |
+> | R03 | question(**question_id**, title NN, full_text NN, num_votes NN CK num_votes >= 0, <span dir="">num_views NN CK num_views >= 0, num_answers NN CK num_answers >= 0, date NN CK date <= Today, was_edited NN DF 0, author </span>→<span dir=""> user</span> NN) |
+> | R04 | <span dir="">badge(**badge_name**, num_supports NN CK num_supports >= 0, date NN CK date <= Today)</span> |
+> | R05 | <span dir="">user(**username**, name NN, email </span>UK <span dir="">NN, password NN, score NN, is_registered NN, is_moderator NN, is_admin NN)</span> |
+> | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, username </span>→<span dir=""> user </span>NN<span dir="">)</span> |
+> | R07 | <span dir="">notification(**notification_id**, notification_text NN, date NN CK date <= Today, viewed NN DF 0, username </span>→<span dir=""> user </span>NN<span dir="">)</span> |
+> | R08 | <span dir="">comment(**comment_id**, name NN, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, answer_id </span>→<span dir=""> answer NN, username </span>→<span dir=""> user NN)</span> |
+> | R09 | <span dir="">report(**report_id**, reason NN, </span>date NN CK date <= Today<span dir="">, question_id </span>→<span dir=""> question NN, answer_id </span>→<span dir=""> answer NN, comment_id </span>→<span dir=""> comment NN)</span> |
+> | R10 | <span dir="">topic_tag(**topic_id** </span>→<span dir=""> topic, **tag_id** </span>→<span dir=""> tag)</span> |
+> | R11 | <span dir="">user_tag(**username** </span>→<span dir=""> user, **tag_name** </span>→<span dir=""> tag)</span> |
+> | R12 | <span dir="">user_badge_support (</span>**user_who_supports** -> user, **<span dir="">user_who_achieves</span>**<span dir=""> -> user, **badge_name** -> badge)</span> |
+> | R13 | <span dir="">question_tag(**question_id** </span>→<span dir=""> question, **tag_name** </span>→<span dir=""> tag)</span> |
+> | R14 | <span dir="">question_user_follower(**question_id** </span>→<span dir=""> question, **username** </span>→<span dir=""> user)</span> |
 >
 > Table 1. Relational Schema
 >
