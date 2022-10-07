@@ -38,16 +38,16 @@
 > | R02 | tag(**tag_name**) |
 > | R03 | question(**question_id**, title NN, full_text NN, num_votes NN CK num_votes >= 0, <span dir="">num_views NN CK num_views >= 0, num_answers NN CK num_answers >= 0, date NN CK date <= Today, was_edited NN DF 0, author </span>→<span dir=""> user</span> NN) |
 > | R04 | <span dir="">badge(**badge_name**, num_supports NN CK num_supports >= 0, date NN CK date <= Today)</span> |
-> | R05 | <span dir="">user(**username**, name NN, email </span>UK <span dir="">NN, password NN, score NN, is_registered NN, is_moderator NN, is_admin NN)</span> |
-> | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, username </span>→<span dir=""> user </span>NN<span dir="">)</span> |
-> | R07 | <span dir="">notification(**notification_id**, notification_text NN, date NN CK date <= Today, viewed NN DF 0, username </span>→<span dir=""> user </span>NN<span dir="">)</span> |
-> | R08 | <span dir="">comment(**comment_id**, name NN, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, answer_id </span>→<span dir=""> answer NN, username </span>→<span dir=""> user NN)</span> |
+> | R05 | <span dir="">user(**user_id**, username, name NN, email </span>UK <span dir="">NN, password NN, score NN, is_registered NN, is_moderator NN, is_admin NN)</span> |
+> | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, user_id </span>→<span dir=""> user </span>NN<span dir="">)</span> |
+> | R07 | <span dir="">notification(**notification_id**, notification_text NN, date NN CK date <= Today, viewed NN DF 0, </span>user_id<span dir=""> </span>→<span dir=""> user </span>NN<span dir="">)</span> |
+> | R08 | <span dir="">comment(**comment_id**, name NN, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, answer_id </span>→<span dir=""> answer NN, </span>user_id<span dir=""> </span>→<span dir=""> user NN)</span> |
 > | R09 | <span dir="">report(**report_id**, reason NN, </span>date NN CK date <= Today<span dir="">, question_id </span>→<span dir=""> question NN, answer_id </span>→<span dir=""> answer NN, comment_id </span>→<span dir=""> comment NN)</span> |
 > | R10 | <span dir="">topic_tag(**topic_id** </span>→<span dir=""> topic, **tag_id** </span>→<span dir=""> tag)</span> |
-> | R11 | <span dir="">user_tag(**username** </span>→<span dir=""> user, **tag_name** </span>→<span dir=""> tag)</span> |
+> | R11 | <span dir="">user_tag(**user_id** </span>→<span dir=""> user, **tag_name** </span>→<span dir=""> tag)</span> |
 > | R12 | <span dir="">user_badge_support (</span>**user_who_supports** -> user, **<span dir="">user_who_achieves</span>**<span dir=""> -> user, **badge_name** -> badge)</span> |
 > | R13 | <span dir="">question_tag(**question_id** </span>→<span dir=""> question, **tag_name** </span>→<span dir=""> tag)</span> |
-> | R14 | <span dir="">question_user_follower(**question_id** </span>→<span dir=""> question, **username** </span>→<span dir=""> user)</span> |
+> | R14 | <span dir="">question_user_follower(**question_id** </span>→<span dir=""> question, </span>**user_id**<span dir=""> </span>→<span dir=""> user)</span> |
 >
 > Table 1. Relational Schema
 >
