@@ -10,7 +10,7 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-![AskFEUP-UML](uploads/5c2342b39154c4921d249bc5d59a76a1/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
+![AskFEUP-UML](uploads/c8854e5af803ef1d46a3953d91ee91cc/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
 
 ### 2. Additional Business Rules
 
@@ -67,35 +67,33 @@
 ### 3. Schema validation
 | **TABLE R01** | topic |
 |---------------|-------|
-| **Keys** | { topic_id } |
+| **Keys** | {topic_name} |
 | **Functional Dependencies:** |  |
-| FD0101 | topic_id → {topic_name, num_views} |
+| FD0101 | topic_name → {num_views} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R02** | tag |
 |---------------|-----|
-| **Keys** | { tag_id } |
-| **Functional Dependencies:** |  |
-| FD0201 | tag_id → {tag_name} |
+| **Keys** | {tag_name} |
+| **Functional Dependencies:** | None |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R03** | question |
 |---------------|----------|
-| **Keys** | { question_id } |
+| **Keys** | {question_id} |
 | **Functional Dependencies:** |  |
 | FD0301 | question_id → {title, full_text, num_votes, num_views, num_answers, date, was_edited, author} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R04** | badge |
 |---------------|-------|
-| **Keys** | { badge_id } |
+| **Keys** | {badge_name} |
 | **Functional Dependencies:** |  |
-| FD0401 | badge_id → {badge_name, num_supports, date} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | user |
 |---------------|------|
-| **Keys** | { user_id, username } |
+| **Keys** | {user_id}, {username}, {email} |
 | **Functional Dependencies:** |  |
 | FD0501 | user_id → {username, email, name, password, score, is_registered, is_moderator, is_admin} |
 | FD0502 | username → {user_id, email, name, password, score, is_registered, is_moderator, is_admin} |
@@ -104,69 +102,70 @@
 
 | **TABLE R06** | answer |
 |---------------|--------|
-| **Keys** | { answer_id } |
+| **Keys** | {answer_id} |
 | **Functional Dependencies:** |  |
-| FD0601 | badge_id → {full_text, num_votes, is_correct, date, question_id, user_id} |
+| FD0601 | answer_id → {full_text, num_votes, is_correct, date, question_id, user_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R07** | notification |
 |---------------|--------------|
-| **Keys** | { notification_id } |
+| **Keys** | {notification_id} |
 | **Functional Dependencies:** |  |
 | FD0701 | notification_id → {notification_text, date, viewed, user_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R08** | comment |
 |---------------|---------|
-| **Keys** | { comment_id } |
+| **Keys** | {comment_id} |
 | **Functional Dependencies:** |  |
 | FD0801 | comment_id → {name, full_text, num_votes, date, answer_id, user_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R09** | report |
 |---------------|--------|
-| **Keys** | { report_id } |
+| **Keys** | {report_id} |
 | **Functional Dependencies:** |  |
 | FD0901 | report_id → {reason, date, question_id, answer_id, comment_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R10** | topic_tag |
 |---------------|-----------|
-| **Keys** | { topic_id, tag_id } |
+| **Keys** | {topic_name, tag_name} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | user_tag |
 |---------------|----------|
-| **Keys** | { user_id, tag_id } |
+| **Keys** | {user_id, tag_name} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R12** | user_badge_support |
 |---------------|--------------------|
-| **Keys** | { user_who_supports, user_who_achieves, badge_name } |
+| **Keys** | {user_who_supports, user_who_achieves, badge_name} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R13** | question_tag |
 |---------------|--------------|
-| **Keys** | { question_id, tag_name } |
+| **Keys** | {question_id, tag_name} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R14** | question_user_follower |
 |---------------|------------------------|
-| **Keys** | { question_id, user_id } |
+| **Keys** | {question_id, user_id} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R15** | user_badge |
 |---------------|------------|
-| **Keys** | { user_id, badge_id } |
-| **Functional Dependencies:** | _none_ |
+| **Keys** | {user_id, badge_name} |
+| **Functional Dependencies:** |  |
+| FD1501 | user_id, badge_name → {num_supports, date} |
 | **NORMAL FORM** | BCNF |
 
-For every functional dependency X →<span dir=""> Y mentioned, X is a superkey of the respective relation schema. This a sufficient condition for the relation to be in BCNF. Thus, we can conclude the relational schema is also in the BCNF.</span>
+For every functional dependency X →<span dir=""> Y mentioned, X is a superkey of the respective relation schema. This a sufficient condition for the relation to be in BCNF. Thus, we can conclude the relational schema is also in the BCNF</span>, and we do not need to normalise it.
 
 ---
 
