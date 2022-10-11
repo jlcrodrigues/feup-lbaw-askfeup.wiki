@@ -90,8 +90,10 @@
 
 | **TABLE R04** | badge |
 |---------------|-------|
-| **Keys** | {badge_name} |
+| **Keys** | {badge_id}, {badge_name} |
 | **Functional Dependencies:** |  |
+| FD0401 | badge_id → {badge_name} |
+| FD0402 | badge_name → {badge_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | user |
