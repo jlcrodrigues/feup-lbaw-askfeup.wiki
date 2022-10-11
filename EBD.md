@@ -67,9 +67,10 @@
 ### 3. Schema validation
 | **TABLE R01** | topic |
 |---------------|-------|
-| **Keys** | {topic_name} |
+| **Keys** | {topic_id}, {topic_name} |
 | **Functional Dependencies:** |  |
-| FD0101 | topic_name → {num_views} |
+| FD0101 | topic_id → {topic_name, num_views} |
+| FD0102 | topic_name → {topic_id, num_views} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R02** | tag |
