@@ -100,9 +100,9 @@
 |---------------|------|
 | **Keys** | {user_id}, {username}, {email} |
 | **Functional Dependencies:** |  |
-| FD0501 | user_id → {username, email, name, password, score, is_registered, is_moderator, is_admin} |
-| FD0502 | username → {user_id, email, name, password, score, is_registered, is_moderator, is_admin} |
-| FD0503 | email → {user_id, username, name, password, score, is_registered, is_moderator, is_admin} |
+| FD0501 | user_id → {username, email, name, password, score, is_moderator, is_admin} |
+| FD0502 | username → {user_id, email, name, password, score, is_moderator, is_admin} |
+| FD0503 | email → {user_id, username, name, password, score, is_moderator, is_admin} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R06** | answer |
@@ -135,25 +135,25 @@
 
 | **TABLE R10** | topic_tag |
 |---------------|-----------|
-| **Keys** | {topic_name, tag_name} |
+| **Keys** | {topic_id, tag_id} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | user_tag |
 |---------------|----------|
-| **Keys** | {user_id, tag_name} |
+| **Keys** | {user_id, tag_id} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R12** | user_badge_support |
 |---------------|--------------------|
-| **Keys** | {user_who_supports, user_who_achieves, badge_name} |
+| **Keys** | {user_who_supports, user_who_achieves, badge_id} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R13** | question_tag |
 |---------------|--------------|
-| **Keys** | {question_id, tag_name} |
+| **Keys** | {question_id, tag_id} |
 | **Functional Dependencies:** | _none_ |
 | **NORMAL FORM** | BCNF |
 
@@ -165,9 +165,9 @@
 
 | **TABLE R15** | user_badge |
 |---------------|------------|
-| **Keys** | {user_id, badge_name} |
+| **Keys** | {user_id, badge_id} |
 | **Functional Dependencies:** |  |
-| FD1501 | user_id, badge_name → {num_supports, date} |
+| FD1501 | user_id, badge_id → {num_supports, date} |
 | **NORMAL FORM** | BCNF |
 
 For every functional dependency X →<span dir=""> Y mentioned, X is a superkey of the respective relation schema. This a sufficient condition for the relation to be in BCNF. Thus, we can conclude the relational schema is also in the BCNF</span>, and we do not need to normalise it.
