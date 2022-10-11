@@ -210,7 +210,143 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### A.1. Database schema
 
-> The complete database creation must be included here and also as a script in the repository.
+```sql
+DROP TABLE IF EXISTS topic CASCADE;
+CREATE TABLE topic(
+    topic_id INTEGER PRIMARY KEY,
+    topic_name TEXT UNIQUE NOT NULL, 
+    num_views INTEGER NOT NULL
+);
+
+DROP TABLE IF EXISTS tag CASCADE;
+CREATE TABLE tag(
+    tag_id INTEGER PRIMARY KEY,
+    tag_name TEXT UNIQUE NOT NULL
+);
+
+DROP TABLE IF EXISTS badge CASCADE;
+CREATE TABLE badge(
+    badge_id INTEGER PRIMARY KEY, 
+    badge_name TEXT UNIQUE NOT NULL
+);
+
+DROP TABLE IF EXISTS users CASCADE;
+CREATE TABLE users (
+    user_id serial PRIMARY KEY,
+    username TEXT UNIQUE,
+    email TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    password TEXT NOT NULL, 
+    score INTEGER NOT NULL,
+    is_moderator BOOLEAN NOT NULL,
+    is_admin BOOLEAN NOT NULL
+);
+
+DROP TABLE IF EXISTS question CASCADE;
+CREATE TABLE question (
+    question_id INTEGER PRIMARY KEY, 
+    full_text TEXT NOT NULL, 
+    num_votes INTEGER NOT NULL CHECK (num_votes >= 0),
+    num_views INTEGER NOT NULL CHECK (num_views >= 0),
+    num_answers INTEGER NOT NULL CHECK (num_answers >= 0),
+    date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
+    was_edited BOOLEAN NOT NULL DEFAULT FALSE,
+    author_id INTEGER REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
+);
+
+
+DROP TABLE IF EXISTS answer CASCADE;
+CREATE TABLE answer (
+    answer_id serial PRIMARY KEY,
+    full_text TEXT NOT NULL,
+    num_votes INTEGER NOT NULL CHECK (num_votes >= 0),
+    is_correct BOOLEAN NOT NULL,
+    date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP),
+    question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+);
+
+DROP TABLE IF EXISTS notification CASCADE;
+CREATE TABLE notification (
+    notification_id serial PRIMARY KEY,
+    notification_text TEXT NOT NULL,
+    date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP),
+    viewed BOOLEAN NOT NULL DEFAULT FALSE,
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+);
+
+DROP TABLE IF EXISTS comment CASCADE;
+CREATE TABLE comment(
+  comment_id SERIAL PRIMARY key,
+  name TEXT NOT NULL,
+  full_text TEXT NOT NULL,
+  num_votes INTEGER NOT NULL CONSTRAINT num_votes_ck CHECK (num_votes >= 0),
+  date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
+  answer_id INTEGER NOT NULL REFERENCES answer (answer_id) ON UPDATE CASCADE, 
+  user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+ );
+ 
+ DROP TABLE IF EXISTS report CASCADE;
+ create table report(
+   report_id SERIAL PRIMARY KEY,
+   reason TEXT NOT NULL,
+   date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
+   question_id INTEGER NOT NULL REFERENCES question(question_id) ON UPDATE CASCADE,
+   answer_id INTEGER NOT NULL REFERENCES answer(answer_id) ON UPDATE CASCADE,
+   comment_id INTEGER NOT NULL REFERENCES comment (comment_id) ON UPDATE CASCADE
+);
+
+DROP TABLE IF EXISTS topic_tag CASCADE;
+CREATE TABLE topic_tag(
+        topic_name TEXT NOT NULL REFERENCES topic (topic_name) ON UPDATE CASCADE,
+        tag_name TEXT NOT NULL REFERENCES tag (tag_name) ON UPDATE CASCADE,
+        PRIMARY KEY (topic_name, tag_name)
+);
+
+
+DROP TABLE IF EXISTS user_tag CASCADE;
+CREATE table user_tag(
+        user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
+        tag_name TEXT NOT NULL REFERENCES tag (tag_name) ON UPDATE CASCADE,
+        PRIMARY KEY (user_id, tag_name)
+);
+
+
+DROP TABLE IF EXISTS user_badge_support CASCADE;
+CREATE TABLE user_badge_support
+(
+    user_who_supports INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
+    user_who_achieves INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
+    badge_name INTEGER NOT NULL REFERENCES badge (badge_id) ON UPDATE CASCADE,
+    PRIMARY KEY (user_who_supports, user_who_achieves, badge_name)
+);
+
+DROP TABLE IF EXISTS question_tag CASCADE;
+CREATE TABLE question_tag
+(
+    question_id INT NOT NULL PRIMARY KEY,
+    tag_name TEXT NOT NULL
+);
+
+DROP TABLE IF EXISTS question_user_follower CASCADE;
+CREATE TABLE question_user_follower
+(
+    question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
+    PRIMARY KEY (question_id, user_id)
+);
+
+DROP TABLE IF EXISTS user_badge CASCADE;
+CREATE TABLE user_badge
+(
+    user_id INTEGER NOT NULL PRIMARY KEY,
+    badge_name TEXT NOT NULL,
+    num_supports INTEGER,
+    date TIMESTAMP
+    WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP)
+);
+
+```
 
 ### A.2. Database population
 
