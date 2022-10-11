@@ -75,8 +75,10 @@
 
 | **TABLE R02** | tag |
 |---------------|-----|
-| **Keys** | {tag_name} |
+| **Keys** | {tag_id}, {tag_name} |
 | **Functional Dependencies:** | None |
+| FD0201 | tag_id → {tag_name} |
+| FD0202 | tag_name → {tag_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R03** | question |
