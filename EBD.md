@@ -180,7 +180,23 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### 1. Database Workload
 
-> A study of the predicted system load (database load). Estimate of tuples at each relation. | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** | |------------------------|-------------------|------------------------|----------------------| | R01 | Table1 | units | dozens | | R03 | Table3 | units | dozens |
+| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** | 
+|------------------------|-------------------|------------------------|----------------------| 
+| R01 | topic | dozens | units per month | 
+| R02 | tag | hundreds | dozens per month |
+| R03 | question | tens of thousands | dozens per day |
+| R04 | badge | dozens | units per month |
+| R05 | user | tens of thousands | dozens per week |
+| R06 | answer | hundreds of thousands | hundreds per day |
+| R07 | notification | hundreds of thousands | hundreds per day |
+| R08 | comment | hundreds of thousands | hundreds per day |
+| R09 | report | thousands | unit per day
+| R10 | topic_tag | hundreds | dozens per month |
+| R11 | user_tag | thousands | dozens per week |
+| R12 | user_badge_support | tens of thousands | hundreds per day |
+| R13 | question_tag | tens of thousands | dozens per day |
+| R14 | question_user_follower | thousands | dozens per week |
+| R15 | user_badge | tens of thousands | hundreds per day |
 
 ### 2. Proposed Indices
 
