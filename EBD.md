@@ -16,9 +16,7 @@
 
 > The following business rules are not present in the UML class diagram.
 
-* BR03. User badges are dependent on the likes and dislikes received on the user's questions and answers, and also on actions made by them (the first question, first answer, etc).
-* BR04. When a user is deleted, his content remains untouched, but the user is replaced as a "ghost".
-* BR05. The authenticated users <span dir="">are able to vote, comment, and review their own stories and answers</span>.
+* BR03. User badges are dependent on the likes received on the user's questions and answers, and also on actions made by them (the first question, first answer, etc).
 * BR07. The number of views, votes, answers, and supports of a badge should be calculated.
 
 ---
@@ -179,10 +177,9 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 > Brief presentation of the artefact goals.
 
 ### 1. Database Workload
-
-| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** | 
-|------------------------|-------------------|------------------------|----------------------| 
-| R01 | topic | dozens | units per month | 
+| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
+|------------------------|-------------------|------------------------|----------------------|
+| R01 | topic | dozens | units per month |
 | R02 | tag | hundreds | dozens per month |
 | R03 | question | tens of thousands | dozens per day |
 | R04 | badge | dozens | units per month |
@@ -190,7 +187,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | R06 | answer | hundreds of thousands | hundreds per day |
 | R07 | notification | hundreds of thousands | hundreds per day |
 | R08 | comment | hundreds of thousands | hundreds per day |
-| R09 | report | thousands | unit per day
+| R09 | report | thousands | unit per day |
 | R10 | topic_tag | hundreds | dozens per month |
 | R11 | user_tag | thousands | dozens per week |
 | R12 | user_badge_support | tens of thousands | hundreds per day |
@@ -361,7 +358,6 @@ CREATE TABLE user_badge
     date TIMESTAMP
     WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP)
 );
-
 ```
 
 ### A.2. Database population
