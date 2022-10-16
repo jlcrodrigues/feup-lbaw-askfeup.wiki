@@ -223,7 +223,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### A.1. Database schema
 
-undefined
+```sql
 DROP TABLE IF EXISTS topic CASCADE;
 CREATE TABLE topic(
     topic_id INTEGER PRIMARY KEY,
@@ -387,6 +387,7 @@ BEGIN
         SET num_supports = num_supports + 1
         WHERE user_id = NEW.user_id AND badge_id = NEW.badge_id; 
 END;
+```
 
 ### A.2. Database population
 
