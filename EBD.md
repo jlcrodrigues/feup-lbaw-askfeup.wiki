@@ -223,7 +223,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### A.1. Database schema
 
-```sql
+```pgsql
 DROP TABLE IF EXISTS topic CASCADE;
 CREATE TABLE topic(
     topic_id INTEGER PRIMARY KEY,
@@ -359,6 +359,35 @@ CREATE TABLE user_badge
     WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP)
 );
 ```
+
+undefined
+--Domains
+CREATE DOMAIN TODAY AS DATA CURRENT_TIMESTAMP
+
+
+--Triggers
+
+-- Create trigger to increment num of answers after insert on questions.
+DROP TRIGGER IF EXISTS num_answers_update ON answer CASCADE;
+CREATE Trigger num_answers_update
+AFTER INSERT ON answer 
+FOR EACH ROW
+BEGIN
+        UPDATE question
+        SET num_answer = num_answer + 1
+        WHERE answer_id = NEW.answer_id; 
+END;
+
+-- Create trigger to increment num of supports after insert on user_badge.
+DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
+CREATE Trigger num_supports_update
+AFTER INSERT ON user_badge_support 
+FOR EACH ROW
+BEGIN
+        UPDATE user_badge
+        SET num_supports = num_supports + 1
+        WHERE user_id = NEW.user_id AND badge_id = NEW.badge_id; 
+END;
 
 ### A.2. Database population
 
