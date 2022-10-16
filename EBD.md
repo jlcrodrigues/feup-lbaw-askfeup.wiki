@@ -6,7 +6,7 @@
 
 > The main goals of this artifact are to develop the UML class diagram, and, during this phase, be able to identify additional business rules.
 
-### 1. Class diagram
+### 1. Class Diagram
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
@@ -223,7 +223,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### A.1. Database schema
 
-```pgsql
+undefined
 DROP TABLE IF EXISTS topic CASCADE;
 CREATE TABLE topic(
     topic_id INTEGER PRIMARY KEY,
@@ -358,9 +358,8 @@ CREATE TABLE user_badge
     date TIMESTAMP
     WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP)
 );
-```
 
-undefined
+
 --Domains
 CREATE DOMAIN TODAY AS DATA CURRENT_TIMESTAMP
 
