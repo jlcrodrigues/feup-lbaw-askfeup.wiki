@@ -358,6 +358,58 @@ CREATE TABLE user_badge
     date TIMESTAMP
     WITH TIME ZONE DEFAULT now() NOT NULL CHECK (DATE < CURRENT_TIMESTAMP)
 );
+
+```
+
+```sql
+--Triggers
+
+-- Create trigger to increment num of answers after insert on questions.
+CREATE OR REPLACE FUNCTION num_answers_update() RETURNS TRIGGER AS
+$FUNC1$
+BEGIN
+        IF (TG_OP = 'INSERT') THEN
+                UPDATE question SET num_answer = num_answer + 1
+                WHERE answer_id = NEW.answer_id; 
+                RETURN NEW;
+        
+        ELSIF (TG_OP = 'DELETE') THEN
+              UPDATE question SET num_answer = num_answer - 1
+              WHERE answer_id = NEW.answer_id; 
+              RETURN NEW;  
+        END IF;
+END
+$FUNC1$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS num_answers_update ON answer CASCADE;
+CREATE TRIGGER num_answers_update
+AFTER INSERT OR DELETE ON answer
+FOR EACH ROW EXECUTE FUNCTION num_answers_update();
+
+
+CREATE OR REPLACE FUNCTION num_supports_update() RETURNS TRIGGER AS 
+$FUNC2$
+BEGIN
+    IF (TG_OP = 'INSERT') THEN
+            UPDATE user_id
+            SET num_supports = num_supports + 1
+            WHERE user_id = NEW.user_id AND badge_id = NEW.badge_id;
+        
+        ELSIF (TG_OP = 'DELETE') THEN
+            UPDATE user_id
+            SET num_supports = num_supports - 1
+            WHERE user_id = NEW.user_id AND badge_id = NEW.badge_id;
+        END IF;
+END
+$FUNC2$
+LANGUAGE plpgsql;
+
+-- Create trigger to increment num of supports after insert on user_badge.
+DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
+CREATE TRIGGER num_supports_update
+AFTER INSERT ON user_badge_support 
+FOR EACH ROW EXECUTE FUNCTION num_supports_update();
 ```
 
 ### A.2. Database population
