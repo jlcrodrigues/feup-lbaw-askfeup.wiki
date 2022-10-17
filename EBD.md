@@ -275,8 +275,8 @@ CREATE TABLE answer (
     num_votes INTEGER NOT NULL CHECK (num_votes >= 0),
     is_correct BOOLEAN NOT NULL,
     date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP),
-    question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE,
-    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+    question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
 );
 
 DROP TABLE IF EXISTS notification CASCADE;
@@ -285,7 +285,7 @@ CREATE TABLE notification (
     notification_text TEXT NOT NULL,
     date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
 );
 
 DROP TABLE IF EXISTS comment CASCADE;
@@ -295,8 +295,8 @@ CREATE TABLE comment(
   full_text TEXT NOT NULL,
   num_votes INTEGER NOT NULL CONSTRAINT num_votes_ck CHECK (num_votes >= 0),
   date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
-  answer_id INTEGER NOT NULL REFERENCES answer (answer_id) ON UPDATE CASCADE, 
-  user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE
+  answer_id INTEGER NOT NULL REFERENCES answer (answer_id) ON UPDATE CASCADE ON DELETE CASCADE, 
+  user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
  );
  
  DROP TABLE IF EXISTS report CASCADE;
@@ -304,24 +304,24 @@ CREATE TABLE comment(
    report_id SERIAL PRIMARY KEY,
    reason TEXT NOT NULL,
    date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
-   question_id INTEGER NOT NULL REFERENCES question(question_id) ON UPDATE CASCADE,
-   answer_id INTEGER NOT NULL REFERENCES answer(answer_id) ON UPDATE CASCADE,
-   comment_id INTEGER NOT NULL REFERENCES comment (comment_id) ON UPDATE CASCADE
+   question_id INTEGER NOT NULL REFERENCES question(question_id) ON UPDATE CASCADE ON DELETE CASCADE,
+   answer_id INTEGER NOT NULL REFERENCES answer(answer_id) ON UPDATE CASCADE ON DELETE CASCADE,
+   comment_id INTEGER NOT NULL REFERENCES comment (comment_id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 DROP TABLE IF EXISTS topic_tag CASCADE;
 CREATE TABLE topic_tag(
-        topic_name TEXT NOT NULL REFERENCES topic (topic_name) ON UPDATE CASCADE,
-        tag_name TEXT NOT NULL REFERENCES tag (tag_name) ON UPDATE CASCADE,
-        PRIMARY KEY (topic_name, tag_name)
+        topic_id INTEGER NOT NULL REFERENCES topic (topic_id) ON UPDATE CASCADE,
+        tag_id INTEGER NOT NULL REFERENCES tag (tag_id) ON UPDATE CASCADE,
+        PRIMARY KEY (topic_id, tag_id)
 );
 
 
 DROP TABLE IF EXISTS user_tag CASCADE;
 CREATE table user_tag(
         user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
-        tag_name TEXT NOT NULL REFERENCES tag (tag_name) ON UPDATE CASCADE,
-        PRIMARY KEY (user_id, tag_name)
+        tag_id INTEGER NOT NULL REFERENCES tag (tag_id) ON UPDATE CASCADE,
+        PRIMARY KEY (user_id, tag_id)
 );
 
 
@@ -330,15 +330,15 @@ CREATE TABLE user_badge_support
 (
     user_who_supports INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
     user_who_achieves INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
-    badge_name INTEGER NOT NULL REFERENCES badge (badge_id) ON UPDATE CASCADE,
-    PRIMARY KEY (user_who_supports, user_who_achieves, badge_name)
+    badge_id INTEGER NOT NULL REFERENCES badge (badge_id) ON UPDATE CASCADE,
+    PRIMARY KEY (user_who_supports, user_who_achieves, badge_id)
 );
 
 DROP TABLE IF EXISTS question_tag CASCADE;
 CREATE TABLE question_tag
 (
-    question_id INT NOT NULL PRIMARY KEY,
-    tag_name TEXT NOT NULL
+    question_id INTEGER NOT NULL PRIMARY KEY,
+    tag_id INTEGER NOT NULL
 );
 
 DROP TABLE IF EXISTS question_user_follower CASCADE;
@@ -353,45 +353,147 @@ DROP TABLE IF EXISTS user_badge CASCADE;
 CREATE TABLE user_badge
 (
     user_id INTEGER NOT NULL PRIMARY KEY,
-    badge_name TEXT NOT NULL,
+    badge_id INTEGER NOT NULL,
     num_supports INTEGER,
     date TIMESTAMP
-    WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date < CURRENT_TIMESTAMP)
+    WITH TIME ZONE DEFAULT now() NOT NULL CHECK (DATE < CURRENT_TIMESTAMP)
 );
-
-
---Domains
-CREATE DOMAIN TODAY AS DATA CURRENT_TIMESTAMP
-
-
---Triggers
-
--- Create trigger to increment num of answers after insert on questions.
-DROP TRIGGER IF EXISTS num_answers_update ON answer CASCADE;
-CREATE Trigger num_answers_update
-AFTER INSERT ON answer 
-FOR EACH ROW
-BEGIN
-        UPDATE question
-        SET num_answer = num_answer + 1
-        WHERE answer_id = NEW.answer_id; 
-END;
-
--- Create trigger to increment num of supports after insert on user_badge.
-DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
-CREATE Trigger num_supports_update
-AFTER INSERT ON user_badge_support 
-FOR EACH ROW
-BEGIN
-        UPDATE user_badge
-        SET num_supports = num_supports + 1
-        WHERE user_id = NEW.user_id AND badge_id = NEW.badge_id; 
-END;
 ```
 
 ### A.2. Database population
 
 > Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+
+undefined
+INSERT INTO topic (topic_id, topic_name, num_views)
+VALUES
+  (1,'diam. Sed diam lorem, auctor quis, tristique ac, eleifend vitae, erat. Vivamus nisi.',1),
+  (2,'Cras convallis',2),
+  (3,'malesuada fames ac turpis',3),
+  (4,'Quisque ac libero nec ligula consectetuer rhoncus. Nullam velit dui, semper et, lacinia vitae,',4),
+  (5,'sollicitudin a, malesuada id, erat. Etiam vestibulum massa rutrum magna. Cras convallis convallis',5);
+
+INSERT INTO tag (tag_id, tag_name)
+VALUES
+  (1,'Pellentesque tincidunt tempus risus. Donec egestas. Duis ac arcu. Nunc'),
+  (2,'facilisi. Sed neque. Sed eget lacus. Mauris'),
+  (3,'amet ante. Vivamus non lorem vitae odio sagittis semper.'),
+  (4,'Cras pellentesque. Sed dictum. Proin eget odio. Aliquam vulputate ullamcorper magna.'),
+  (5,'ultrices posuere cubilia Curae');
+  
+INSERT INTO badge (badge_id,badge_name)
+VALUES
+  (1,'ridiculus mus. Aenean'),
+  (2,'cursus in, hendrerit consectetuer, cursus et, magna.'),
+  (3,'dapibus rutrum, justo. Praesent'),
+  (4,'vitae, posuere'),
+  (5,'euismod ac, fermentum vel, mauris. Integer sem');
+
+INSERT INTO users (user_id,username,email,name,password,score,is_moderator,is_admin)
+VALUES
+  (1,'sit','tempus.risus@hotmail.com','Caldwell Mayo','ABCDE',465,'Yes','Yes'),
+  (2,'lacus.','enim.consequat@aol.org','Robert Wolfe','UJbhjbhjb',416,'Yes','Yes'),
+  (3,'urna','augue.ac@aol.net','Galena Fuentes','jfkecwihHHH',139,'No','Yes'),
+  (4,'et,','amet.ornare@icloud.net','Nina Hogan','nfkrenv',245,'No','Yes'),
+  (5,'quis','mi.pede.nonummy@aol.com','Asher Phelps','AAAAAA',742,'No','No');
+
+
+INSERT INTO question (question_id,full_text,num_votes,num_views,num_answers,date,was_edited,author_id)
+VALUES
+  (1,'ac orci. Ut semper pretium neque. Morbi quis urna. Nunc',13,97,92,'Feb 15, 2022','Yes',1),
+  (2,'massa. Suspendisse eleifend.',26,51,63,'Jul 29, 2022','Yes',2),
+  (3,'orci lacus vestibulum lorem, sit',6,58,20,'Jan 20, 2022','No',3),
+  (4,'ullamcorper, velit in aliquet lobortis, nisi nibh lacinia orci, consectetuer euismod est arcu ac orci. Ut semper pretium neque.',40,6,33,'Dec 20, 2021','No',4),
+  (5,'urna justo faucibus lectus, a sollicitudin orci sem eget massa. Suspendisse eleifend. Cras sed leo. Cras vehicula aliquet',39,57,83,'Mar 24, 2022','No',5);
+
+
+INSERT INTO answer (answer_id,full_text,num_votes,is_correct,date,question_id,user_id)
+VALUES
+  (1,'Nullam suscipit, est ac facilisis facilisis, magna tellus faucibus',38,'No','Jul 8, 2022',1,1),
+  (2,'non, sollicitudin a, malesuada id, erat. Etiam vestibulum massa rutrum magna. Cras convallis',53,'No','Jul 17, 2022',2,2),
+  (3,'risus. Donec egestas. Aliquam nec enim.',11,'No','Dec 25, 2021',3,3),
+  (4,'sociosqu ad litora torquent',62,'No','Oct 23, 2021',4,4),
+  (5,'turpis egestas. Aliquam fringilla cursus purus. Nullam scelerisque neque sed sem egestas blandit. Nam nulla magna, malesuada vel,',18,'No','Jan 12, 2022',5,5);
+
+
+INSERT INTO notification (notification_id,notification_text,date,viewed,user_id)
+VALUES
+  (1,'Class aptent taciti sociosqu ad litora torquent per','May 25, 2022','No',1),
+  (2,'nisi dictum augue','Mar 4, 2022','No',2),
+  (3,'at fringilla purus mauris a nunc. In','Aug 4, 2022','No',3),
+  (4,'nibh. Quisque nonummy ipsum non arcu. Vivamus sit amet risus.','Apr 26, 2022','No',4),
+  (5,'at fringilla purus mauris a nunc. In at pede.','Jun 1, 2022','No',5);
+
+
+INSERT INTO comment (comment_id,name,full_text,num_votes,date,answer_id,user_id)
+VALUES
+  (1,'massa. Integer vitae nibh.','aliquam iaculis, lacus pede sagittis augue, eu tempor',7,'Apr 24, 2022',1,1),
+  (2,'molestie arcu. Sed eu nibh','Nunc mauris elit, dictum eu, eleifend nec, malesuada',8,'Mar 29, 2022',2,2),
+  (3,'arcu.','luctus lobortis. Class aptent taciti sociosqu ad litora torquent',10,'Sep 17, 2022',3,3),
+  (4,'nisi. Cum sociis natoque penatibus et magnis','id enim. Curabitur massa. Vestibulum accumsan neque',3,'Aug 5, 2022',4,4),
+  (5,'tristique senectus et','risus. Quisque libero lacus, varius et, euismod',7,'Apr 11, 2022',5,5);
+
+
+INSERT INTO report (report_id,reason,date,question_id,answer_id,comment_id)
+VALUES
+  (1,'Nam ac nulla.','Dec 30, 2021',1,1,1),
+  (2,'nibh vulputate mauris','Mar 23, 2022',2,2,2),
+  (3,'velit egestas lacinia. Sed congue, elit sed consequat auctor,','May 26, 2022',3,3,3),
+  (4,'blandit. Nam nulla magna, malesuada vel, convallis','Nov 16, 2021',4,4,4),
+  (5,'sit amet, consectetuer adipiscing elit. Etiam laoreet,','Dec 3, 2021',5,5,5);
+
+
+INSERT INTO topic_tag (topic_id,tag_id)
+VALUES
+  (1,1),
+  (2,2),
+  (3,3),
+  (4,4),
+  (5,5);
+
+
+INSERT INTO user_tag (user_id,tag_id)
+VALUES
+  (1,1),
+  (2,2),
+  (3,3),
+  (4,4),
+  (5,5);
+
+
+INSERT INTO user_badge_support (user_who_supports, user_who_achieves, badge_id)
+VALUES
+  (1,1,1),
+  (2,2,2),
+  (3,3,3),
+  (4,4,4),
+  (5,5,5);
+
+INSERT INTO question_tag (question_id,tag_id)
+VALUES
+  (1,1),
+  (2,2),
+  (3,3),
+  (4,4),
+  (5,5);
+
+
+INSERT INTO question_user_follower (question_id,user_id)
+VALUES
+  (1,1),
+  (2,2),
+  (3,3),
+  (4,4),
+  (5,5);
+
+
+INSERT INTO user_badge (user_id,badge_id,num_supports,date)
+VALUES
+  (1,1,32,'Aug 21, 2022'),
+  (2,2,71,'Jun 25, 2022'),
+  (3,3,42,'Dec 14, 2021'),
+  (4,4,62,'Jul 12, 2022'),
+  (5,5,82,'Jan 6, 2022');
 
 ---
 
