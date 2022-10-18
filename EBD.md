@@ -209,7 +209,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Cardinality** | Medium | 
 | **Clustering** | No | 
 | **Justification** | We want the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often.| 
-| `SQL code` | |
+| `SQL code` |```CREATE INDEX numVotes_idx ON "question" USING btree(numVotes);``` |
 
 
 | **Index** | IDX02 | 
