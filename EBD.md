@@ -208,19 +208,19 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Type** | B-tree | 
 | **Cardinality** | Medium | 
 | **Clustering** | No | 
-| **Justification** | We want the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often.| 
-| `SQL code` |```CREATE INDEX numVotes_idx ON "question" USING btree(numVotes);``` |
+| **Justification** | We want the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often.| 
+| `SQL code` |```CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);``` |
 
 
 | **Index** | IDX02 | 
 |-----------|-------| 
-| **Relation** | Relation where the index is applied | 
-| **Attribute** | Attribute where the index is applied | 
-| **Type** | B-tree, Hash, GiST or GIN | 
-| **Cardinality** | Attribute cardinality: low/medium/high | 
-| **Clustering** | Clustering of the index | 
-| **Justification** | Justification for the proposed index | 
-| `SQL code` | |
+| **Relation** | Comment| 
+| **Attribute** | numVotes | 
+| **Type** | B-tree | 
+| **Cardinality** | Medium | 
+| **Clustering** | No | 
+| **Justification** | | 
+| `SQL code` |```CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);``` |
 
 
 | **Index** | IDX03 | 
