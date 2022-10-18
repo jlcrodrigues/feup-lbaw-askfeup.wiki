@@ -199,7 +199,40 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Cardinality** | Attribute cardinality: low/medium/high | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
+> Indices proposed to improve performance of the identified queries.
+
+| **Index** | IDX01 | 
+|-----------|-------| 
+| **Relation** | Question | 
+| **Attribute** | numVotes | 
+| **Type** | B-tree | 
+| **Cardinality** | Medium | 
+| **Clustering** | No | 
+| **Justification** | We want the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often.| 
+| `SQL code` | |
+
+
+| **Index** | IDX02 | 
+|-----------|-------| 
+| **Relation** | Relation where the index is applied | 
+| **Attribute** | Attribute where the index is applied | 
+| **Type** | B-tree, Hash, GiST or GIN | 
+| **Cardinality** | Attribute cardinality: low/medium/high | 
+| **Clustering** | Clustering of the index | 
+| **Justification** | Justification for the proposed index | 
+| `SQL code` | |
+
+
+| **Index** | IDX03 | 
+|-----------|-------| 
+| **Relation** | Relation where the index is applied | 
+| **Attribute** | Attribute where the index is applied | 
+| **Type** | B-tree, Hash, GiST or GIN | 
+| **Cardinality** | Attribute cardinality: low/medium/high | 
+| **Clustering** | Clustering of the index | 
+| **Justification** | Justification for the proposed index | 
+| `SQL code` | |
+
 
 #### 2.2. Full-text Search Indices
 
