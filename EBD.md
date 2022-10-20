@@ -199,27 +199,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Question |
-| **Attribute** | numVotes |
-| **Type** | B-tree |
-| **Cardinality** | Medium |
-| **Clustering** | No |
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient |
-| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
-
-| **Index** | IDX02 |
-|-----------|-------|
-| **Relation** | Comment |
-| **Attribute** | numVotes |
-| **Type** | B-tree |
-| **Cardinality** | Medium |
-| **Clustering** | No |
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
-| `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);` |
-
+> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Question | | **Attribute** | numVotes | | **Type** | B-tree | | **Cardinality** | Medium | | **Clustering** | No | | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient | | `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` | | **Index** | IDX02 | |-----------|-------| | **Relation** | Comment | | **Attribute** | numVotes | | **Type** | B-tree | | **Cardinality** | Medium | | **Clustering** | No | | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. | | `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);` |
 | **Index** | IDX03 |
 |-----------|-------|
 | **Relation** | Relation where the index is applied |
@@ -240,9 +220,348 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data. | SQL Reference | Transaction Name | |---------------|------------------| | Justification | Justification for the transaction. | | Isolation level | Isolation level of the transaction. | | `Complete SQL Code` | |
+> Transactions needed to assure the integrity of the data.
+> | SQL Reference | Post Question |
+> |---------------|---------------|
+> | Justification |  |
+> | Isolation level | Repeatable Read |
+>
 
-## Annex A. SQL Code
+<pre>
+
+<div>
+
+<div>
+
+<span dir="">BEGIN;</span>
+
+</div>
+<div>
+
+<span dir="">SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO question</span>
+
+</div>
+<div>
+
+<span dir="">(question_id,full_text,num_votes,num_views,num_answers,date,was_edited,author_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES($question_id, $full_text, $num_votes, $num_views, $num_answers, $date, $was_edited, $author_id);</span>
+
+</div>
+
+<div>
+
+<span dir="">-- It's possible to insert as many tags as necessary</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO question_tag</span>
+
+</div>
+<div>
+
+<span dir="">(question_id, tag_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES</span>
+
+</div>
+<div>
+
+<span dir="">(currval(pg_get_serial_sequence('question', 'question_id')), $tag_id1);</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO question_tag</span>
+
+</div>
+<div>
+
+<span dir="">(question_id, tag_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES</span>
+
+</div>
+<div>
+
+<span dir="">(currval(pg_get_serial_sequence('question', 'question_id')), $tag_id2);</span>
+
+<span dir="">COMMIT;</span>
+
+</div>
+</div>
+</pre>
+
+<table>
+<tr>
+<th>SQL Reference</th>
+<th>Edit Question</th>
+</tr>
+<tr>
+<td>Justification</td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>Isolation level</td>
+<td>
+
+<div>
+
+<div>Repeatable Read.</div>
+</div></td>
+</tr>
+</table>
+
+<div>
+
+<pre>
+
+<span dir="">BEGIN;</span>
+
+<div>
+
+<span dir="">SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;</span>
+
+</div>
+
+<div>
+
+<span dir="">-- Update title and content, both mandatory. So can't be deleted.</span>
+
+</div>
+<div>
+
+<span dir="">UPDATE question</span>
+
+</div>
+<div>
+
+<span dir="">SET full_text = $full_text, was_edited = TRUE</span>
+
+</div>
+<div>
+
+<span dir="">WHERE question_id = $question_id;</span>
+
+</div>
+
+<div>
+
+<span dir="">-- Add a tag (as much as necessary)</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO question_tag (question_id, tag_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES ($question_id, $tag_id1);</span>
+
+<span dir="">INSERT INTO question_tag (question_id, tag_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES ($question_id, $tag_id2);</span>
+
+</div>
+
+<div>
+
+<span dir="">-- Remove a tag (as much as necessary)</span>
+
+</div>
+<div>
+
+<span dir="">DELETE FROM question_tag</span>
+
+</div>
+<div>
+
+<span dir="">WHERE question_id = $question_id AND tag_id = $tag_id3;</span>
+
+</div>
+
+<div>
+
+<span dir="">DELETE FROM question_tag</span>
+
+</div>
+<div>
+
+<span dir="">WHERE question_id = $question_id AND tag_id = $tag_id4;</span>
+
+</div>
+
+<div>
+
+<span dir="">DELETE FROM question_tag</span>
+
+</div>
+<div>
+
+<span dir="">WHERE question_id = $question_id AND tag_id = $tag_id5;</span>
+
+<span dir="">COMMIT;</span>
+
+</div>
+</pre>
+</div>
+<table>
+<tr>
+<th>
+
+<div>SQL Reference</div></th>
+<th>
+
+<div>Manage Tags</div></th>
+</tr>
+<tr>
+<td>
+
+<div>Justification</div></td>
+<td>
+
+<div>
+
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>Isolation level</div></td>
+<td>
+
+<div>
+
+</div>
+<div>
+
+<div>
+
+<div>Repeatable Read.</div>
+</div>
+</div></td>
+</tr>
+</table>
+
+<pre>
+
+<div>
+
+<div>
+
+<span dir="">BEGIN;</span>
+
+</div>
+<div>
+
+<span dir="">SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO topic</span>
+
+</div>
+<div>
+
+<span dir="">(topic_id, topic_name, num_views)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES($topic_id, $topic_name, $num_views);</span>
+
+</div>
+
+<div>
+
+<span dir="">-- Add a tag (as much as necessary)</span>
+
+</div>
+<div>
+
+<span dir="">INSERT INTO tag</span>
+
+</div>
+<div>
+
+<span dir="">(tag_id, tag_name)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES</span>
+
+</div>
+<div>
+
+<span dir="">($tag_id1, $tag_name1);</span>
+
+</div>
+
+<div>
+
+<span dir="">INSERT INTO tag</span>
+
+</div>
+<div>
+
+<span dir="">(tag_id, tag_name)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES</span>
+
+</div>
+<div>
+
+<span dir="">($tag_id2, $tag_name2);</span>
+
+<span dir="">INSERT INTO topic_tag</span>
+
+</div>
+<div>
+
+<span dir="">(topic_id,tag_id)</span>
+
+</div>
+<div>
+
+<span dir="">VALUES($topic_id, $tag_id1),</span>
+
+</div>
+<div>
+
+<span dir="">($topic_id, $tag_id2);</span>
+
+<span dir="">COMMIT;</span>
+
+</div>
+</div>
+</pre>## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
 >
