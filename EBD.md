@@ -199,65 +199,241 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries. 
+> Indices proposed to improve performance of the identified queries.
+| **Index** | IDX01 |
+|-----------|-------|
+| **Relation** | Question |
+| **Attribute** | numVotes |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient |
+| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
 
-| **Index** | IDX01 | 
-|-----------|-------| 
-| **Relation** | Question | 
-| **Attribute** | numVotes | 
-| **Type** | B-tree | 
-| **Cardinality** | Medium | 
-| **Clustering** | No | 
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient | 
-| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` | 
+| **Index** | IDX02 |
+|-----------|-------|
+| **Relation** | Comment |
+| **Attribute** | numVotes |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
 
-| **Index** | IDX02 | 
-|-----------|-------| 
-| **Relation** | Comment | 
-| **Attribute** | numVotes | 
-| **Type** | B-tree | 
-| **Cardinality** | Medium | 
-| **Clustering** | No | 
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. | | `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);` | 
-
-| **Index** | IDX03 | 
-|-----------|-------| 
-| **Relation** | Relation where the index is applied | 
-| **Attribute** | Attribute where the index is applied | 
-| **Type** | B-tree, Hash, GiST or GIN | 
-| **Cardinality** | Attribute cardinality: low/medium/high | 
-| **Clustering** | Clustering of the index | 
-| **Justification** | Justification for the proposed index | 
-| `SQL code` | |
+| **Index** | IDX03 |
+|-----------|-------|
+| **Relation** | Relation where the index is applied |
+| **Attribute** | Attribute where the index is applied |
+| **Type** | B-tree, Hash, GiST or GIN |
+| **Cardinality** | Attribute cardinality: low/medium/high |
+| **Clustering** | Clustering of the index |
+| **Justification** | Justification for the proposed index |
+| `SQL code` |  |
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details. 
-
-| **Index** | IDX01 | 
-|-----------|-------| 
-| **Relation** | Relation where the index is applied | 
-| **Attribute** | Attribute where the index is applied | 
-| **Type** | B-tree, Hash, GiST or GIN | 
-| **Clustering** | Clustering of the index | 
-| **Justification** | Justification for the proposed index | 
-| `SQL code` | |
-
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
+| **Index** | IDX01 |
+|-----------|-------|
+| **Relation** | Relation where the index is applied |
+| **Attribute** | Attribute where the index is applied |
+| **Type** | B-tree, Hash, GiST or GIN |
+| **Clustering** | Clustering of the index |
+| **Justification** | Justification for the proposed index |
+| `SQL code` |  |
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values. 
+> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
-| **Trigger** | TRIGGER01 | 
-|-------------|-----------| 
-| **Description** | Trigger description, including reference to the business rules involved | 
-| `SQL code` | |
+<table>
+<tr>
+<th>
 
+**Trigger**
+</th>
+<th>TRIGGER01</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Updates the corresponding num_answers attribute into table 'question' after adding new answer on the table 'answer'.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION num_answers_update() RETURNS TRIGGER AS
+$FUNC1$
+BEGIN
+        IF (TG_OP = 'INSERT') THEN
+                UPDATE question SET num_answers = num_answers + 1
+                WHERE question_id = NEW.question_id; 
+        
+        ELSIF (TG_OP = 'DELETE') THEN
+              UPDATE question SET num_answers = num_answers - 1
+              WHERE question_id = OLD.question_id; 
+        END IF;
+        RETURN NULL;
+END
+$FUNC1$
+LANGUAGE plpgsql;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER02</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Updates the corresponding num_supports attribute into table 'user_badge_support' after adding new support on the table 'user_badge'.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION num_supports_update() RETURNS TRIGGER AS 
+$FUNC2$
+BEGIN
+    IF (TG_OP = 'INSERT') THEN
+            UPDATE user_badge
+            SET num_supports = num_supports + 1
+            WHERE user_id = NEW.user_who_achieves AND badge_id = NEW.badge_id;
+        
+    ELSIF (TG_OP = 'DELETE') THEN
+            UPDATE user_badge
+            SET num_supports = num_supports - 1
+            WHERE user_id = OLD.user_who_achieves AND badge_id = OLD.badge_id;
+    END IF;
+    RETURN NULL;
+END
+$FUNC2$
+LANGUAGE plpgsql;
+
+-- Create trigger to increment num of supports after insert on user_badge.
+DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
+CREATE TRIGGER num_supports_update
+    AFTER INSERT OR DELETE ON user_badge_support 
+    FOR EACH ROW EXECUTE FUNCTION num_supports_update();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER03</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Add the badge 'First question' on the table 'user_badge' after the user has posted his first question.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION first_question() RETURNS TRIGGER AS
+$FUNC3$
+BEGIN
+        IF NOT EXISTS (SELECT * FROM question WHERE author_id = NEW.author_id) THEN
+                INSERT INTO user_badge 
+                    SELECT
+                        NEW.author_id,
+                        (SELECT badge_id FROM badge WHERE badge_name = 'First question'),
+                        0,
+                        now();
+                UPDATE users SET score = score + 10 WHERE user_id = NEW.author_id; 
+        END IF;
+        RETURN NEW;
+
+END
+$FUNC3$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS first_question ON question CASCADE;
+CREATE TRIGGER first_question
+    BEFORE INSERT ON question
+    FOR EACH ROW EXECUTE FUNCTION first_question();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER04</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Add the badge 'First answer' on the table 'user_badge' after the user has posted his first answer.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION first_answer() RETURNS TRIGGER AS
+$FUNC4$
+BEGIN
+        IF NOT EXISTS (SELECT * FROM answer WHERE user_id = NEW.user_id) THEN
+                INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+                	VALUES (
+                                NEW.user_id,
+                                (SELECT badge_id FROM badge WHERE badge_name = 'First answer'),
+                                0,
+                                now()
+                            );
+                UPDATE users SET score = score + 10 WHERE user_id = NEW.user_id; 
+        END IF;
+        RETURN NEW;
+
+END
+$FUNC4$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS first_answer ON answer CASCADE;
+CREATE TRIGGER first_answer
+    BEFORE INSERT ON answer
+    FOR EACH ROW EXECUTE FUNCTION first_answer();
+```
+</td>
+</tr>
+</table>
 
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
-
 | SQL Reference | Post Question |
 |---------------|---------------|
 | Justification |  |
@@ -281,7 +457,6 @@ INSERT INTO question_tag (question_id, tag_id)
         (currval(pg_get_serial_sequence('question', 'question_id')), $tag_id2);
 COMMIT;
 ```
-
 | SQL Reference | Edit Question |
 |---------------|---------------|
 | Justification |  |
@@ -316,9 +491,8 @@ DELETE FROM question_tag
 
 COMMIT;
 ```
-
 | SQL Reference | Manage Tags |
-|---------------|---------------|
+|---------------|-------------|
 | Justification |  |
 | Isolation level | Repeatable Read |
 
@@ -341,6 +515,7 @@ INSERT INTO topic_tag (topic_id,tag_id)
 
 COMMIT;
 ```
+
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
