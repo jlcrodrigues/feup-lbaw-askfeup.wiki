@@ -502,6 +502,135 @@ CREATE TRIGGER score_achievement
 </tr>
 </table>
 
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER07</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>This trigger increments the user's score after a question has been posted by him. </td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 where user_id = NEW.user_id;
+    END IF;
+END
+$FUNC7$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS increment_score ON question;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON question
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER08</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>This trigger increments the user's score after an answer has been posted by him.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 where user_id = NEW.user_id;
+    END IF;
+END
+$FUNC7$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS increment_score ON answer;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON answer
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER09</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>This trigger increments the user's score after a comment has been posted by him.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 where user_id = NEW.user_id;
+    END IF;
+END
+$FUNC7$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS increment_score ON comment;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON comment
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
+</td>
+</tr>
+</table>
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data. | SQL Reference | Post Question | |---------------|---------------| | Justification | | | Isolation level | Repeatable Read |
