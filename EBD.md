@@ -512,7 +512,7 @@ CREATE TRIGGER score_achievement
 
 **Description**
 </td>
-<td>This trigger increments the user's score after a question has been posted by him. </td>
+<td>This trigger increments the user's score after a question has been posted by him.</td>
 </tr>
 <tr>
 <td>
@@ -521,14 +521,16 @@ CREATE TRIGGER score_achievement
 </td>
 <td>
 
-```sql
+undefined
 CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
 $FUNC7$
 BEGIN
     IF (TG_TABLE_NAME = 'question') THEN
         UPDATE users SET score = score + 20 where user_id = NEW.author_id;
-    ELSIF (TG_TABLE_NAME = 'answer') THEN
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
         UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        UPDATE users SET score = score + 100 where user_id = NEW.user_id;
     ELSIF (TG_TABLE_NAME = 'comment') THEN
         UPDATE users SET score = score + 15 where user_id = NEW.user_id;
     END IF;
@@ -540,7 +542,6 @@ DROP TRIGGER IF EXISTS increment_score ON question;
 CREATE TRIGGER increment_score
     AFTER INSERT ON question
     FOR EACH ROW EXECUTE FUNCTION increment_score();
-```
 </td>
 </tr>
 </table>
@@ -564,14 +565,16 @@ CREATE TRIGGER increment_score
 </td>
 <td>
 
-```sql
+undefined
 CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
 $FUNC7$
 BEGIN
     IF (TG_TABLE_NAME = 'question') THEN
         UPDATE users SET score = score + 20 where user_id = NEW.author_id;
-    ELSIF (TG_TABLE_NAME = 'answer') THEN
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
         UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        UPDATE users SET score = score + 100 where user_id = NEW.user_id;
     ELSIF (TG_TABLE_NAME = 'comment') THEN
         UPDATE users SET score = score + 15 where user_id = NEW.user_id;
     END IF;
@@ -581,9 +584,8 @@ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS increment_score ON answer;
 CREATE TRIGGER increment_score
-    AFTER INSERT ON answer
+    AFTER INSERT OR UPDATE ON answer
     FOR EACH ROW EXECUTE FUNCTION increment_score();
-```
 </td>
 </tr>
 </table>
@@ -613,8 +615,10 @@ $FUNC7$
 BEGIN
     IF (TG_TABLE_NAME = 'question') THEN
         UPDATE users SET score = score + 20 where user_id = NEW.author_id;
-    ELSIF (TG_TABLE_NAME = 'answer') THEN
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
         UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        UPDATE users SET score = score + 100 where user_id = NEW.user_id;
     ELSIF (TG_TABLE_NAME = 'comment') THEN
         UPDATE users SET score = score + 15 where user_id = NEW.user_id;
     END IF;
