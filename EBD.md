@@ -798,7 +798,6 @@ CREATE TABLE notification (
 DROP TABLE IF EXISTS comment CASCADE;
 CREATE TABLE comment(
   comment_id SERIAL PRIMARY key,
-  name TEXT NOT NULL,
   full_text TEXT NOT NULL,
   num_votes INTEGER NOT NULL CONSTRAINT num_votes_ck CHECK (num_votes >= 0),
   date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
@@ -973,137 +972,31 @@ CREATE TRIGGER first_answer
 ```
 
 ```sql
-INSERT INTO topic (topic_id, topic_name, num_views)
-VALUES
-  (1,'diam. Sed diam lorem, auctor quis, tristique ac, eleifend vitae, erat. Vivamus nisi.',1),
-  (2,'Cras convallis',2),
-  (3,'malesuada fames ac turpis',3),
-  (4,'Quisque ac libero nec ligula consectetuer rhoncus. Nullam velit dui, semper et, lacinia vitae,',4),
-  (5,'sollicitudin a, malesuada id, erat. Etiam vestibulum massa rutrum magna. Cras convallis convallis',5);
+-- Database population script. This contains only a snippet and the complete script can be found at the repository.
 
-INSERT INTO tag (tag_id, tag_name)
-VALUES
-  (1,'Pellentesque tincidunt tempus risus. Donec egestas. Duis ac arcu. Nunc'),
-  (2,'facilisi. Sed neque. Sed eget lacus. Mauris'),
-  (3,'amet ante. Vivamus non lorem vitae odio sagittis semper.'),
-  (4,'Cras pellentesque. Sed dictum. Proin eget odio. Aliquam vulputate ullamcorper magna.'),
-  (5,'ultrices posuere cubilia Curae');
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (1,'Programming',345);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (2,'Animals',172);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (3,'Birds',97);
+
+INSERT INTO tag(tag_id,tag_name) VALUES (1,'javascript');
+INSERT INTO tag(tag_id,tag_name) VALUES (2,'python');
+INSERT INTO tag(tag_id,tag_name) VALUES (3,'java');
   
 INSERT INTO badge (badge_id,badge_name)
 VALUES
-  (1,'ridiculus mus. Aenean'),
-  (2,'cursus in, hendrerit consectetuer, cursus et, magna.'),
-  (3,'mundis abstratus'),
-  (4,'lorem ipsum'),
-  (5,'euismod ac, fermentum vel, mauris. Integer sem'),
-  (6, 'First question'),
-  (7, 'First answer');
+  (1,'First question'),
+  (2,'Good question'),
 
-INSERT INTO users (user_id,username,email,name,password,score,is_moderator,is_admin)
-VALUES
-  (1,'sit','tempus.risus@hotmail.com','Caldwell Mayo','ABCDE',465,'Yes','Yes'),
-  (2,'lacus.','enim.consequat@aol.org','Robert Wolfe','UJbhjbhjb',416,'Yes','Yes'),
-  (3,'urna','augue.ac@aol.net','Galena Fuentes','jfkecwihHHH',139,'No','Yes'),
-  (4,'et,','amet.ornare@icloud.net','Nina Hogan','nfkrenv',245,'No','Yes'),
-  (5,'quis','mi.pede.nonummy@aol.com','Asher Phelps','AAAAAA',742,'No','No');
+insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (1, 'jimmypage', 'jimmy@gmail.com', 'Jimmy Page', 'lbaw;2223', 62, 0, 1);
+insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (2, 'dfincher', 'david@gmail.com', 'David Fincher', 'lbaw;2223', 127, 1, 0);
+insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (3, 'torvalds', 'linus@gmail.com', 'Linus Torvalds', 'lbaw;2233', 248, 0, 0);
 
+insert into question (question_id, title, full_text, num_votes, num_views, num_answers, date, was_edited, author) values (1, 'How to center a div?', 'What method can I use to center a div horizontally to the middle of the screen?', 17, 282, 1, '2021-12-01 04:24:58', false, 1);
+insert into question (question_id, title, full_text, num_votes, num_views, num_answers, date, was_edited, author) values (3, 'What is the difference between git pull and git fetch?', 'I don`t understand the difference between the two.', 96, 192, 1, '2022-01-19 04:52:59', false, 3);
 
-INSERT INTO question (question_id,full_text,num_votes,num_views,num_answers,date,was_edited,author_id)
-VALUES
-  (1,'ac orci. Ut semper pretium neque. Morbi quis urna. Nunc',13,97,92,'Feb 15, 2022','Yes',1),
-  (2,'massa. Suspendisse eleifend.',26,51,63,'Jul 29, 2022','Yes',2),
-  (3,'orci lacus vestibulum lorem, sit',6,58,20,'Jan 20, 2022','No',3),
-  (4,'ullamcorper, velit in aliquet lobortis, nisi nibh lacinia orci, consectetuer euismod est arcu ac orci. Ut semper pretium neque.',40,6,33,'Dec 20, 2021','No',4),
-  (5,'urna justo faucibus lectus, a sollicitudin orci sem eget massa. Suspendisse eleifend. Cras sed leo. Cras vehicula aliquet',39,57,83,'Mar 24, 2022','No',5);
+insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (1, 'You can use the `text-align` property with the value `center`.', 31, true, '2022-05-18 00:01:14', 1, 2);
+insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (2, 'Best way to do this is to use the `margin` property and set it to `0 auto`. This will make the horizontal margin equally divided', 41, true, '2021-11-08 13:01:18', 1, 3);
 
-
-INSERT INTO answer (answer_id,full_text,num_votes,is_correct,date,question_id,user_id)
-VALUES
-  (1,'Nullam suscipit, est ac facilisis facilisis, magna tellus faucibus',38,'No','Jul 8, 2022',1,1),
-  (2,'non, sollicitudin a, malesuada id, erat. Etiam vestibulum massa rutrum magna. Cras convallis',53,'No','Jul 17, 2022',2,2),
-  (3,'risus. Donec egestas. Aliquam nec enim.',11,'No','Dec 25, 2021',3,3),
-  (4,'sociosqu ad litora torquent',62,'No','Oct 23, 2021',4,4),
-  (5,'turpis egestas. Aliquam fringilla cursus purus. Nullam scelerisque neque sed sem egestas blandit. Nam nulla magna, malesuada vel,',18,'No','Jan 12, 2022',5,5);
-
-
-INSERT INTO notification (notification_id,notification_text,date,viewed,user_id)
-VALUES
-  (1,'Class aptent taciti sociosqu ad litora torquent per','May 25, 2022','No',1),
-  (2,'nisi dictum augue','Mar 4, 2022','No',2),
-  (3,'at fringilla purus mauris a nunc. In','Aug 4, 2022','No',3),
-  (4,'nibh. Quisque nonummy ipsum non arcu. Vivamus sit amet risus.','Apr 26, 2022','No',4),
-  (5,'at fringilla purus mauris a nunc. In at pede.','Jun 1, 2022','No',5);
-
-
-INSERT INTO comment (comment_id,name,full_text,num_votes,date,answer_id,user_id)
-VALUES
-  (1,'massa. Integer vitae nibh.','aliquam iaculis, lacus pede sagittis augue, eu tempor',7,'Apr 24, 2022',1,1),
-  (2,'molestie arcu. Sed eu nibh','Nunc mauris elit, dictum eu, eleifend nec, malesuada',8,'Mar 29, 2022',2,2),
-  (3,'arcu.','luctus lobortis. Class aptent taciti sociosqu ad litora torquent',10,'Sep 17, 2022',3,3),
-  (4,'nisi. Cum sociis natoque penatibus et magnis','id enim. Curabitur massa. Vestibulum accumsan neque',3,'Aug 5, 2022',4,4),
-  (5,'tristique senectus et','risus. Quisque libero lacus, varius et, euismod',7,'Apr 11, 2022',5,5);
-
-
-INSERT INTO report (report_id,reason,date,question_id,answer_id,comment_id)
-VALUES
-  (1,'Nam ac nulla.','Dec 30, 2021',1,1,1),
-  (2,'nibh vulputate mauris','Mar 23, 2022',2,2,2),
-  (3,'velit egestas lacinia. Sed congue, elit sed consequat auctor,','May 26, 2022',3,3,3),
-  (4,'blandit. Nam nulla magna, malesuada vel, convallis','Nov 16, 2021',4,4,4),
-  (5,'sit amet, consectetuer adipiscing elit. Etiam laoreet,','Dec 3, 2021',5,5,5);
-
-
-INSERT INTO topic_tag (topic_id,tag_id)
-VALUES
-  (1,1),
-  (2,2),
-  (3,3),
-  (4,4),
-  (5,5);
-
-
-INSERT INTO user_tag (user_id,tag_id)
-VALUES
-  (1,1),
-  (2,2),
-  (3,3),
-  (4,4),
-  (5,5);
-
-
-INSERT INTO user_badge (user_id,badge_id,num_supports,date)
-VALUES
-  (1,1,32,'Aug 21, 2022'),
-  (2,2,71,'Jun 25, 2022'),
-  (3,3,42,'Dec 14, 2021'),
-  (4,4,62,'Jul 12, 2022'),
-  (5,5,82,'Jan 6, 2022');
-
-
-INSERT INTO user_badge_support (user_who_supports, user_who_achieves, badge_id)
-VALUES
-  (1,1,1),
-  (2,2,2),
-  (3,3,3),
-  (4,4,4),
-  (5,5,5);
-
-INSERT INTO question_tag (question_id,tag_id)
-VALUES
-  (1,1),
-  (2,2),
-  (3,3),
-  (4,4),
-  (5,5);
-
-
-INSERT INTO question_user_follower (question_id,user_id)
-VALUES
-  (1,1),
-  (2,2),
-  (3,3),
-  (4,4),
-  (5,5);
 ```
 
 ---
