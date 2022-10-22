@@ -56,6 +56,8 @@
 > * <span dir="">NN = NOT NULL</span>
 > * <span dir="">DF = DEFAULT</span>
 > * <span dir="">CK = CHECK.</span>
+>
+> The generalization chosen for the user types (moderator, administrator, registered) was the "Use nulls" generalization, because the relations are overlapped with a small number of subclasses.
 
 ### 2. Domains
 | Domain Name | Domain Specification |
@@ -168,13 +170,13 @@
 | FD1501 | user_id, badge_id → {num_supports, date} |
 | **NORMAL FORM** | BCNF |
 
-For every functional dependency X →<span dir=""> Y mentioned, X is a superkey of the respective relation schema. This a sufficient condition for the relation to be in BCNF. Thus, we can conclude the relational schema is also in the BCNF</span>, and we do not need to normalise it.
+For every functional dependency X →<span dir=""> Y mentioned, X is a superkey of the respective relation schema. This is a sufficient condition for the relation to be in BCNF. Thus, we can conclude the relational schema is also in the BCNF</span>, and we do not need to normalize it.
 
 ---
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artefact goals.
+> The main goal of this artifact is to develop the indexes, triggers, and transactions of the database, in addition to present the workload, the database schema, and the database population.
 
 ### 1. Database Workload
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
@@ -199,17 +201,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Question |
-| **Attribute** | numVotes |
-| **Type** | B-tree |
-| **Cardinality** | Medium |
-| **Clustering** | No |
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient |
-| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
-
+> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Question | | **Attribute** | numVotes | | **Type** | B-tree | | **Cardinality** | Medium | | **Clustering** | No | | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient | | `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
 | **Index** | IDX02 |
 |-----------|-------|
 | **Relation** | Comment |
@@ -231,15 +223,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
 
 ### 3. Triggers
 
@@ -298,7 +282,7 @@ LANGUAGE plpgsql;
 
 **Description**
 </td>
-<td>Updates the corresponding num_supports attribute into table 'user_badge_support' after adding new support on the table 'user_badge'.</td>
+<td>Updates the corresponding num_supports attribute into relation 'user_badge_support' after adding new support on the table 'user_badge'.</td>
 </tr>
 <tr>
 <td>
@@ -346,7 +330,7 @@ CREATE TRIGGER num_supports_update
 
 **Description**
 </td>
-<td>Add the badge 'First question' on the table 'user_badge' after the user has posted his first question.</td>
+<td>Add the badge 'First question' on the relation 'user_badge' after the user has posted his first question.</td>
 </tr>
 <tr>
 <td>
@@ -393,7 +377,7 @@ CREATE TRIGGER first_question
 
 **Description**
 </td>
-<td>Add the badge 'First answer' on the table 'user_badge' after the user has posted his first answer.</td>
+<td>Add the badge 'First answer' on the relation 'user_badge' after the user has posted his first answer.</td>
 </tr>
 <tr>
 <td>
@@ -431,13 +415,114 @@ CREATE TRIGGER first_answer
 </tr>
 </table>
 
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER05</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>This trigger adds a new tuple on the relation 'user_badge' after a new user registers in the platform. This user accomplishes the badge 'Novice'.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION novice_achievement() RETURNS TRIGGER AS $FUNC5$
+BEGIN
+    
+    INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+    VALUES (
+                NEW.user_id,
+                (SELECT badge_id FROM badge WHERE badge_name = 'Novice'),
+                0,
+                now()
+            );
+    RETURN NULL;
+END
+$FUNC5$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS novice_achievement ON users;
+CREATE TRIGGER novice_achievement
+    AFTER INSERT ON users
+    FOR EACH ROW EXECUTE FUNCTION novice_achievement();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER06</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>This trigger gives users badges after they surpass a score threshold.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION score_achievement() RETURNS TRIGGER AS $FUNC6$
+BEGIN
+    IF OLD.score < 100 AND NEW.score >= 100 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Rising star'),
+                    0,
+                    now()
+                ); END IF;
+    ELSIF OLD.score < 1000 AND NEW.score >= 1000 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Expert'),
+                    0,
+                    now()
+                ); END IF;
+    ELSIF OLD.score < 10000 AND NEW.score >= 10000 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Master'),
+                    0,
+                    now()
+                ); END IF;
+    END IF;
+    RETURN NULL;
+END
+$FUNC6$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_achievement ON users;
+CREATE TRIGGER score_achievement
+    AFTER UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION score_achievement();
+```
+</td>
+</tr>
+</table>
+
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-| SQL Reference | Post Question |
-|---------------|---------------|
-| Justification |  |
-| Isolation level | Repeatable Read |
+> Transactions needed to assure the integrity of the data. | SQL Reference | Post Question | |---------------|---------------| | Justification | | | Isolation level | Repeatable Read |
 
 ```sql
 BEGIN;
