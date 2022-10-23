@@ -10,7 +10,10 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-![AskFEUP-UML](uploads/c8854e5af803ef1d46a3953d91ee91cc/AskFEUP-UML.jpeg)Figure 1. UML Class Diagram
+<div align="center">
+![AskFEUP-UML](uploads/2b2f5f5cf582520b7a0d72f8dd23d10a/AskFEUP-UML.png)
+</div>
+<div align="center">Figure 1. UML Class Diagram</div>
 
 ### 2. Additional Business Rules
 
@@ -39,7 +42,7 @@
 > | R05 | <span dir="">user(**user_id**, username UK NN, email </span>UK <span dir="">NN, name NN, password NN, score NN, is_moderator NN, is_admin NN)</span> |
 > | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, user_id </span>→<span dir=""> user </span>NN<span dir="">)</span> |
 > | R07 | <span dir="">notification(**notification_id**, notification_text NN, date NN CK date <= Today, viewed NN DF 0, </span>user_id<span dir=""> </span>→<span dir=""> user </span>NN<span dir="">)</span> |
-> | R08 | <span dir="">comment(**comment_id**, name NN, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, </span>question_id→<span dir=""> question NN, answer_id </span>→<span dir=""> answer, </span>user_id<span dir=""> </span>→<span dir=""> user NN)</span> |
+> | R08 | <span dir="">comment(**comment_id**, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, </span>question_id→<span dir=""> question NN, answer_id </span>→<span dir=""> answer, </span>user_id<span dir=""> </span>→<span dir=""> user NN)</span> |
 > | R09 | <span dir="">report(**report_id**, reason NN, </span>date NN CK date <= Today<span dir="">, question_id </span>→<span dir=""> question NN, answer_id </span>→<span dir=""> answer, comment_id </span>→<span dir=""> comment)</span> |
 > | R10 | <span dir="">topic_tag(**topic_id** </span>→<span dir=""> topic, **tag_id** </span>→<span dir=""> tag)</span> |
 > | R11 | <span dir="">user_tag(**user_id** </span>→<span dir=""> user, **tag_id** </span>→<span dir=""> tag)</span> |
@@ -123,7 +126,7 @@
 |---------------|---------|
 | **Keys** | {comment_id} |
 | **Functional Dependencies:** |  |
-| FD0801 | comment_id → {name, full_text, num_votes, date, answer_id, user_id} |
+| FD0801 | comment_id → {full_text, num_votes, date, answer_id, user_id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R09** | report |
