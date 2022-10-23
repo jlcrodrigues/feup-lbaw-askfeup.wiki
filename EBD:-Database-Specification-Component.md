@@ -239,7 +239,40 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Type** | GiST |
 | **Clustering** | No|
 | **Justification** | Questions are the key aspect of our Q&A, thus we need to provide a fast lookup of questions, based on their title, or on the full question text itself. GIST type was selected because we expect a high volume of insertions in this table.|
-| `SQL code` |  |
+| `SQL code` |
+```sql 
+ALTER TABLE question
+ADD COLUMN tsvectors TSVECTOR;
+
+
+CREATE FUNCTION question_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.title), 'A') ||
+         setweight(to_tsvector('english', NEW.fulltext), 'B')
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.title <> OLD.title OR NEW.fulltext <> OLD.fulltext) THEN
+           NEW.tsvectors = (
+             setweight(to_tsvector('english', NEW.title), 'A') ||
+             setweight(to_tsvector('english', NEW.fulltext), 'B')
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER question_update
+ BEFORE INSERT OR UPDATE ON question
+ FOR EACH ROW
+ EXECUTE PROCEDURE question_search_update();
+
+
+CREATE INDEX search_idx ON question USING gist(tsvectors); 
+``` 
 
 ### 3. Triggers
 
@@ -1234,8 +1267,15 @@ CREATE TRIGGER was_edited
     AFTER UPDATE ON question
     FOR EACH ROW EXECUTE FUNCTION was_edited();
 
+--INDEX
+DROP INDEX IF EXISTS numVotesComment_idx CASCADE;
+CREATE INDEX numVotesComment_idx ON comment USING btree(num_votes);
+DROP INDEX IF EXISTS numVotesQuestion_idx CASCADE;
+CREATE INDEX numVotesQuestion_idx ON comment USING btree(num_votes);
+	
 ALTER TABLE question
 ADD COLUMN tsvectors TSVECTOR;
+
 
 CREATE FUNCTION question_search_update() RETURNS TRIGGER AS $$
 BEGIN
@@ -1262,7 +1302,7 @@ CREATE TRIGGER question_update
  FOR EACH ROW
  EXECUTE PROCEDURE question_search_update();
 
-
+DROP INDEX IF EXISTS search_idx CASCADE;
 CREATE INDEX search_idx ON question USING gist(tsvectors);
 ```
 
