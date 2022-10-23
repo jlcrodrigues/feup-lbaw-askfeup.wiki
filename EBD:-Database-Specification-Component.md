@@ -211,22 +211,22 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Question |
-| **Attribute** | numVotes |
+| **Attribute** | num_votes |
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | No |
 | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient |
-| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
+| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(num_votes);` |
 
 | **Index** | IDX02 |
 |-----------|-------|
 | **Relation** | Comment |
-| **Attribute** | numVotes |
+| **Attribute** | num_votes |
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | No |
 | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
-| `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);` |
+| `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(num_votes);` |
 
 #### 2.2. Full-text Search Indices
 
