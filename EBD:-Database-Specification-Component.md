@@ -782,9 +782,9 @@ CREATE TRIGGER was_edited
 BEGIN;
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 INSERT INTO question
-    (question_id,full_text,num_votes,num_views,num_answers,date,was_edited,author_id)
+    (question_id,title,full_text,num_votes,num_views,num_answers,date,was_edited,author_id)
     VALUES
-    ($question_id, $full_text, $num_votes, $num_views, $num_answers, $date, $was_edited, $author_id);
+    ($question_id, $title ,$full_text, $num_votes, $num_views, $num_answers, $date, $was_edited, $author_id);
 
 -- It's possible to insert as many tags as necessary 
 INSERT INTO question_tag (question_id, tag_id)
@@ -810,7 +810,6 @@ UPDATE question
     SET full_text = $full_text, was_edited = TRUE
         WHERE question_id = $question_id;
 
--- Add a tag (as much as necessary)
 -- Add a tag (as much as necessary)
 INSERT INTO question_tag (question_id, tag_id)
     VALUES ($question_id, $tag_id1);
