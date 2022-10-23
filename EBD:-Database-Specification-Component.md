@@ -226,16 +226,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Cardinality** | Medium |
 | **Clustering** | No |
 | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
-
-| **Index** | IDX03 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(numVotes);` |
 
 #### 2.2. Full-text Search Indices
 
@@ -243,12 +234,43 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 | **Index** | IDX01 |
 |-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| **Relation** | Question |
+| **Attribute** | title, fulltext|
+| **Type** | GiST |
+| **Clustering** | No|
+| **Justification** | Questions are the key aspect of our Q&A, thus we need to provide a fast lookup of questions, based on their title, or on the full question text itself. GIST type was selected because we expect a high volume of insertions in this table.|
+| `SQL code` | `
+ALTER TABLE question
+ADD COLUMN tsvectors TSVECTOR;
+
+-- Create a function to automatically update ts_vectors.
+CREATE FUNCTION question_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.title), 'A') ||
+         setweight(to_tsvector('english', NEW.fulltext), 'B')
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.title <> OLD.title OR NEW.fulltext <> OLD.fulltext) THEN
+           NEW.tsvectors = (
+             setweight(to_tsvector('english', NEW.title), 'A') ||
+             setweight(to_tsvector('english', NEW.fulltext), 'B')
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER question_update
+ BEFORE INSERT OR UPDATE ON question
+ FOR EACH ROW
+ EXECUTE PROCEDURE question_search_update();
+
+
+CREATE INDEX search_idx ON question USING gist(tsvectors);` |
 
 ### 3. Triggers
 
