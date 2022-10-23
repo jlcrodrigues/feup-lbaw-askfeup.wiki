@@ -25,6 +25,7 @@ For the Ask FEUP system, actors are represented in Figure 1 and described in Tab
 ![](uploads/fbfec8182d7f38e3cf95c31dde4b8e24/Screenshot_2022-10-02_at_23.17.43.png)
 
 </div>Figure 1. Ask FEUP Actors.
+
 | Identifier | Description |
 |------------|-------------|
 | User | A generic user that has access to public information and searches for specific questions on the website. |
