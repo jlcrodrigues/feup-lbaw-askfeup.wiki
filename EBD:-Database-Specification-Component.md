@@ -204,11 +204,47 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries. | **Index** | IDX01 | |-----------|-------| | **Relation** | Question | | **Attribute** | numVotes | | **Type** | B-tree | | **Cardinality** | Medium | | **Clustering** | No | | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient | | `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` | | **Index** | IDX02 | |-----------|-------| | **Relation** | Comment | | **Attribute** | numVotes | | **Type** | B-tree | | **Cardinality** | Medium | | **Clustering** | No | | **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. | | **Index** | IDX03 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Cardinality** | Attribute cardinality: low/medium/high | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
+> Indices proposed to improve performance of the identified queries.
+| **Index** | IDX01 |
+|-----------|-------|
+| **Relation** | Question |
+| **Attribute** | numVotes |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting questions following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since this table has one of the biggest estimated growth values, thus making clustering inefficient |
+| `SQL code` | `CREATE INDEX numVotesQuestion_idx ON "question" USING btree(numVotes);` |
+
+| **Index** | IDX02 |
+|-----------|-------|
+| **Relation** | Comment |
+| **Attribute** | numVotes |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
+
+| **Index** | IDX03 |
+|-----------|-------|
+| **Relation** | Relation where the index is applied |
+| **Attribute** | Attribute where the index is applied |
+| **Type** | B-tree, Hash, GiST or GIN |
+| **Cardinality** | Attribute cardinality: low/medium/high |
+| **Clustering** | Clustering of the index |
+| **Justification** | Justification for the proposed index |
+| `SQL code` |  |
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details. | **Index** | IDX01 | |-----------|-------| | **Relation** | Relation where the index is applied | | **Attribute** | Attribute where the index is applied | | **Type** | B-tree, Hash, GiST or GIN | | **Clustering** | Clustering of the index | | **Justification** | Justification for the proposed index | | `SQL code` | |
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
+| **Index** | IDX01 |
+|-----------|-------|
+| **Relation** | Relation where the index is applied |
+| **Attribute** | Attribute where the index is applied |
+| **Type** | B-tree, Hash, GiST or GIN |
+| **Clustering** | Clustering of the index |
+| **Justification** | Justification for the proposed index |
+| `SQL code` |  |
 
 ### 3. Triggers
 
@@ -524,9 +560,31 @@ CREATE TRIGGER score_achievement
 </td>
 <td>
 
-undefined CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS $FUNC7$ BEGIN IF (TG_TABLE_NAME = 'question') THEN UPDATE users SET score = score + 20 where user_id = NEW.author_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN UPDATE users SET score = score + 50 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN UPDATE users SET score = score + 100 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'comment') THEN UPDATE users SET score = score + 15 where user_id = NEW.user_id; END IF; END $FUNC7$ LANGUAGE plpgsql;
+```sql
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        IF OLD.is_correct = 'No' AND NEW.is_correct = 'Yes' THEN
+            UPDATE users SET score = score + 100 WHERE user_id = NEW.user_id;
+        END IF; 
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 WHERE user_id = NEW.user_id;
+    END IF;
+    RETURN NULL;
+END
+$FUNC7$
+LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS increment_score ON question; CREATE TRIGGER increment_score AFTER INSERT ON question FOR EACH ROW EXECUTE FUNCTION increment_score();
+DROP TRIGGER IF EXISTS increment_score ON question CASCADE;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON question
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
 </td>
 </tr>
 </table>
@@ -550,9 +608,31 @@ DROP TRIGGER IF EXISTS increment_score ON question; CREATE TRIGGER increment_sco
 </td>
 <td>
 
-undefined CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS $FUNC7$ BEGIN IF (TG_TABLE_NAME = 'question') THEN UPDATE users SET score = score + 20 where user_id = NEW.author_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN UPDATE users SET score = score + 50 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN UPDATE users SET score = score + 100 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'comment') THEN UPDATE users SET score = score + 15 where user_id = NEW.user_id; END IF; END $FUNC7$ LANGUAGE plpgsql;
+```sql
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        IF OLD.is_correct = 'No' AND NEW.is_correct = 'Yes' THEN
+            UPDATE users SET score = score + 100 WHERE user_id = NEW.user_id;
+        END IF; 
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 WHERE user_id = NEW.user_id;
+    END IF;
+    RETURN NULL;
+END
+$FUNC7$
+LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS increment_score ON answer; CREATE TRIGGER increment_score AFTER INSERT OR UPDATE ON answer FOR EACH ROW EXECUTE FUNCTION increment_score();
+DROP TRIGGER IF EXISTS increment_score ON answer CASCADE;
+CREATE TRIGGER increment_score
+    AFTER INSERT OR UPDATE ON answer
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
 </td>
 </tr>
 </table>
@@ -597,6 +677,98 @@ DROP TRIGGER IF EXISTS increment_score ON comment;
 CREATE TRIGGER increment_score
     AFTER INSERT ON comment
     FOR EACH ROW EXECUTE FUNCTION increment_score();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER10</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Sets 'was_edited' attribute equals TRUE on the answer relation.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION was_edited() RETURNS TRIGGER AS
+$FUNC8$
+BEGIN
+    IF TG_TABLE_NAME = 'answer' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE TG_TABLE_NAME SET was_edited = 'Yes' WHERE user_id = NEW.user_id;
+        END IF;
+    ELSIF TG_TABLE_NAME = 'question' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE TG_TABLE_NAME SET was_edited = 'Yes' WHERE user_id = NEW.author_id;
+        END IF;     
+    END IF;
+    RETURN NULL;
+END
+$FUNC8$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS was_edited ON answer CASCADE;
+CREATE TRIGGER was_edited
+    AFTER UPDATE ON answer
+    FOR EACH ROW EXECUTE FUNCTION was_edited();
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Trigger</th>
+<th>TRIGGER11</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Sets 'was_edited' attribute equals TRUE on the question relation.</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE OR REPLACE FUNCTION was_edited() RETURNS TRIGGER AS
+$FUNC8$
+BEGIN
+    IF TG_TABLE_NAME = 'answer' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE TG_TABLE_NAME SET was_edited = 'Yes' WHERE user_id = NEW.user_id;
+        END IF;
+    ELSIF TG_TABLE_NAME = 'question' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE TG_TABLE_NAME SET was_edited = 'Yes' WHERE user_id = NEW.author_id;
+        END IF;     
+    END IF;
+    RETURN NULL;
+END
+$FUNC8$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS was_edited ON question CASCADE;
+CREATE TRIGGER was_edited
+    AFTER UPDATE ON quetion
+    FOR EACH ROW EXECUTE FUNCTION was_edited();
 ```
 </td>
 </tr>
@@ -697,14 +869,14 @@ COMMIT;
 
 ### A.1. Database schema
 
-### A.2. Database population
-
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
-
 ```sql
+DROP SCHEMA IF EXISTS lbaw2221 CASCADE;
+CREATE SCHEMA lbaw2221;
+SET search_path TO lbaw2221;
+
 DROP TABLE IF EXISTS topic CASCADE;
 CREATE TABLE topic(
-    topic_id SERIAL PRIMARY KEY,
+    topic_id INTEGER PRIMARY KEY,
     topic_name TEXT UNIQUE NOT NULL, 
     num_views INTEGER NOT NULL
 );
@@ -736,6 +908,7 @@ CREATE TABLE users (
 DROP TABLE IF EXISTS question CASCADE;
 CREATE TABLE question (
     question_id SERIAL PRIMARY KEY, 
+    title TEXT NOT NULL,
     full_text TEXT NOT NULL, 
     num_votes INTEGER NOT NULL CHECK (num_votes >= 0),
     num_views INTEGER NOT NULL CHECK (num_views >= 0),
@@ -752,6 +925,7 @@ CREATE TABLE answer (
     full_text TEXT NOT NULL,
     num_votes INTEGER NOT NULL CHECK (num_votes >= 0),
     is_correct BOOLEAN NOT NULL,
+    was_edited BOOLEAN NOT NULL DEFAULT FALSE,
     date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE ON DELETE CASCADE,
     user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
@@ -772,7 +946,8 @@ CREATE TABLE comment(
   full_text TEXT NOT NULL,
   num_votes INTEGER NOT NULL CONSTRAINT num_votes_ck CHECK (num_votes >= 0),
   date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
-  answer_id INTEGER NOT NULL REFERENCES answer (answer_id) ON UPDATE CASCADE ON DELETE CASCADE, 
+  question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE ON DELETE CASCADE, 
+  answer_id INTEGER REFERENCES answer (answer_id) ON UPDATE CASCADE ON DELETE CASCADE, 
   user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE ON DELETE SET NULL
  );
  
@@ -781,9 +956,9 @@ CREATE TABLE comment(
    report_id SERIAL PRIMARY KEY,
    reason TEXT NOT NULL,
    date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
-   question_id INTEGER NOT NULL REFERENCES question(question_id) ON UPDATE CASCADE ON DELETE CASCADE,
-   answer_id INTEGER NOT NULL REFERENCES answer (answer_id) ON UPDATE CASCADE ON DELETE CASCADE,
-   comment_id INTEGER NOT NULL REFERENCES comment (comment_id) ON UPDATE CASCADE ON DELETE CASCADE
+   question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE ON DELETE CASCADE,
+   answer_id INTEGER REFERENCES answer (answer_id) ON UPDATE CASCADE ON DELETE CASCADE,
+   comment_id INTEGER REFERENCES comment (comment_id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 DROP TABLE IF EXISTS topic_tag CASCADE;
@@ -800,7 +975,6 @@ CREATE table user_tag(
         tag_id INTEGER REFERENCES tag (tag_id) ON UPDATE CASCADE,
         PRIMARY KEY (user_id, tag_id)
 );
-
 
 DROP TABLE IF EXISTS user_badge CASCADE;
 CREATE TABLE user_badge
@@ -834,8 +1008,8 @@ CREATE TABLE question_tag
 DROP TABLE IF EXISTS question_user_follower CASCADE;
 CREATE TABLE question_user_follower
 (
-    question_id INTEGER NOT NULL REFERENCES question (question_id) ON UPDATE CASCADE,
-    user_id INTEGER NOT NULL REFERENCES users (user_id) ON UPDATE CASCADE,
+    question_id INTEGER REFERENCES question (question_id) ON UPDATE CASCADE,
+    user_id INTEGER REFERENCES users (user_id) ON UPDATE CASCADE,
     PRIMARY KEY (question_id, user_id)
 );
 
@@ -940,33 +1114,212 @@ DROP TRIGGER IF EXISTS first_answer ON answer CASCADE;
 CREATE TRIGGER first_answer
     BEFORE INSERT ON answer
     FOR EACH ROW EXECUTE FUNCTION first_answer();
+
+
+--
+CREATE OR REPLACE FUNCTION novice_achievement() RETURNS TRIGGER AS $FUNC5$
+BEGIN
+    
+    INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+    VALUES (
+                NEW.user_id,
+                (SELECT badge_id FROM badge WHERE badge_name = 'Novice'),
+                0,
+                now()
+            );
+    RETURN NULL;
+END
+$FUNC5$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS novice_achievement ON users CASCADE;
+CREATE TRIGGER novice_achievement
+    AFTER INSERT ON users
+    FOR EACH ROW EXECUTE FUNCTION novice_achievement();
+
+
+--
+CREATE OR REPLACE FUNCTION score_achievement() RETURNS TRIGGER AS $FUNC6$
+BEGIN
+    IF OLD.score < 100 AND NEW.score >= 100 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Rising star'),
+                    0,
+                    now()
+                );
+    ELSIF OLD.score < 1000 AND NEW.score >= 1000 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Expert'),
+                    0,
+                    now()
+                );
+    ELSIF OLD.score < 10000 AND NEW.score >= 10000 THEN
+        INSERT INTO user_badge (user_id, badge_id, num_supports, date) 
+        VALUES (
+                    NEW.user_id,
+                    (SELECT badge_id FROM badge WHERE badge_name = 'Master'),
+                    0,
+                    now()
+                );
+    END IF;
+    RETURN NULL;
+END
+$FUNC6$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS score_achievement ON users CASCADE;
+CREATE TRIGGER score_achievement
+    AFTER UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION score_achievement();
+
+
+CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
+$FUNC7$
+BEGIN
+    IF (TG_TABLE_NAME = 'question') THEN
+        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
+        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
+    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
+        IF OLD.is_correct = 'No' AND NEW.is_correct = 'Yes' THEN
+            UPDATE users SET score = score + 100 WHERE user_id = NEW.user_id;
+        END IF; 
+    ELSIF (TG_TABLE_NAME = 'comment') THEN
+        UPDATE users SET score = score + 15 WHERE user_id = NEW.user_id;
+    END IF;
+    RETURN NULL;
+END
+$FUNC7$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS increment_score ON question CASCADE;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON question
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+
+DROP TRIGGER IF EXISTS increment_score ON answer CASCADE;
+CREATE TRIGGER increment_score
+    AFTER INSERT OR UPDATE ON answer
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+
+DROP TRIGGER IF EXISTS increment_score ON comment CASCADE;
+CREATE TRIGGER increment_score
+    AFTER INSERT ON comment
+    FOR EACH ROW EXECUTE FUNCTION increment_score();
+
+
+CREATE OR REPLACE FUNCTION was_edited() RETURNS TRIGGER AS
+$FUNC8$
+BEGIN
+    IF TG_TABLE_NAME = 'answer' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE answer SET was_edited = 'Yes' WHERE user_id = NEW.user_id;
+        END IF;
+    ELSIF TG_TABLE_NAME = 'question' THEN
+        IF OLD.full_text <> NEW.full_text THEN
+            UPDATE question SET was_edited = 'Yes' WHERE author_id = NEW.author_id;
+        END IF;     
+    END IF;
+    RETURN NULL;
+END
+$FUNC8$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS was_edited ON answer CASCADE;
+CREATE TRIGGER was_edited
+    AFTER UPDATE ON answer
+    FOR EACH ROW EXECUTE FUNCTION was_edited();
+
+DROP TRIGGER IF EXISTS was_edited ON question CASCADE;
+CREATE TRIGGER was_edited
+    AFTER UPDATE ON question
+    FOR EACH ROW EXECUTE FUNCTION was_edited();
+
 ```
 
-```sql
--- Database population script. This contains only a snippet and the complete script can be found at the repository.
+### A.2. Database population
 
+> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+
+```sql
 INSERT INTO topic(topic_id,topic_name,num_views) VALUES (1,'Programming',345);
 INSERT INTO topic(topic_id,topic_name,num_views) VALUES (2,'Animals',172);
 INSERT INTO topic(topic_id,topic_name,num_views) VALUES (3,'Birds',97);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (4,'Books',137);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (5,'Buildings',127);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (6,'Cars',125);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (7,'Celebrities',195);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (8,'Celebrations',71);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (9,'Cities',188);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (10,'Clothes',72);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (11,'Comic book',99);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (12,'Countries',127);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (13,'Currencies',145);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (14,'Diseases',83);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (15,'Drinks',179);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (16,'Electronic goods',63);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (17,'Movies',62);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (18,'Food',100);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (19,'Football',175);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (20,'Hobbies',138);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (21,'Jobs',116);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (22,'Languages',114);
+INSERT INTO topic(topic_id,topic_name,num_views) VALUES (23,'Music',178);
 
 INSERT INTO tag(tag_id,tag_name) VALUES (1,'javascript');
 INSERT INTO tag(tag_id,tag_name) VALUES (2,'python');
 INSERT INTO tag(tag_id,tag_name) VALUES (3,'java');
+INSERT INTO tag(tag_id,tag_name) VALUES (4,'c#');
+INSERT INTO tag(tag_id,tag_name) VALUES (5,'php');
+INSERT INTO tag(tag_id,tag_name) VALUES (6,'android');
+INSERT INTO tag(tag_id,tag_name) VALUES (7,'html');
+INSERT INTO tag(tag_id,tag_name) VALUES (8,'jquery');
+INSERT INTO tag(tag_id,tag_name) VALUES (9,'c++');
+INSERT INTO tag(tag_id,tag_name) VALUES (10,'css');
+INSERT INTO tag(tag_id,tag_name) VALUES (11,'ios');
+INSERT INTO tag(tag_id,tag_name) VALUES (12,'mysql');
+INSERT INTO tag(tag_id,tag_name) VALUES (13,'sql');
+INSERT INTO tag(tag_id,tag_name) VALUES (14,'r');
+INSERT INTO tag(tag_id,tag_name) VALUES (15,'node.js');
+INSERT INTO tag(tag_id,tag_name) VALUES (16,'reactjs');
+INSERT INTO tag(tag_id,tag_name) VALUES (17,'arrays');
+INSERT INTO tag(tag_id,tag_name) VALUES (18,'c');
+INSERT INTO tag(tag_id,tag_name) VALUES (19,'consectetur');
+INSERT INTO tag(tag_id,tag_name) VALUES (20,'tempora');
+INSERT INTO tag(tag_id,tag_name) VALUES (21,'quaerat');
+INSERT INTO tag(tag_id,tag_name) VALUES (22,'neque');
+INSERT INTO tag(tag_id,tag_name) VALUES (23,'labore');
+INSERT INTO tag(tag_id,tag_name) VALUES (24,'quisquam');
+INSERT INTO tag(tag_id,tag_name) VALUES (25,'lorem');
+INSERT INTO tag(tag_id,tag_name) VALUES (26,'quisquamont');
+INSERT INTO tag(tag_id,tag_name) VALUES (27,'modi');
+INSERT INTO tag(tag_id,tag_name) VALUES (28,'aliquam');
+INSERT INTO tag(tag_id,tag_name) VALUES (29,'velit');
+INSERT INTO tag(tag_id,tag_name) VALUES (30,'magnam');
+INSERT INTO tag(tag_id,tag_name) VALUES (31,'voluptatem');
+INSERT INTO tag(tag_id,tag_name) VALUES (32,'quaeratus');
+INSERT INTO tag(tag_id,tag_name) VALUES (33,'quaeratis');
+INSERT INTO tag(tag_id,tag_name) VALUES (34,'dolore');
+INSERT INTO tag(tag_id,tag_name) VALUES (35,'temporalius');
+INSERT INTO tag(tag_id,tag_name) VALUES (36,'dolor');
+INSERT INTO tag(tag_id,tag_name) VALUES (37,'etincidunt');
+INSERT INTO tag(tag_id,tag_name) VALUES (38,'ipsum');
+INSERT INTO tag(tag_id,tag_name) VALUES (39,'eius');
+INSERT INTO tag(tag_id,tag_name) VALUES (40,'adipisci');
+INSERT INTO tag(tag_id,tag_name) VALUES (41,'quisqumanos');
   
 INSERT INTO badge (badge_id,badge_name)
 VALUES
-  (1,'First question'),
-  (2,'Good question'),
-
-insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (1, 'jimmypage', 'jimmy@gmail.com', 'Jimmy Page', 'lbaw;2223', 62, 0, 1);
-insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (2, 'dfincher', 'david@gmail.com', 'David Fincher', 'lbaw;2223', 127, 1, 0);
-insert into users (user_id, username, email, name, password, score, is_moderator, is_admin) values (3, 'torvalds', 'linus@gmail.com', 'Linus Torvalds', 'lbaw;2233', 248, 0, 0);
-
-insert into question (question_id, title, full_text, num_votes, num_views, num_answers, date, was_edited, author) values (1, 'How to center a div?', 'What method can I use to center a div horizontally to the middle of the screen?', 17, 282, 1, '2021-12-01 04:24:58', false, 1);
-insert into question (question_id, title, full_text, num_votes, num_views, num_answers, date, was_edited, author) values (3, 'What is the difference between git pull and git fetch?', 'I don`t understand the difference between the two.', 96, 192, 1, '2022-01-19 04:52:59', false, 3);
-
-insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (1, 'You can use the `text-align` property with the value `center`.', 31, true, '2022-05-18 00:01:14', 1, 2);
-insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (2, 'Best way to do this is to use the `margin` property and set it to `0 auto`. This will make the horizontal margin equally divided', 41, true, '2021-11-08 13:01:18', 1, 3);
+  (1, 'First question'),
+  (2, 'First answer'),
+  (3, 'Novice'),
+  (4, 'Rising star'),
+  (5, 'Expert'),
+  (6, 'Master');
 ```
 
 ---
