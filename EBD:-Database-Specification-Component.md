@@ -10,12 +10,12 @@
 
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
-<div align="center">
-![AskFEUP-UML](uploads/2b2f5f5cf582520b7a0d72f8dd23d10a/AskFEUP-UML.png)
-</div>
-<div align="center">Figure 1. UML Class Diagram</div>
+<div>
 
-### 2. Additional Business Rules
+![AskFEUP-UML](uploads/ff72133aed7000ee4d9f5b3c5aefa00f/AskFEUP-UML.jpeg)
+
+</div>
+<div>Figure 1. UML Class Diagram</div>### 2. Additional Business Rules
 
 > The following business rules are not present in the UML class diagram.
 
@@ -40,7 +40,7 @@
 > | R03 | question(**question_id**, title NN, full_text NN, num_votes NN CK num_votes >= 0, <span dir="">num_views NN CK num_views >= 0, num_answers NN CK num_answers >= 0, date NN CK date <= Today, was_edited NN DF 0, author </span>→<span dir=""> user</span> NN) |
 > | R04 | <span dir="">badge(**badge_id**, badge_name UK NN)</span> |
 > | R05 | <span dir="">user(**user_id**, username UK NN, email </span>UK <span dir="">NN, name NN, password NN, score NN, is_moderator NN, is_admin NN)</span> |
-> | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, user_id </span>→<span dir=""> user </span>NN<span dir="">)</span> |
+> | R06 | <span dir="">answer(**answer_id**, full_text NN, num_votes NN CK num_votes >= 0, is_correct NN, was_edited NN DF 0, date NN CK date <= Today, question_id </span>→<span dir=""> question </span>NN<span dir="">, user_id </span>→<span dir=""> user </span>NN<span dir="">)</span> |
 > | R07 | <span dir="">notification(**notification_id**, notification_text NN, date NN CK date <= Today, viewed NN DF 0, </span>user_id<span dir=""> </span>→<span dir=""> user </span>NN<span dir="">)</span> |
 > | R08 | <span dir="">comment(**comment_id**, full_text NN, num_votes NN CK num_votes >= 0, date NN CK date <= Today, </span>question_id→<span dir=""> question NN, answer_id </span>→<span dir=""> answer, </span>user_id<span dir=""> </span>→<span dir=""> user NN)</span> |
 > | R09 | <span dir="">report(**report_id**, reason NN, </span>date NN CK date <= Today<span dir="">, question_id </span>→<span dir=""> question NN, answer_id </span>→<span dir=""> answer, comment_id </span>→<span dir=""> comment)</span> |
@@ -524,27 +524,9 @@ CREATE TRIGGER score_achievement
 </td>
 <td>
 
-undefined
-CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
-$FUNC7$
-BEGIN
-    IF (TG_TABLE_NAME = 'question') THEN
-        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
-    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
-        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
-    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
-        UPDATE users SET score = score + 100 where user_id = NEW.user_id;
-    ELSIF (TG_TABLE_NAME = 'comment') THEN
-        UPDATE users SET score = score + 15 where user_id = NEW.user_id;
-    END IF;
-END
-$FUNC7$
-LANGUAGE plpgsql;
+undefined CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS $FUNC7$ BEGIN IF (TG_TABLE_NAME = 'question') THEN UPDATE users SET score = score + 20 where user_id = NEW.author_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN UPDATE users SET score = score + 50 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN UPDATE users SET score = score + 100 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'comment') THEN UPDATE users SET score = score + 15 where user_id = NEW.user_id; END IF; END $FUNC7$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS increment_score ON question;
-CREATE TRIGGER increment_score
-    AFTER INSERT ON question
-    FOR EACH ROW EXECUTE FUNCTION increment_score();
+DROP TRIGGER IF EXISTS increment_score ON question; CREATE TRIGGER increment_score AFTER INSERT ON question FOR EACH ROW EXECUTE FUNCTION increment_score();
 </td>
 </tr>
 </table>
@@ -568,27 +550,9 @@ CREATE TRIGGER increment_score
 </td>
 <td>
 
-undefined
-CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS 
-$FUNC7$
-BEGIN
-    IF (TG_TABLE_NAME = 'question') THEN
-        UPDATE users SET score = score + 20 where user_id = NEW.author_id;
-    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN
-        UPDATE users SET score = score + 50 where user_id = NEW.user_id;
-    ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN
-        UPDATE users SET score = score + 100 where user_id = NEW.user_id;
-    ELSIF (TG_TABLE_NAME = 'comment') THEN
-        UPDATE users SET score = score + 15 where user_id = NEW.user_id;
-    END IF;
-END
-$FUNC7$
-LANGUAGE plpgsql;
+undefined CREATE OR REPLACE FUNCTION increment_score() RETURNS TRIGGER AS $FUNC7$ BEGIN IF (TG_TABLE_NAME = 'question') THEN UPDATE users SET score = score + 20 where user_id = NEW.author_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'INSERT') THEN UPDATE users SET score = score + 50 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'answer' AND TG_OP = 'UPDATE') THEN UPDATE users SET score = score + 100 where user_id = NEW.user_id; ELSIF (TG_TABLE_NAME = 'comment') THEN UPDATE users SET score = score + 15 where user_id = NEW.user_id; END IF; END $FUNC7$ LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS increment_score ON answer;
-CREATE TRIGGER increment_score
-    AFTER INSERT OR UPDATE ON answer
-    FOR EACH ROW EXECUTE FUNCTION increment_score();
+DROP TRIGGER IF EXISTS increment_score ON answer; CREATE TRIGGER increment_score AFTER INSERT OR UPDATE ON answer FOR EACH ROW EXECUTE FUNCTION increment_score();
 </td>
 </tr>
 </table>
@@ -640,11 +604,10 @@ CREATE TRIGGER increment_score
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data. 
-
-| SQL Reference | Post Question | 
-|---------------|---------------| 
-| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the post question. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a question that had a problem with the tag insertion and will be deleted after). This isolation level also guarantees an update on question_id for a concurrent transaction will not happen, which would result in inconsistent data.| 
+> Transactions needed to assure the integrity of the data.
+| SQL Reference | Post Question |
+|---------------|---------------|
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the post question. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a question that had a problem with the tag insertion and will be deleted after). This isolation level also guarantees an update on question_id for a concurrent transaction will not happen, which would result in inconsistent data. |
 | Isolation level | Repeatable Read |
 
 ```sql
@@ -701,7 +664,7 @@ COMMIT;
 ```
 | SQL Reference | Manage Tags |
 |---------------|-------------|
-| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present between the topics and their tags. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a tag that had a problem with the topic insertion and will be deleted after).  |
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present between the topics and their tags. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a tag that had a problem with the topic insertion and will be deleted after). |
 | Isolation level | Repeatable Read |
 
 ```sql
@@ -1004,7 +967,6 @@ insert into question (question_id, title, full_text, num_votes, num_views, num_a
 
 insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (1, 'You can use the `text-align` property with the value `center`.', 31, true, '2022-05-18 00:01:14', 1, 2);
 insert into answer (answer_id, full_text, num_votes, is_correct, date, question_id, user_id) values (2, 'Best way to do this is to use the `margin` property and set it to `0 auto`. This will make the horizontal margin equally divided', 41, true, '2021-11-08 13:01:18', 1, 3);
-
 ```
 
 ---
