@@ -1233,6 +1233,37 @@ DROP TRIGGER IF EXISTS was_edited ON question CASCADE;
 CREATE TRIGGER was_edited
     AFTER UPDATE ON question
     FOR EACH ROW EXECUTE FUNCTION was_edited();
+
+ALTER TABLE question
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION question_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.title), 'A') ||
+         setweight(to_tsvector('english', NEW.fulltext), 'B')
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.title <> OLD.title OR NEW.fulltext <> OLD.fulltext) THEN
+           NEW.tsvectors = (
+             setweight(to_tsvector('english', NEW.title), 'A') ||
+             setweight(to_tsvector('english', NEW.fulltext), 'B')
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER question_update
+ BEFORE INSERT OR UPDATE ON question
+ FOR EACH ROW
+ EXECUTE PROCEDURE question_search_update();
+
+
+CREATE INDEX search_idx ON question USING gist(tsvectors);
 ```
 
 ### A.2. Database population
