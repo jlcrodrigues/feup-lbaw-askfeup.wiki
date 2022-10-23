@@ -205,6 +205,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 #### 2.1. Performance Indices
 
 > Indices proposed to improve performance of the identified queries.
+
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Question |
@@ -237,6 +238,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 #### 2.2. Full-text Search Indices
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
+
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Relation where the index is applied |
@@ -776,10 +778,11 @@ CREATE TRIGGER was_edited
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-| SQL Reference | Post Question |
-|---------------|---------------|
-| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the post question. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a question that had a problem with the tag insertion and will be deleted after). This isolation level also guarantees an update on question_id for a concurrent transaction will not happen, which would result in inconsistent data. |
+> Transactions needed to assure the integrity of the data. 
+
+| SQL Reference | Post Question | 
+|---------------|---------------| 
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the post question. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a question that had a problem with the tag insertion and will be deleted after). This isolation level also guarantees an update on question_id for a concurrent transaction will not happen, which would result in inconsistent data. | 
 | Isolation level | Repeatable Read |
 
 ```sql
@@ -1238,7 +1241,6 @@ DROP TRIGGER IF EXISTS was_edited ON question CASCADE;
 CREATE TRIGGER was_edited
     AFTER UPDATE ON question
     FOR EACH ROW EXECUTE FUNCTION was_edited();
-
 ```
 
 ### A.2. Database population
