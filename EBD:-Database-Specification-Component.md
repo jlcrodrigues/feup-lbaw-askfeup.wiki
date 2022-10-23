@@ -640,7 +640,12 @@ CREATE TRIGGER increment_score
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data. | SQL Reference | Post Question | |---------------|---------------| | Justification | | | Isolation level | Repeatable Read |
+> Transactions needed to assure the integrity of the data. 
+
+| SQL Reference | Post Question | 
+|---------------|---------------| 
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the post question. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a question that had a problem with the tag insertion and will be deleted after). This isolation level also guarantees an update on question_id for a concurrent transaction will not happen, which would result in inconsistent data.| 
+| Isolation level | Repeatable Read |
 
 ```sql
 BEGIN;
@@ -662,7 +667,7 @@ COMMIT;
 ```
 | SQL Reference | Edit Question |
 |---------------|---------------|
-| Justification |  |
+| Justification | The Repeatable Read Isolation is necessary for the edit question to avoid lost updates made by the administrator or moderator in a current edition. |
 | Isolation level | Repeatable Read |
 
 ```sql
@@ -696,7 +701,7 @@ COMMIT;
 ```
 | SQL Reference | Manage Tags |
 |---------------|-------------|
-| Justification |  |
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present between the topics and their tags. In that way, if any error occurs during the insertions, a ROLLBACK is issued. The Repeatable Read isolation is necessary to avoid a phantom read (in case of someone access a tag that had a problem with the topic insertion and will be deleted after).  |
 | Isolation level | Repeatable Read |
 
 ```sql
