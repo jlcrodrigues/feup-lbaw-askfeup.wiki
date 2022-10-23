@@ -667,7 +667,7 @@ COMMIT;
 ```
 | SQL Reference | Edit Question |
 |---------------|---------------|
-| Justification | The Repeatable Read Isolation is necessary for the edit question to avoid lost updates made by the administrator or moderator in a current edition. |
+| Justification | To ensure data integrity, all the code must execute without errors to respect the atomicity property present in the question. The Repeatable Read Isolation is necessary for the edit question to avoid lost updates made by the administrator or moderator in a current edition. |
 | Isolation level | Repeatable Read |
 
 ```sql
