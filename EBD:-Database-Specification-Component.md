@@ -15,7 +15,9 @@
 ![AskFEUP-UML](uploads/ff72133aed7000ee4d9f5b3c5aefa00f/AskFEUP-UML.jpeg)
 
 </div>
-<div>Figure 1. UML Class Diagram</div>### 2. Additional Business Rules
+<div>Figure 1. UML Class Diagram</div>
+
+### 2. Additional Business Rules
 
 > The following business rules are not present in the UML class diagram.
 
