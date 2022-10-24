@@ -15,7 +15,7 @@
 | M03: Search |  |
 | M04: Questions |  |
 | M05: Reports |  |
-| M06: Management |  |
+| M06: <span dir="">User Administration and Static pages</span> |  |
 
 ### 2. Permissions
 
