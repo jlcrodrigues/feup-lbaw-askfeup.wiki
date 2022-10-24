@@ -1,6 +1,4 @@
-# EBD: Database Specification Component
-
-> The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
+The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
 
 ## A4: Conceptual Data Model
 
