@@ -10,9 +10,19 @@
 
 > Identify and overview the modules that will be part of the application.
 
+| Module                         | Description                                                          |
+|--------------------------------|----------------------------------------------------------------------|
+| M01: Authentication            ||
+| M02: Profile and User Settings ||
+| M03: Search                    ||
+| M04: Questions                 ||
+| M05: Reports                   ||
+| M06: Management                ||
+
 ### 2. Permissions
 
 > Define the permissions used by each module, necessary to access its data and features.
+
 
 ### 3. OpenAPI Specification
 
