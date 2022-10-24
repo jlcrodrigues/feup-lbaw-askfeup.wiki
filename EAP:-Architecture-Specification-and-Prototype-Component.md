@@ -1,5 +1,3 @@
-# EAP: Architecture Specification and Prototype
-
 > The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
 
 ## A7: Web Resources Specification
@@ -82,7 +80,11 @@
 <div>Administrator</div></td>
 <td>
 
-<div>Administrators.</div></td>
+<div>
+
+<span dir="">System</span> administrators.
+
+</div></td>
 </tr>
 <tr>
 <td>
@@ -97,7 +99,11 @@
 <div>Moderators</div></td>
 <td>
 
-<div>Moderators.</div></td>
+<div>
+
+<span dir="">System</span> moderators.
+
+</div></td>
 </tr>
 </table>
 
