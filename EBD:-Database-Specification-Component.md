@@ -11,9 +11,7 @@
 > The following image, illustrates the UML class diagram for the Ask FEUP project, and it is able to represent all requirements presented in A2.
 
 <div>
-
-![AskFEUP-UML](uploads/ff72133aed7000ee4d9f5b3c5aefa00f/AskFEUP-UML.jpeg)
-
+![AskFEUP-UML](uploads/0a300f162b509c0c2219fa41adffd9cc/AskFEUP-UML.jpeg)
 </div>
 <div>Figure 1. UML Class Diagram</div>
 
@@ -65,9 +63,7 @@
 > The generalization chosen for the user types (moderator, administrator, registered) was the "Use nulls" generalization, because the relations are overlapped with a small number of subclasses.
 
 ### 2. Domains
-| Domain Name | Domain Specification |
-|-------------|----------------------|
-| Today | DATE CURRENT_DATE |
+There are no additional domains.
 
 ### 3. Schema validation
 | **TABLE R01** | topic |
