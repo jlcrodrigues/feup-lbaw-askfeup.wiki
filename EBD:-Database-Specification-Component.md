@@ -66,6 +66,10 @@
 There are no additional domains.
 
 ### 3. Schema validation
+
+For the Schema Validation all the functional dependencies are identified and the relation schemas are normalized.
+
+
 | **TABLE R01** | topic |
 |---------------|-------|
 | **Keys** | {topic_id}, {topic_name} |
