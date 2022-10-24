@@ -60,7 +60,7 @@
 > * <span dir="">DF = DEFAULT</span>
 > * <span dir="">CK = CHECK.</span>
 >
-> The generalization chosen for the user types (moderator, administrator, registered) was the "Use nulls" generalization, because the relations are overlapped with a small number of subclasses.
+> The generalization chosen for the user types (moderator, administrator, registered) was the "Use nulls" generalization because the relations are overlapped with a small number of subclasses.
 
 ### 2. Domains
 There are no additional domains.
@@ -177,7 +177,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 ## A6: Indexes, triggers, transactions and database population
 
-> The main goal of this artifact is to develop the indexes, triggers, and transactions of the database, in addition to present the workload, the database schema, and the database population.
+> The main goal of this artifact is to develop the indexes, triggers, and transactions of the database, and also to present the workload, the database schema, and the database population.
 
 ### 1. Database Workload
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
@@ -202,7 +202,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
+> Indices proposed to improve the performance of the identified queries.
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -221,12 +221,12 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | No |
-| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significative number of updates, thus making it a setback. |
+| **Justification** | We want to see the most relevant questions - the ones with the higher number of votes - thus meaning that we will be sorting comments following said criteria very often. A B-tree was chosen since we don't need exact matches, rather we need efficient sorting, which B-tree provides. Clustering was dismissed since the number of votes will have a significant number of updates, thus making it a setback. |
 | `SQL code` | `CREATE INDEX numVotesComment_idx ON "comment" USING btree(num_votes);` |
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, index definitions, and other relevant details.
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -272,7 +272,7 @@ CREATE INDEX search_idx ON question USING gist(tsvectors);
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
+> Triggers are used to automatically update attributes of a table in the database, accordingly to an event in another table.
 
 <table>
 <tr>
@@ -355,7 +355,7 @@ END
 $FUNC2$
 LANGUAGE plpgsql;
 
--- Create trigger to increment num of supports after insert on user_badge.
+-- Create a trigger to increment num of supports after inserting on user_badge.
 DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
 CREATE TRIGGER num_supports_update
     AFTER INSERT OR DELETE ON user_badge_support 
@@ -887,7 +887,7 @@ COMMIT;
 
 > The database scripts are included in this annex to the EBD component.
 >
-> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
+> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes a number of tuples suitable for testing and with plausible values for the fields of the database.
 >
 > The complete code of each script must be included in the group's git repository and links added here.
 
@@ -976,7 +976,7 @@ CREATE TABLE comment(
  );
  
  DROP TABLE IF EXISTS report CASCADE;
- create table report(
+ CREATE TABLE report(
    report_id SERIAL PRIMARY KEY,
    reason TEXT NOT NULL,
    date DATE NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
@@ -994,7 +994,7 @@ CREATE TABLE topic_tag(
 
 
 DROP TABLE IF EXISTS user_tag CASCADE;
-CREATE table user_tag(
+CREATE TABLE user_tag(
         user_id INTEGER REFERENCES users (user_id) ON UPDATE CASCADE,
         tag_id INTEGER REFERENCES tag (tag_id) ON UPDATE CASCADE,
         PRIMARY KEY (user_id, tag_id)
@@ -1041,7 +1041,7 @@ CREATE TABLE question_user_follower
 
 --Triggers
 
--- Create trigger to increment num of answers after insert on questions.
+-- Create a trigger to increment num of answers after insert on questions.
 CREATE OR REPLACE FUNCTION num_answers_update() RETURNS TRIGGER AS
 $FUNC1$
 BEGIN
@@ -1082,14 +1082,14 @@ END
 $FUNC2$
 LANGUAGE plpgsql;
 
--- Create trigger to increment num of supports after insert on user_badge.
+-- Create a trigger to increment num of supports after inserting on user_badge.
 DROP TRIGGER IF EXISTS num_supports_update ON user_badge_support CASCADE;
 CREATE TRIGGER num_supports_update
     AFTER INSERT OR DELETE ON user_badge_support 
     FOR EACH ROW EXECUTE FUNCTION num_supports_update();
 
 
--- Create trigger to increment num of answers after insert on questions.
+-- Create a trigger to increment num of answers after inserting on questions.
 CREATE OR REPLACE FUNCTION first_question() RETURNS TRIGGER AS
 $FUNC3$
 BEGIN
