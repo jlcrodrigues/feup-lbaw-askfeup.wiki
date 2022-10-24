@@ -10,19 +10,96 @@
 
 > Identify and overview the modules that will be part of the application.
 
-| Module                         | Description                                                          |
-|--------------------------------|----------------------------------------------------------------------|
-| M01: Authentication            ||
-| M02: Profile and User Settings ||
-| M03: Search                    ||
-| M04: Questions                 ||
-| M05: Reports                   ||
-| M06: Management                ||
+| Module | Description |
+|--------|-------------|
+| M01: Authentication |  |
+| M02: Profile and User Settings |  |
+| M03: Search |  |
+| M04: Questions |  |
+| M05: Reports |  |
+| M06: Management |  |
 
 ### 2. Permissions
 
 > Define the permissions used by each module, necessary to access its data and features.
 
+<table>
+<tr>
+<td>
+
+<div>
+
+**PUB**
+
+</div></td>
+<td>
+
+<div>Public</div></td>
+<td>
+
+<div>Unregistered users.</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+**USR**
+
+</div></td>
+<td>
+
+<div>User</div></td>
+<td>
+
+<div>Authenticated users.</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+**OWN**
+
+</div></td>
+<td>
+
+<div>Owner</div></td>
+<td>
+
+<div>Users that are owners of their profiles and posts (e.g questions, answers and comments).</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+**ADM**
+
+</div></td>
+<td>
+
+<div>Administrator</div></td>
+<td>
+
+<div>Administrators.</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+**MOD**
+
+</div></td>
+<td>
+
+<div>Moderators</div></td>
+<td>
+
+<div>Moderators.</div></td>
+</tr>
+</table>
 
 ### 3. OpenAPI Specification
 
@@ -72,7 +149,7 @@ openapi: 3.0.0
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
+> URL of the prototype plus user credentials necessary to test all features.\
 > Link to the prototype source code in the group's git repository.
 
 ---
@@ -82,13 +159,13 @@ openapi: 3.0.0
 Changes made to the first submission:
 
 1. Item 1
-1. ..
+2. ..
 
 ---
 
 GROUP2221, 03/10/2022
 
-* Igor Diniz, [up202000162@edu.fe.up.pt](mailto:up202000162@edu.fe.up.pt)
-* Isabella Colombarolli, [up201900162@edu.fe.up.pt](mailto:up201900162@edu.fe.up.pt)
-* José Luís Rodrigues, [up202008462@edu.fe.up.pt](mailto:up202008462@edu.fe.up.pt) (Editor)
-* Pedro Nunes, [up201905396@edu.fe.up.pt](mailto:up201905396@edu.fe.up.pt)
+* Igor Diniz, up202000162@edu.fe.up.pt
+* Isabella Colombarolli, up201900162@edu.fe.up.pt
+* José Luís Rodrigues, up202008462@edu.fe.up.pt (Editor)
+* Pedro Nunes, up201905396@edu.fe.up.pt
