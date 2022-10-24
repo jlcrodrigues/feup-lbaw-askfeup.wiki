@@ -184,6 +184,9 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 > The main goal of this artifact is to develop the indexes, triggers, and transactions of the database, and also to present the workload, the database schema, and the database population.
 
 ### 1. Database Workload
+
+> The forecast system load in terms of database load and the relation tuples evaluation.
+
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
 |------------------------|-------------------|------------------------|----------------------|
 | R01 | topic | dozens | units per month |
@@ -206,7 +209,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve the performance of the identified queries.
+> Indices suggested for a better performance of the identified queries
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -230,7 +233,7 @@ For every functional dependency X →<span dir=""> Y mentioned, X is a superkey 
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, index definitions, and other relevant details.
+> The system provides full-text search features using PostgreSQL. To support that the fields where the full-text search will be available were identified with their necessary configuration.
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -804,7 +807,7 @@ CREATE TRIGGER was_edited
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data. 
+> Transactions that ensure data integrity.
 
 | SQL Reference | Post Question | 
 |---------------|---------------| 
@@ -889,11 +892,7 @@ COMMIT;
 
 ## Annex A. SQL Code
 
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes a number of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
+> The database scripts (creation script and population script) are necessary to create and test the SQL. The code is available here and in the repository.
 
 ### A.1. Database schema
 
@@ -1311,7 +1310,7 @@ CREATE INDEX search_idx ON question USING gist(tsvectors);
 
 ### A.2. Database population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+> A sample of the database population script. The full script is available in the repository.
 
 ```sql
 INSERT INTO topic(topic_id,topic_name,num_views) VALUES (1,'Programming',345);
