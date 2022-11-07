@@ -10,12 +10,12 @@
 
 | Module | Description |
 |--------|-------------|
-| M01: Authentication |  |
-| M02: Profile and User Settings |  |
-| M03: Search |  |
-| M04: Questions |  |
-| M05: Reports |  |
-| M06: <span dir="">User Administration and Static pages</span> |  |
+| M01: Authentication | <span dir="">Web resources associated with the </span>sign-in<span dir="">, s</span>ign-<span dir="">up, log-out, and notification visualization.</span> |
+| M02: Profile and User Settings | <span dir="">Web resources associated with the user profile: their personal information and posts (questions, answers, and comments</span>). |
+| M03: Search | <span dir="">Web resources associated with the search page, looking for questions, answers, and tags</span>. |
+| M04: Questions | <span dir="">Web resources associated with searching, filtering, and posting questions, answers, and comments</span> |
+| M05: Reports | <span dir="">Web resources associated with the management of users, questions, and tags</span>. |
+| M06: <span dir="">User Administration and Static pages</span> | <span dir="">Web resources associated with user management, specifically: view and search users, view and change user information and delete user accounts. Web resources with static content are associated with this module: dashboard, about, contact and faq.</span> |
 
 ### 2. Permissions
 
@@ -163,9 +163,6 @@ openapi: 3.0.0
 ## Revision history
 
 Changes made to the first submission:
-
-1. Item 1
-2. ..
 
 ---
 
