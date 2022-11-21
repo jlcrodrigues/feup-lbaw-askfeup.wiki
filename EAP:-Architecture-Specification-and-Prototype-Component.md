@@ -133,7 +133,19 @@ openapi: 3.0.0
 
 | User Story reference | Name | Priority | Description |
 |----------------------|------|----------|-------------|
-| US01 | Name of the user story | Priority of the user story | Description of the user story |
+| US101 | View Top Questions | High | As a User, I want to see the Top Questions, so that I can inform myself about the most important topics in discussion on the platform on that day. |
+| US102 | Browse Questions | High | As a User, I want to browse questions, so that I can develop more ideas to answer my doubts and increase my knowledge. |
+| US201 | Sign-in | High | As a Visitor, I want to authenticate into the system, so that I can interact with the posts. |
+| US202 | Sign-up | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
+| US301 | View Personal Feed | High | As an Authenticated User, I want to see my personal feed, so that I can expand my knowledge and engage more with the community. |
+| US302 | Post Question | High | As an Authenticated User, I want to post questions, so that I can receive help with my questions. |
+| US303 | Post Answer | High | As an Authenticated User, I want to be able to post answers, so that I can help the community and increase my score. |
+| US304 | View My Questions | High | As an Authenticated User, I want to see my questions, so that I can access them more quickly to see the answers. |
+| US305 | View My Answers | High | As an Authenticated User, I want to see my answers, so that I can see my evolution and correct it if necessary. |
+| US401 | Edit Question | High | As a Question Author, I want to edit questions, so that I can edit the content and correct errors. |
+| US402 | Delete Question | High | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant. |
+| US501 | Edit Answer | High | As an Answer Author, I want to edit answers, so that I can edit the content and correct errors. |
+| US502 | Delete Answer | High | As an Answer Author, I want to delete answers, so that I can remove answers that are no longer relevant. |
 
 ...
 
