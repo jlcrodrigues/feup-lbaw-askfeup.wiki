@@ -147,7 +147,6 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | US501 | Edit Answer | High | As an Answer Author, I want to edit answers, so that I can edit the content and correct errors. |
 | US502 | Delete Answer | High | As an Answer Author, I want to delete answers, so that I can remove answers that are no longer relevant. |
 
-...
 
 #### 1.2. Implemented Web Resources
 
