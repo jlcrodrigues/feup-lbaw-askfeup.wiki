@@ -192,7 +192,7 @@ The goal of this artifact is to develop basic knowledge and implement an element
 |------------------------|-----|
 | R601: Home Page | GET / |
 | R602: Feed | GET /feed |
-| R603: User Home Page | /users |
+| R603: User Home Page | GET /users |
 
 
 ### 2. Prototype
