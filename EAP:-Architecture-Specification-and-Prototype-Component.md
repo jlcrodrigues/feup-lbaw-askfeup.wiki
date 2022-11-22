@@ -206,8 +206,6 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | R603: User Home Page | /users |
 
 
-Route::get('feed', 'FeedController@home');
-
 ### 2. Prototype
 
 The prototype can be accessed at [http://lbaw2221.lbaw.fe.up.pt/](http://lbaw2221.lbaw.fe.up.pt/).
