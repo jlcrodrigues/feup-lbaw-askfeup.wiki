@@ -181,10 +181,8 @@ openapi: 3.0.0
 | R303: Browser | GET /browse |
 | R304: API Browser | GET /api/browse |
 
-
-
-
 > Module M04: Questions
+
 | Web Resource Reference | URL |
 |------------------------|-----|
 | R401: Question Add Form | POST /question/create |
@@ -200,6 +198,7 @@ openapi: 3.0.0
 
 
 > Module M06: User Administration and Static pages
+
 | Web Resource Reference | URL |
 |------------------------|-----|
 | R601: Home Page | GET / |
