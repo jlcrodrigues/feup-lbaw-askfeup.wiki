@@ -6,8 +6,7 @@
 
 ### 1. Overview
 
-> This section is an overview of the web application modules. Each of them is represented and described in the table below.
-
+> Identify and overview the modules that will be part of the application.
 
 | Module | Description |
 |--------|-------------|
@@ -124,7 +123,7 @@ openapi: 3.0.0
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artefact goals.
+The goal of this artifact is to develop basic knowledge and implement an elementary set of features to get familiar with both the product and the technologies used.
 
 ### 1. Implemented Features
 
@@ -211,9 +210,16 @@ Route::get('feed', 'FeedController@home');
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.\
-> Link to the prototype source code in the group's git repository.
+The prototype can be accessed at [http://lbaw2221.lbaw.fe.up.pt/](http://lbaw2221.lbaw.fe.up.pt/).
 
+#### Credentials
+```
+admin: jimmy@gmail.com
+moderator: david@gmail.com
+user: linus@gmail.com
+
+The password for all users is lbaw;2221
+```
 ---
 
 ## Revision history
