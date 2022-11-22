@@ -153,17 +153,61 @@ openapi: 3.0.0
 
 > Identify the web resources that were implemented in the prototype.
 
-> Module M01: Module Name
+> Module M01: Authentication
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-| R01: Web resource name | URL to access the web resource |
+| R101: Login Form | GET /login|
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET /logout |
+| R104: Register Form | GET /register |
+| R105: Register Action | POST /register |
 
-...
+> Module M02: Profile and User Settings
 
-> Module M02: Module Name
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R201: User Settings | GET /settings |
+| R202: User Page | GET /users/{id}|
+| R203: Settings API | POST /api/settings |
 
-...
+
+> Module M03: Search
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R301: User Search Page | GET /users |
+| R302: API User Search Page | GET /api/users/ |
+| R303: Browser | GET /browse |
+| R304: API Browser | GET /api/browse |
+
+
+
+
+> Module M04: Questions
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R401: Question Add Form | POST /question/create |
+| R402: Show Question | GET /question/{id} |
+| R403: Create Question API | POST /api/question/ |
+| R404: Question Edit Form | GET /question/{id}/edit |
+| R405: Update Question | POST /api/question/update/{id} |
+| R406: Delete Question | DELETE /api/question/{id} |
+| R407: Add Answer | POST /api/answer/{id} |
+| R408: Answer Edit Form | GET /api/answer/edit/{id} |
+| R409: Update Answer | POST /api/answer/update/{id} |
+| R410: Delete Answer | DELETE /api/answer/delete/{id} |
+
+
+> Module M06: User Administration and Static pages
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R601: Home Page | GET / |
+| R602: Feed | GET /feed |
+| R603: User Home Page | /users |
+
+
+Route::get('feed', 'FeedController@home');
 
 ### 2. Prototype
 
