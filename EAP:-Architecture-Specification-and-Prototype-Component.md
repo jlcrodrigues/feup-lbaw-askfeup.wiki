@@ -2,7 +2,7 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artefact's goals.
+This artifact presents an overview of the web application modules, as well as a description of the permissions in used. It can better be accessed through the provided YAML, which satisfies the OpenApi standard.
 
 ### 1. Overview
 
@@ -109,17 +109,7 @@
 
 ### 3. OpenAPI Specification
 
-OpenAPI specification in YAML format to describe the web application's web resources.
-
-Link to the `a7_openapi.yaml` file in the group's repository.
-
-```yaml
-openapi: 3.0.0
-
-...
-```
-
----
+The OpenAPI specification can be accessed [here](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/a7_openAPI.yml).
 
 ## A8: Vertical prototype
 
