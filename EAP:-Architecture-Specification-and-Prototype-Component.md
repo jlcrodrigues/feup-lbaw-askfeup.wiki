@@ -6,7 +6,8 @@
 
 ### 1. Overview
 
-> Identify and overview the modules that will be part of the application.
+> This section is an overview of the web application modules. Each of them is represented and described in the table below.
+
 
 | Module | Description |
 |--------|-------------|
