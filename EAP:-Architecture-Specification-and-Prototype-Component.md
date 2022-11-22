@@ -136,6 +136,14 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | US402 | Delete Question | High | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant. |
 | US501 | Edit Answer | High | As an Answer Author, I want to edit answers, so that I can edit the content and correct errors. |
 | US502 | Delete Answer | High | As an Answer Author, I want to delete answers, so that I can remove answers that are no longer relevant. |
+| US103 | View Recent Questions | Medium | As a User I want to see the recent questions, to have access to the queries chronologically. |
+| US105 | View Question Details | Medium | As a User, I want to see question details like author, date and answers, so that I can choose the best approach for my doubt. |
+| US106 | View User Profiles | Medium | As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me with my questions. |
+| US107 | Search | Medium | As a User, I want to search the questions. |
+| US312 | Logout | Medium | As an Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
+| US313 | View/Edit own Profile | Medium | As an Authenticated User, I want to view or edit my profile, so that I can view or change my user details. |
+| US405 | Answer to Question | Medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer to my question. |
+| US701 | Delete Content | Medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers. |
 
 
 #### 1.2. Implemented Web Resources
