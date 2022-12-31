@@ -16,7 +16,7 @@ Project's goal is to provide a free and easy to use space online, where people c
 ## Team
 
 * Igor Diniz, up202000162@edu.fe.up.pt
-* Isabella Colombarolli, up201900162@edu.fe.up.pt
+* Isabella Colombarolli, up201902617@edu.fe.up.pt
 * José Luís Rodrigues, up202008462@edu.fe.up.pt (Editor)
 * Pedro Nunes, up201905396@edu.fe.up.pt
 
