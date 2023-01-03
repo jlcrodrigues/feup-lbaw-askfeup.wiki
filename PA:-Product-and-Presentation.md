@@ -1,17 +1,19 @@
-> Project vision.
+> The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+> The main objective of the project was to develop a web-based system where people can ask, answer and search different questions on a variety of subjects.   
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+> Link to the release with the final version of the source code in the group's Git repository:
+[https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/releases/PA](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/releases/PA) <br>
+  
+> Full Docker command to start the image: `sudo docker run -it -p 8000:80 --name=lbaw2221 -e DB_DATABASE="lbaw2221" -e DB_SCHEMA="lbaw2221" -e DB_USERNAME="lbaw2221" -e DB_PASSWORD="bQXZmWEI" git.fe.up.pt:5050/lbaw/lbaw2223/lbaw22`
 
 ### 2. Usage
 
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
+> URL to the product: [http://lbaw2221.lbaw.fe.up.pt ](http://lbaw2221.lbaw.fe.up.pt ) 
 
 #### 2.1. Administration Credentials
 
