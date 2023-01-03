@@ -36,7 +36,7 @@ Furthermore, we also provided helpful error messages for when something went wro
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+Input data was first validated client side. This was done by verifying using javascript or providing restrictions on form elements. Furthermore, we also validated incoming requested by using `$request->validator()` function.
 
 ### 5. Check Accessibility and Usability
 
