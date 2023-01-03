@@ -9,7 +9,7 @@
 Link to the release with the final version of the source code in the group's Git repository:
 [https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/releases/PA](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/releases/PA) <br>
   
-Full Docker command to start the image: `sudo docker run -it -p 8000:80 --name=lbaw2221 -e DB_DATABASE="lbaw2221" -e DB_SCHEMA="lbaw2221" -e DB_USERNAME="lbaw2221" -e DB_PASSWORD="bQXZmWEI" git.fe.up.pt:5050/lbaw/lbaw2223/lbaw22`
+Full Docker command to start the image: `sudo docker run -it -p 8000:80 --name=lbaw2221 -e DB_DATABASE="lbaw2221" -e DB_SCHEMA="lbaw2221" -e DB_USERNAME="lbaw2221" -e DB_PASSWORD="bQXZmWEI" git.fe.up.pt:5050/lbaw/lbaw2223/lbaw2221`
 
 ### 2. Usage
 
