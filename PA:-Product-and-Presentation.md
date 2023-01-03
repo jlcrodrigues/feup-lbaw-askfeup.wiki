@@ -31,7 +31,8 @@
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+Help was provided by placing suggestions and placeholders on forums. See Create Question as an example.
+Furthermore, we also provided helpful error messages for when something went wrong.
 
 ### 4. Input Validation
 
