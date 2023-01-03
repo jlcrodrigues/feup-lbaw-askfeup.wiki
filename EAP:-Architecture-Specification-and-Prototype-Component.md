@@ -138,33 +138,6 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | US402 | Delete Question | High | As a Question Author, I want to delete questions, so that I can remove questions that are no longer relevant. |
 | US501 | Edit Answer | High | As an Answer Author, I want to edit answers, so that I can edit the content and correct errors. |
 | US502 | Delete Answer | High | As an Answer Author, I want to delete answers, so that I can remove answers that are no longer relevant. |
-| US103 | View Recent Questions | Medium | As a User I want to see the recent questions, to have access to the queries chronologically. |
-| US104 | Browse Questions by Tags | Medium | As a User, I want to browse questions by tags, so that I can find answers to my doubts more quickly. |
-| US105 | View Question Details | Medium | As a User, I want to see question details like author, date and answers, so that I can choose the best approach for my doubt. |
-| US106 | View User Profiles | Medium | As a User, I want to see the user profiles, so that I can cross-filter answers and profiles in order to choose the best ones to help me with my questions. |
-| US107 | Search | Medium | As a User, I want to search the questions. |
-| US306 | Vote on Questions | Medium | As an Authenticated User, I want to vote on questions, so that I can help the community to show the most relevant ones. |
-| US307 | Vote on Answers | Medium | As an Authenticated User, I want to vote on answers, so that I can help the community to show the best approach. |
-| US308 | Comment on Questions | Medium | As an Authenticated User, I want to comment on questions, so that I can ask for reformulation if it is not understandable. |
-| US309 | Comment on Answers | Medium | As an Authenticated User, I want to comment on answers, so that I can thank for the answer or correct those that are wrong. |
-| US310 | Follow Question | Medium | As an Authenticated User, I want to follow questions, so that I can receive notifications regarding specific question answers. |
-| US311 | Follow Tags | Medium | As an Authenticated User, I want to follow tags, so that I can see news about specific topics. |
-| US312 | Logout | Medium | As an Authenticated User, I want to log out, so that I can become an unregistered user or change the authenticated user. |
-| US313 | View/Edit own Profile | Medium | As an Authenticated User, I want to view or edit my profile, so that I can view or change my user details. |
-| US403 | Edit Question Tags | Medium | As a Question Author, I want to edit question tags, so that I can make tags match more accurately the question. |
-| US404 | Mark Answer as Correct | Medium | As a Question Author, I want to mark an answer as correct, so that I can express I have found the right answer to my question. |
-| US405 | Answer to Question | Medium | As a Question Author, I want to receive a notification, so that I can know when an Authenticated User posted an answer to my question. |
-| US503 | Vote on Answer | Medium | As an Answer Author, I want to receive a notification, so that I can know someone voted on my answer. |
-| US601 | Edit Comment | Medium | As a Comment Author, I want to edit comments, so that I can edit the content and correct errors. |
-| US602 | Delete Comment | Medium | As a Comment Author, I want to delete comments, so that I can remove comments that are no longer relevant. |
-| US603 | Vote on Content | Medium | As a Comment Author, I want to receive a notification, so that I can know someone voted on my comment. |
-| US701 | Delete Content | Medium | As a Moderator, I want to delete content, so that I can remove inappropriate questions and answers. |
-| US801 | Manage Tags | Medium | As an Administrator, I want to be able to manage tags, so that I can create/remove tags to be used in questions. |
-| US203 | OAuth Google Identity Platform Sign-up | Low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a new account to use the platform. |
-| US204 | OAuth Google Identity Platform Sign-in | Low | As a Visitor, I want to sign in through my Google account, so that I can authenticate myself into the system. |
-| US314 | Report Content | Low | As an Authenticated User, I want to report content, so that I can help the community to eliminate malicious topics or comments. |
-| US315 | Support User Badges | Low | As an Authenticated User, I want to support user badges, so that I can support other users to grow in the community. |
-| US316 | Badge Award | Low | As an Authenticated User, I want to receive a notification, so that I can know I was awarded a badge. |
 
 #### 1.2. Implemented Web Resources
 
