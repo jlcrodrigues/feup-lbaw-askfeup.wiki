@@ -134,10 +134,12 @@ The OpenAPI specification can be accessed [here](https://git.fe.up.pt/lbaw/lbaw2
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
 
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+![screenshot](uploads/6db27a49cf04d953026279fa68023eea/screenshot.png)
+
+The video can be found [here](https://drive.google.com/file/d/1AFV1aw0VjcuviAOz6fLnhLjhfjveoYBi/view?usp=sharing).
+
+
 
 
 ---
