@@ -1,6 +1,6 @@
 # Ask FEUP
 
-Project's goal is to provide a free and easy to use space online, where people can not only ask questions but answer and interact with other people.
+AskFeup's goal is to provide a free and easy to use space online, where people can not only ask questions but answer and interact with other people.
 
 ## Project Components
 
