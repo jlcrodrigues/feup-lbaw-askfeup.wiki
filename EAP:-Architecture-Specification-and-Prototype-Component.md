@@ -269,10 +269,10 @@ The goal of this artifact is to develop basic knowledge and implement an element
 |------------------------|-----|
 | R801: Show tags | GET /tags |
 | R802: Create tag | POST /api/tag/create |
-| R802: Delete tag | DELETE /api/tag/delete/{id} |
-| R802: Follow a tag | POST /api/tags/ |
-| R802: Unfollow a tag | DELETE /api/tag/unFollow/{id} |
-| R802: Update a tag | PUT /api/tag/edit/{id} |
+| R803: Delete tag | DELETE /api/tag/delete/{id} |
+| R804: Follow a tag | POST /api/tags/ |
+| R805: Unfollow a tag | DELETE /api/tag/unFollow/{id} |
+| R806: Update a tag | PUT /api/tag/edit/{id} |
 
 
 ### 2. Prototype
