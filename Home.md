@@ -9,9 +9,9 @@ Project's goal is to provide a free and easy to use space online, where people c
 * [EAP: Architecture Specification and Prototype](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/EAP:-Architecture-Specification-and-Prototype-Component)
 * [PA: Product and Presenta](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/PA:-Product-and-Presentation)
 
-## Artefacts Checklist
+## Artifacts Checklist
 
-* The artefacts checklist is available at: https://docs.google.com/spreadsheets/d/1YjIowg8q-aofU2fn6WF6R4BqiEdYQZ2I6iK9wMWALJs/edit?usp=sharing
+* The artifacts checklist is available at: https://docs.google.com/spreadsheets/d/1YjIowg8q-aofU2fn6WF6R4BqiEdYQZ2I6iK9wMWALJs/edit?usp=sharing
 
 ## Team
 
