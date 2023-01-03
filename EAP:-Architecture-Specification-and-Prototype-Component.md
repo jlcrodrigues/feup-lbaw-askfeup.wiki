@@ -152,24 +152,14 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | R103: Logout Action | GET /logout |
 | R104: Register Form | GET /register |
 | R105: Register Action | POST /register |
-| R106: Forgot Password Form | GET /forgot-password |
-| R107: Forgot Password Action | POST /forgot-password |
-| R108: Reset Password Form | GET /reset-password/{token} |
-| R109: Reset Password Action | POST /reset-password |
-| R110: Receive callback from google's authentication page | GET /auth/callback |
-| R111: Redirect user to google's authentication page | GET /auth/redirect |
 
 > Module M02: Profile and User Settings
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-| R201: User Settings | GET /settings/{id} |
+| R201: User Settings | GET /settings |
 | R202: User Page | GET /users/{id}|
 | R203: Settings API | POST /api/settings |
-| R204: Update disable user account | PUT /api/user/delete/{id} |
-| R205: Disable user account  | POST /api/disable/create/{id} |
-| R206: Support user badge | POST /api/badge/support |
-| R207: Unsupport user badge  | POST /api/badge/unsupport |
 
 
 > Module M03: Search
@@ -180,7 +170,6 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | R302: API User Search Page | GET /api/users/ |
 | R303: Browser | GET /browse |
 | R304: API Browser | GET /api/browse |
-| R305: Tag Search | GET /api/tags/ |
 
 > Module M04: Questions
 
@@ -192,32 +181,11 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | R404: Question Edit Form | GET /question/{id}/edit |
 | R405: Update Question | POST /api/question/update/{id} |
 | R406: Delete Question | DELETE /api/question/{id} |
-| R407: Vote on Question | POST /api/question/{id}/vote |
-| R408: Follow question | POST /api/question/follow/{id} |
-| R409: Unfollow Question | DELETE /api/question/unFollow/{id} |
-| R410: Add Answer | POST /api/answer/{id} |
-| R411: Answer Edit Form | GET /api/answer/edit/{id} |
-| R412: Update Answer | POST /api/answer/update/{id} |
-| R413: Delete Answer | DELETE /api/answer/delete/{id} |
-| R414: Mark Answer as correct | POST /api/answer/valid/{id} |
-| R415: Unmark Answer as correct | POST /api/answer/invalid/{id} |
-| R416: Vote on Answer | POST /api/answer/{id}/vote |
-| R417: Create Comment | POST /api/comment/{id} |
-| R418: Delete Comment | DELETE /api/comment/delete/{id} |
-| R419: Comment Edit Form | GET /api/comment/edit/{id} |
-| R420: Update Comment | PUT /api/comment/update/{id} |
-| R421: Vote on Comment | POST /api/comment/{id}/vote |
+| R407: Add Answer | POST /api/answer/{id} |
+| R408: Answer Edit Form | GET /api/answer/edit/{id} |
+| R409: Update Answer | POST /api/answer/update/{id} |
+| R410: Delete Answer | DELETE /api/answer/delete/{id} |
 
-
-> Module M05: Reports
-
-| Web Resource Reference | URL |
-|------------------------|-----|
-| R501: Show dashboard with reports and bleed users | GET /dashboard |
-| R502: Add report | POST /api/report/create |
-| R503: Delete report | DELETE /api/report/delete/{id} |
-| R504: Block user | POST /api/blocks/add/{id} |
-| R505: Unblock user | DELETE /api/blocks/delete/{id} |
 
 > Module M06: User Administration and Static pages
 
@@ -226,26 +194,6 @@ The goal of this artifact is to develop basic knowledge and implement an element
 | R601: Home Page | GET / |
 | R602: Feed | GET /feed |
 | R603: User Home Page | GET /users |
-| R604: About | GET /about |
-| R605: Sitemap | GET /sitemap |
-
-> Module M07: Notifications
-
-| Web Resource Reference | URL |
-|------------------------|-----|
-| R701: Add notification | POST /api/notification/update/{id} |
-| R702: Show notification | GET /notification/{id} |
-
-> Module M08: Tags
-
-| Web Resource Reference | URL |
-|------------------------|-----|
-| R801: Show tags | GET /tags |
-| R802: Create tag | POST /api/tag/create |
-| R802: Delete tag | DELETE /api/tag/delete/{id} |
-| R802: Follow a tag | POST /api/tags/ |
-| R802: Unfollow a tag | DELETE /api/tag/unFollow/{id} |
-| R802: Update a tag | PUT /api/tag/edit/{id} |
 
 
 ### 2. Prototype
