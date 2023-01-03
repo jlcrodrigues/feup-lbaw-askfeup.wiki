@@ -55,16 +55,7 @@ The [CSS validation](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/
 
 ### 8. Web Resources Specification
 
-> Updated OpenAPI specification in YAML format to describe the final product's web resources.
-
-> Link to the `a9_openapi.yaml` file in the group's repository.
-
-
-```yaml
-openapi: 3.0.0
-
-...
-```
+The OpenAPI specification can be accessed [here](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/main/a9_openapi.yml).
 
 ### 9. Implementation Details
 
