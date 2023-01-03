@@ -7,7 +7,7 @@ Project's goal is to provide a free and easy to use space online, where people c
 * [ER: Requirements Specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/ER:-Requirements-Specification-Component)
 * [EBD: Database Specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/EBD:-Database-Specification-Component)
 * [EAP: Architecture Specification and Prototype](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/EAP:-Architecture-Specification-and-Prototype-Component)
-* PA: Product and Presentation
+* [PA: Product and Presenta](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/wikis/PA:-Product-and-Presentation)
 
 ## Artefacts Checklist
 
