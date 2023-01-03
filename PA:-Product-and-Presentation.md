@@ -39,17 +39,14 @@
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
+[Accessibility](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/docs/accessibility.pdf): 15/18
+[Usability](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/docs/ux.pdf): 25/28
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+To validate HTML we used the question page as most pages follow the same idea. The results can be found [here](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/docs/html.pdf).
+
+The [CSS validation](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/docs/css.pdf) gave us zero errors.
 
 ### 7. Revisions to the Project
 
