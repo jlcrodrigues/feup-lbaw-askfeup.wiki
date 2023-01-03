@@ -16,6 +16,8 @@ This artifact presents an overview of the web application modules, as well as a 
 | M04: Questions | <span dir="">Web resources associated with searching, filtering, and posting questions, answers, and comments</span> |
 | M05: Reports | <span dir="">Web resources associated with the management of users, questions, and tags</span>. |
 | M06: <span dir="">User Administration and Static pages</span> | <span dir="">Web resources associated with user management, specifically: view and search users, view and change user information and delete user accounts. Web resources with static content are associated with this module: dashboard, about, contact and faq.</span> |
+| M07: Notifications | <span dir="">Web resources associated with user notifications. </span>. |
+| M08: Tags | <span dir="">Web resources associated with the tags. </span>. |
 
 ### 2. Permissions
 
