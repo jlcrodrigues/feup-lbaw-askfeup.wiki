@@ -51,8 +51,7 @@ The [CSS validation](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2221/-/blob/develop/
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
-
+- During development, we realized our design was lacking a way to support a working voting system. Thus we had to create three different relationships for saving our votes.
 
 ### 8. Web Resources Specification
 
