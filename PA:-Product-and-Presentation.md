@@ -63,16 +63,11 @@ The OpenAPI specification can be accessed [here](https://git.fe.up.pt/lbaw/lbaw2
 
 #### 9.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+Laravel Socialite for Google OAuth
+Carbon for date parsing
+MailTrap for emails  
 
 #### 9.2 User Stories
-
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
->
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
 
 | US Identifier | Name    | Module | Priority                       | Team Members               | State  |
 | ------------- | ------- | ------ | ------------------------------ | -------------------------- | -|
@@ -122,8 +117,7 @@ The OpenAPI specification can be accessed [here](https://git.fe.up.pt/lbaw/lbaw2
 
 
 ## A10: Presentation
- 
-> This artifact corresponds to the presentation of the product.
+
 
 ### 1. Product presentation
 
