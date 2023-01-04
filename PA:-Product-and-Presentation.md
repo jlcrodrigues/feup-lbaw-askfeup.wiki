@@ -128,9 +128,6 @@ The users of the application can be categorized into the following groups: User,
 
 URL to the product: [http://lbaw2221.lbaw.fe.up.pt](http://lbaw2221.lbaw.fe.up.pt ) 
 
-**Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.**
-
-
 ### 2. Video presentation
 
 
