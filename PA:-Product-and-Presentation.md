@@ -69,46 +69,48 @@ MailTrap for emails
 
 | US Identifier | Name    | Module | Priority                       | Team Members               | State  |
 | ------------- | ------- | ------ | ------------------------------ | -------------------------- | -|
-| US101 | View Top Questions | Static Pages | High | José Luís Rodrigues | 100% |
-| US102 | Browse Questions | Search | High | Pedro Nunes| 100% |
-| US201 | Sign-in | High | Authentication | José Luís Rodrigues| 100%|
-| US202 | Sign-up | High | Authentication | José Luís Rodrigues | 100%|
 | US301 | View Personal Feed | Search | High | José Luís Rodrigues | 100% |
-| US302 | Post Question | High | Question | Pedro Nunes | 100% |
-| US303 | Post Answer | High | Question |  José Luís Rodrigues | 100% |
+| US201 | Sign-in |  Authentication|High  | José Luís Rodrigues| 100%|
+| US202 | Sign-up |  Authentication| High |  José Luís Rodrigues | 100%|
+| US312 | Logout |  Authentication| Medium | José Luís Rodrigues | 100% |
+| US105 | View Question Details | Question | Medium | Isabella Colombarolli | 100% |
+| US303 | Post Answer | Question| High  |  José Luís Rodrigues | 100% |
+| US106 | View User Profiles | Profile | Medium | José Luís Rodrigues | 100% |
+| US302 | Post Question |  Question | High  | Pedro Nunes | 100% |
 | US304 | View My Questions | Question | High | Igor Diniz | 100% |
 | US305 | View My Answers | Question| High | Igor Diniz | 100% |
-| US401 | Edit Question | Question | High | Isabella Colombarolli | 100% |
-| US402 | Delete Question | Question | High | Pedro Nunes | 100% |
-| US501 | Edit Answer | Question | High |Isabella Colombarolli| 100%|
-| US502 | Delete Answer | Question | High | José Luís Rodrigues| 100% |
+| US313 | View/Edit own Profile | Profile| Medium  | Igor Diniz | 100% |
+| US101 | View Top Questions | Static Pages | High | José Luís Rodrigues | 100% |
 | US103 | View Recent Questions | Static Pages | Medium | José Luís Rodrigues | 100% |
-| US104 | Browse Questions by Tags | Search | Medium | José Luís Rodrigues | 100% |
-| US105 | View Question Details | Question | Medium | Isabella Colombarolli | 100% |
-| US106 | View User Profiles | Profile | Medium | José Luís Rodrigues | 100% |
-| US107 | Search | Medium | Search | Pedro Nunes | 100% |
-| US306 | Vote on Questions | Question | Medium | Pedro Nunes e Isabella Colombarolli | 100% |
-| US307 | Vote on Answers | Question | Medium | Pedro Nunes e Isabella Colombarolli | 100% |
+| US108 |Search for users | Search |  Medium | José Luís Rodrigues | 100% |
+| US107 | Search |  Search |Medium | Pedro Nunes | 100% |
+| US405 | Answer to Question | Question |Medium |  José Luís Rodrigues | 100% |
+| US502 | Delete Answer | Question | High | José Luís Rodrigues| 100% |
+|US109| Improve feed | Static Pages| Medium| José Luís Rodrigues| 100% |
+| US402 | Delete Question | Question | High | Pedro Nunes | 100% |
+| US102 | Browse Questions | Search | High | Pedro Nunes| 100% |
+| US401 | Edit Question | Question | High | Isabella Colombarolli | 100% |
+| US501 | Edit Answer | Question | High |Isabella Colombarolli| 100%|
+|US110| Tag Page| Tags| Medium| José Luís Rodrigues | 100% |
+| US311 | Follow Tags | Tags | Medium | José Luís Rodrigues | 100% |
+|US111| Display Comment on Question| Question| Medium| Isabella Colombarolli| 100%|
+|US704| Basic Moderation Page| Static Page|Medium| José Luís Rodrigues | 100% |
 | US308 | Comment on Questions | Question | Medium | Isabella Colombarolli | 100% |
 | US309 | Comment on Answers | Question | Medium | Isabella Colombarolli | 100% |
+| US403 | Edit Question Tags | Tags | Medium | Pedro Nunes | 100% |
+| US602 | Delete Comment | Question |Medium |  Isabella Colombarolli | 100% |
+| US801 | Manage Tags |Tags | Medium |  José Luís Rodrigues | 100% |
+| US601 | Edit Comment |Question | Medium |  Isabella Colombarolli | 100% |
 | US310 | Follow Question | Question | Medium | José Luís Rodrigues | 100% |
-| US311 | Follow Tags | Tags | Medium | José Luís Rodrigues | 100% |
-| US312 | Logout | Medium | Authentication | José Luís Rodrigues | 100% |
-| US313 | View/Edit own Profile | Medium | Profile | Igor Diniz | 100% |
-| US403 | Edit Question Tags | Medium | Tags | Pedro Nunes | 100% |
+|US802| Block Users| Report| Medium| José Luís Rodrigues | 100% |
+| US104 | Browse Questions by Tags | Search | Medium | José Luís Rodrigues | 100% |
+| US603 | Vote on Content |Notification | Medium |  Igor Diniz | 100% |
+|US803| Delete User Account| Profile|Medium|  Isabella Colombarolli| 100%|
+| US306 | Vote on Questions | Question | Medium | **Pedro Nunes** e Isabella Colombarolli | 100% |
+| US307 | Vote on Answers | Question | Medium | **Pedro Nunes** e Isabella Colombarolli | 100% |
+| US503 | Vote on Comment | Medium | Question | **Pedro Nunes** e Isabella Colombarolli | 100% |
 | US404 | Mark Answer as Correct | Medium | Question | Pedro Nunes | 100% |
-| US405 | Answer to Question | Medium | Question | José Luís Rodrigues | 100% |
-| US503 | Vote on Answer | Medium | Question | Pedro Nunes e Isabella | 100% |
-| US601 | Edit Comment | Medium | Question | Isabella Colombarolli | 100% |
-| US602 | Delete Comment | Medium | Question | Isabella Colombarolli | 100% |
-| US603 | Vote on Content | Medium | Notification | Igor Diniz | 100% |
-| US701 | Delete Content | Medium | Question | Igor, Isabella, Luis e Pedro | 100% |
-| US801 | Manage Tags | Medium | Tags | José Luís Rodrigues | 100% |
-| US203 | OAuth Google Identity Platform Sign-up | Low | Authentication | José Luís Rodrigues | 100% |
-| US204 | OAuth Google Identity Platform Sign-in | Low | Authentication | José Luís Rodrigues | 100% |
-| US314 | Report Content | Low |  Report | José Luís Rodrigues | 100% |
-| US315 | Support User Badges | Low | Profile | José Luís Rodrigues | 100% |
-| US316 | Badge Award | Low | Notification | Igor Diniz | 100% |
+
 
 
 ---
