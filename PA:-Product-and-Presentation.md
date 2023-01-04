@@ -1,8 +1,8 @@
-> The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
+The project's goal is to provide a free and easy-to-use space online where people can not only ask questions but answer and interact with other people.
 
 ## A9: Product
 
-> The main objective of the project was to develop a web-based system where people can ask, answer and search different questions on a variety of subjects.   
+The main objective of the project was to develop a web-based system where people can ask, answer and search different questions on a variety of subjects.   
 
 ### 1. Installation
 
@@ -119,11 +119,14 @@ MailTrap for emails
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
->
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+The program has a registration system that keeps track of users and allows for the distinction of permissions between users (e.g. moderator). Any registered user can post and answer questions. Questions are fully interactive, as users are allowed to comment on both the question and the answers. Furthermore, both can be voted by the community and sorted accordingly. This voting system is used to calculate a score for each user, which works as an indicator of the reliability of that person. Authors can also manage different tags so the questions are easier to find. Questions will be presented in an organized matter, to give users ease of use. There is a search system in place that allows users to find specific questions they may have. To further facilitate the experience, it is also possible to filter the questions according to different factors (e.g. topic, tags).
+
+The users of the application can be categorized into the following groups: User, Authenticated user, Author, Moderator, and Administrator. Non-authenticated users may navigate and read questions, but only registered users are allowed to create, edit and interact with those. Authors are given the option to edit or delete their content. On top of that, question authors can also manage tags and choose the correct answer. Moderators can delete the content and edit the tags on a question. Finally, administrators can manage tags.
+<br>
+
+URL to the product: [http://lbaw2221.lbaw.fe.up.pt](http://lbaw2221.lbaw.fe.up.pt ) 
+
+**Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.**
 
 
 ### 2. Video presentation
